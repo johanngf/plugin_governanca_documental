@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.5.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.6.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.5
+# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.6
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Padrão institucional para materialização, apresentação e governança formal
 | Finalidade | Estabelecer regras institucionais transversais para materialização, apresentação, identificação, versionamento e validação formal de documentos, preservando consistência visual, rastreabilidade e governança do artefato. |
 | --- | --- |
 | Escopo | Documentos institucionais em formato DOCX produzidos ou revisados no âmbito da organização, independentemente da área, do executor ou da forma de operacionalização, respeitados templates e fontes específicas aplicáveis. |
-| Versão | 3.5 - Integridade estrutural OOXML e navegação por títulos; saneamento formal |
-| Data de referência | 17 de novembro de 2026 |
-| Situação | Diretriz institucional vigente de Governança Documental; substitui a versão 3.4 a partir de 17 de novembro de 2026. |
+| Versão | 3.6 — Formato A4, orientação e classificação de componentes |
+| Data de referência | 30 de novembro de 2026 |
+| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e revisado com auxílio de IA generativa. A validação da aplicabilidade, da aderência institucional e da versão final permanece sob responsabilidade humana. |
@@ -33,11 +33,11 @@ Sumário
 
 2 Aplicação, precedência e tratamento de conflitos	3
 
-3 Base normativa e compatibilidade institucional	4
+3 Base normativa e compatibilidade institucional	3
 
 4 Templates e fontes visuais institucionais	4
 
-5 Configuração de página, paleta e elementos fixos	5
+5 Configuração de página, paleta e elementos fixos	4
 
 5.1 Cabeçalho	5
 
@@ -55,29 +55,37 @@ Sumário
 
 8.3 Tabelas e matrizes	8
 
-9 Sumário, numeração e mecanismos de navegação	8
+8.4 Blocos técnicos e diagramas textuais	8
 
-10 Referências e elementos finais - apresentação	9
+8.5 Legendas, identificação e referências cruzadas	9
 
-11 Autoria, contribuição e responsabilidade documental	9
+8.6 Diagramas gráficos institucionais	9
 
-11.1 Papéis e critérios	9
+9 Sumário, numeração e mecanismos de navegação	10
 
-11.2 Identificação e registro das contribuições	10
+10 Referências e elementos finais - apresentação	10
 
-11.3 Uso de IA generativa	10
+11 Autoria, contribuição e responsabilidade documental	11
 
-12 Controle de revisão, versionamento e glossário	10
+11.1 Papéis e critérios	11
 
-13 Materialização e validação do artefato	10
+11.2 Identificação e registro das contribuições	12
 
-13.1 Gate de qualidade formal	11
+11.3 Uso de IA generativa	12
 
-14 Orientação operacional de aplicação	11
+12 Controle de revisão, versionamento e glossário	12
 
-15 Controle de Revisão	11
+13 Materialização e validação do artefato	12
 
-Referências	14
+13.1 Gate de qualidade formal	13
+
+14 Orientação operacional de aplicação	13
+
+15 Matriz de consolidação	14
+
+16 Controle de Revisão	14
+
+Referências	16
 
 ## 1 Finalidade, escopo e separação de responsabilidades
 
@@ -111,6 +119,8 @@ Ambiguidades triviais ou seguramente inferíveis podem ser resolvidas pela inter
 
 O padrão documental utiliza normas de informação e documentação de forma complementar à identidade visual institucional. As normas externas orientam os aspectos aderentes ao artefato corporativo, sem converter documentos internos em trabalhos acadêmicos.
 
+Tabela 1 — Base normativa e aplicação institucional
+
 | Referência | Papel | Aplicação institucional |
 | --- | --- | --- |
 | ABNT NBR ISO 10013:2021 | Informação documentada | Orienta desenvolvimento, manutenção e controle de informação documentada adequada às necessidades da organização. |
@@ -138,10 +148,12 @@ Quando houver template institucional vigente, utilize-o como referência visual 
 
 ## 5 Configuração de página, paleta e elementos fixos
 
+Tabela 2 — Parâmetros de página, paleta e elementos fixos
+
 | Elemento | Padrão |
 | --- | --- |
 | Formato de arquivo editável | DOCX. |
-| Formato da página | Carta / Letter - 21,59 × 27,94 cm, orientação retrato. |
+| Formato da página | A4 — 21,0 × 29,7 cm. Retrato como padrão; paisagem integral ou por seção conforme os critérios de aplicação abaixo. |
 | Margem superior | 2,2 cm. |
 | Margem inferior | 2,0 cm. |
 | Margem esquerda | 2,4 cm. |
@@ -159,6 +171,14 @@ Quando houver template institucional vigente, utilize-o como referência visual 
 | Fundo de destaque | #F2F2F2. |
 | Fundo alternado de tabela | #F7F9FB. |
 | Branco | #FFFFFF. |
+
+A orientação paisagem poderá ser utilizada integralmente ou em seções específicas quando favorecer a legibilidade, a compreensão, a organização de informações ou a apresentação de componentes estruturados, como tabelas, matrizes e diagramas. A escolha não deverá contornar inadequações de conteúdo, tipografia ou composição.
+
+Na ausência de orientação previamente estabelecida pelo solicitante ou por fonte específica aplicável, a adoção de orientação paisagem, integral ou parcial, deverá ser precedida de recomendação fundamentada e aprovação do responsável pela decisão documental. A recomendação deve indicar a configuração, as seções afetadas e os impactos pertinentes. A materialização dependente aguarda a decisão; partes independentes podem prosseguir.
+
+Em revisões de documentos existentes, preserve a orientação válida já estabelecida, salvo quando sua alteração for necessária e devidamente autorizada. A mudança de formato em documentos históricos não é retroativa; observe o escopo da revisão, as regras de vigência e a precedência de templates da seção 2.
+
+Documentos com orientação mista devem usar quebras de seção adequadas e preservar a continuidade estrutural, a paginação, a navegação e a consistência visual. Ajuste os componentes à largura útil de cada seção, sem reduzir arbitrariamente margens, tipografia ou espaçamentos.
 
 ### 5.1 Cabeçalho
 
@@ -194,6 +214,8 @@ Na composição vertical da capa, utilize 4 pt entre rótulo superior e título,
 
 ## 7 Tipografia e hierarquia visual
 
+Tabela 3 — Papéis tipográficos institucionais
+
 | Uso | Fonte | Tamanho | Peso | Cor | Espaçamento |
 | --- | --- | --- | --- | --- | --- |
 | Corpo do texto | Arial | 10 pt | Regular | Cor de texto | 4,5 pt após |
@@ -212,6 +234,7 @@ Na composição vertical da capa, utilize 4 pt entre rótulo superior e título,
 | Rodapé / paginação | Arial | 7 pt | Regular | Cor de cabeçalho e rodapé | 0 / 0 pt |
 | Entrada de Sumário - nível 1 | Arial | 9,5 pt | Negrito | Cor de texto | 1,5 pt após |
 | Referências | Arial | 10 pt | Regular | Cor de texto | 7 pt após |
+| Bloco técnico preformatado / diagrama textual | Courier New | 8,5 pt | Regular | Cor de texto | 0 / 0 pt |
 
 Não use fontes, tamanhos ou cores adicionais por preferência estética. Ênfases no corpo devem ser feitas com negrito de forma pontual. Evite sublinhado, caixa alta excessiva e variações tipográficas decorativas.
 
@@ -221,11 +244,13 @@ Elementos que exercem o mesmo papel semântico e hierárquico, especialmente tí
 
 Em componentes com cabeçalho, rótulo ou título interno associado a conteúdo subordinado, a hierarquia semântica aprovada deve ser refletida visualmente. Quando a diferenciação utilizar tamanho de fonte, o elemento de cabeçalho ou rótulo deve utilizar tamanho superior ao conteúdo correspondente, além do peso previsto para seu papel.
 
-Entrelinhamento padrão: 1,15 para corpo do texto, listas, referências e conteúdo textual de componentes; simples (1,0) para títulos, cabeçalhos, rodapés, entradas do Sumário e conteúdo de tabelas. Não altere o entrelinhamento localmente apenas para ajustar paginação.
+Entrelinhamento padrão: 1,15 para corpo do texto, listas, referências e conteúdo textual de componentes; simples (1,0) para títulos, cabeçalhos, rodapés, entradas do Sumário, conteúdo de tabelas, rótulos de componentes, blocos técnicos preformatados e diagramas textuais. Não altere o entrelinhamento localmente apenas para ajustar paginação.
 
 ## 8 Componentes documentais
 
 A escolha semântica entre prosa, lista, tabela, matriz, destaque ou outro componente é regida pela Diretriz de Qualidade e Construção de Conteúdo Documental Institucional vigente. Uma vez definido o componente adequado, aplique as regras visuais desta seção.
+
+Classifique explicitamente cada componente por sua função: prosa, título estrutural, lista, tabela ou matriz, componente de identificação, caixa de destaque, bloco técnico preformatado, diagrama textual, figura ou diagrama gráfico, e legenda. A forma de materialização não determina a classe: uma tabela de composição pode representar destaque, código ou diagrama. Use estilos semânticos identificáveis para os papéis aplicáveis, sem inferir o papel pela própria fonte, tamanho, cor ou quantidade de células.
 
 ### 8.1 Corpo do texto e listas
 
@@ -236,6 +261,8 @@ Listas utilizam o papel “Listas” da tabela tipográfica da seção 7 e perma
 ### 8.2 Caixas de destaque
 
 Quando um destaque for semanticamente justificado, o bloco deve ocupar a largura útil do conteúdo, sem bordas, com fundo “Fundo de destaque” da seção 5 e margens internas de 0,14 cm. Aplique os papéis “Rótulo de componente” e “Conteúdo de componente” da tabela tipográfica da seção 7; o conteúdo subordinado utiliza entrelinhamento 1,15.
+
+Subtipos de destaque incluem princípio, regra, critério, controle, advertência, limitação, orientação, exemplo, nota informativa e caracterização. Identifique a finalidade pelo rótulo e conteúdo; preserve o padrão visual comum, com rótulo em entrelinhamento simples e conteúdo subordinado distinto. A caixa pode ser materializada em uma célula com parágrafos distintos, em linhas próprias ou por mecanismo equivalente.
 
 Entre qualquer bloco visual estruturado e o primeiro parágrafo comum subsequente, aplique 6 pt de afastamento. Se o elemento seguinte for um título, utilize apenas o espaçamento anterior próprio desse título; não some valores.
 
@@ -256,6 +283,36 @@ Quando uma tabela ou matriz for utilizada, aplique layout fixo e limite sua larg
 - Em tabelas estruturadas com cabeçalho, alterne as linhas de corpo entre “Branco” e “Fundo alternado de tabela”, conforme a seção 5, iniciando a primeira linha em branco.
 
 - Usar negrito na primeira coluna apenas quando ela exercer função de chave ou rótulo da linha; caso contrário, mantê-la regular.
+
+### 8.4 Blocos técnicos e diagramas textuais
+
+Blocos técnicos preformatados representam código-fonte, pseudocódigo, comandos, configurações, saídas de execução, consultas e modelos estruturados. Diagramas textuais representam árvores, fluxos, transições de estados, relacionamentos e sequências. Ambos aplicam o papel da tabela tipográfica da seção 7, alinhamento à esquerda, entrelinhamento simples, fundo de destaque, margens internas de 0,14 cm e ausência de bordas. Rótulo opcional segue o papel Rótulo de componente. Preserve espaços, indentação, quebras e caracteres relevantes; mantenha o conteúdo editável e copiável, sem converter em imagem ou adicionar realce meramente estético.
+
+Não reduza a tipografia para acomodar linhas extensas; avalie a organização ou a orientação da página conforme seção 5. Em novos documentos, mantenha explicações em prosa preferencialmente fora da representação monoespaçada. Legendas identificam figuras ou tabelas e utilizam o papel Texto pequeno da seção 7. Na materialização DOCX, utilize estilos de parágrafo ou caractere semanticamente identificáveis para rótulo, conteúdo, cabeçalho e corpo de tabela, bloco técnico, diagrama textual e legenda. Identificadores de implementação podem variar, desde que o papel seja inequívoco e verificável.
+
+### 8.5 Legendas, identificação e referências cruzadas
+
+Identifique as tabelas e matrizes de conteúdo com “Tabela N — Título”, acima do componente e alinhado à esquerda da tabela; identifique figuras e diagramas gráficos de conteúdo com “Figura N — Título”, abaixo e centralizado. Diagramas textuais que exerçam função de figura podem integrar a sequência de figuras. Use o papel Texto pequeno da seção 7, entrelinhamento simples, afastamento de 3 pt entre identificação e componente e estilo semântico de legenda. Preserve a associação na paginação; uma tabela continuada em outra página conserva o mesmo número e repete seu cabeçalho quando aplicável.
+
+Numere tabelas e figuras em sequências independentes, contínuas e atualizáveis. Em DOCX, utilize campos SEQ Tabela e SEQ Figura; use campos REF e bookmarks quando houver referências cruzadas no texto. Verifique a identificação, títulos, posição, associação, sequência, caches e destinos de referências, sem declarar atualização efetiva no editor quando não testada. A classe semântica, e não o uso de tabela na composição, determina a aplicabilidade.
+
+Não numere metadados da capa, caixas de destaque e blocos técnicos preformatados; Glossário e Controle de Revisão dispensam legenda numerada por já possuírem título estrutural próprio. Quando a proveniência não for inequívoca, indique a fonte externa ou interna aplicável, ou elaboração própria quando pertinente; identifique dados fictícios e inclua notas explicativas necessárias. Posicione fonte e notas abaixo do componente, com o papel Texto pequeno. Não repita fonte inequívoca apenas por formalidade.
+
+Avalie a necessidade de listas de tabelas e figuras conforme a extensão e finalidade do documento. Quando incluídas, utilize listas atualizáveis derivadas das legendas, em seção pré-textual após o Sumário, com títulos não numerados e consistência visual e de navegação com a seção 9. Não crie listas apenas por convenção.
+
+### 8.6 Diagramas gráficos institucionais
+
+O padrão de cards é aplicável a diagramas gráficos institucionais de finalidade geral, sem substituir notações específicas necessárias (como UML ou BPMN). Use a classe semântica definida pela Diretriz de Qualidade. Preserve o padrão de identificação e numeração de figuras da seção 8.5; a legenda permanece externa à imagem. Diagramas textuais mantêm o tratamento da seção 8.4.
+
+Identidade visual: fundo geral branco (#FFFFFF), contorno externo #C5CAD1; cards com fundo #F4F6F8, contorno #D3DCE8, filete superior e conectores #2F5597, títulos #17365D, conteúdo #202020 e nota inferior #4A4A4A. As três cores de fundo e contornos específicas do diagrama não alteram os outros componentes. Evite gradientes, sombras, efeitos tridimensionais e variações sem função informativa. Use Arial ou equivalente métrico: títulos 11 pt em negrito; conteúdo 9,5 pt regular; rótulos de cenário 10 pt em negrito à esquerda; nota inferior 8,5 pt regular centralizada. As medidas são efetivas na dimensão de inserção, não em pixels.
+
+Composição de referência (em pontos): altura mínima do card 58; filete 3; contorno 1; raio inferior 3; margem horizontal interna 6 por lado; distância título/conteúdo 5; fator de entrelinhamento 1,16. Centralize o conteúdo horizontal e verticalmente; calcule a altura a partir do texto real, uniformize cards equivalentes e permita alturas distintas em níveis diferentes. Margem externa interna à figura 15; distâncias horizontal 15 e vertical 13; nota após última linha 7; rótulo de cenário 15; ramificação 24. Prefira até três cards por linha, admitindo quatro quando legíveis; centralize linhas incompletas sem ampliar cards. Adapte as medidas de referência quando necessário para preservar legibilidade, sem reduzir arbitrariamente a tipografia.
+
+Conexões: utilize setas curtas na direção real, com espessura de referência 1,25 pt, ponta de 4,6 pt e semilargura de 2,6 pt. Em sequências simples, a seta curta à esquerda da nova linha pode indicar continuidade inequívoca. Em cenários independentes ou conceitos sem precedência, não introduza conexões indevidas. Ramificações utilizam origem superior centralizada, eixo comum e setas para os destinos independentes. Decisões devem explicitar condições de saída; ciclos recorrentes devem indicar o retorno; relações técnicas devem identificar direção e natureza quando relevantes. Em topologias complexas, empregue conexões ou identificadores inequívocos, sem sobreposição.
+
+Dimensione largura e altura pela área útil da seção e página, preservando proporções; no A4 retrato padrão, largura útil aproximada de 464,8 pt. Para raster, referência de quatro pixels por ponto (288 DPI); admitem-se vetores compatíveis. Centralize a figura sem recuo indevido e preserve a associação com a legenda. Evite áreas vazias artificiais. Caso não caiba, reorganize, elimine redundâncias sem perda de conteúdo, divida em representações coerentes ou avalie paisagem conforme o checkpoint da seção 5. Não deforme nem reduza arbitrariamente fontes.
+
+Verifique a figura no documento renderizado: legibilidade, ausência de cortes e sobreposições, dimensões, alinhamento, espaçamento, cores, tipografia, direção das conexões, proporção e paginação. Figuras informativas requerem texto alternativo fiel e atualizado; para diagramas complexos, disponibilize informações essenciais em representação textual acessível. Revise a legenda, texto alternativo e referências quando alterar a figura. A inspeção de dimensões ou resolução de imagens raster não comprova sua tipografia interna. A geração pode utilizar qualquer mecanismo que satisfaça estes requisitos, sem obrigar a inclusão de diagramas ou a disponibilidade de uma ferramenta específica.
 
 ## 9 Sumário, numeração e mecanismos de navegação
 
@@ -298,6 +355,8 @@ Referências internas devem distinguir finalidade normativa de rastreabilidade d
 | Regra de rastreabilidade / A regra vigente deve permanecer desacoplada de uma versão específica; a evidência de construção deve registrar a versão concreta utilizada. Evolução normativa e rastreabilidade histórica são necessidades diferentes e não devem ser confundidas. |
 | --- |
 
+Quando a avaliação de aplicabilidade prevista na Diretriz de Qualidade indicar necessidade, apresente a Matriz de consolidação como última seção numerada de primeiro nível do conteúdo principal, antes de anexos e elementos pós-textuais. Inclua-a no Sumário quando existente. Materialize-a como tabela institucional de conteúdo, com legenda numerada e papéis de cabeçalho e corpo previstos nas seções 7, 8.3 e 8.5. Adapte as colunas à natureza das informações; favoreça a rastreabilidade às seções de origem. Não crie estilo visual exclusivo. O gate formal verifica hierarquia, posição, navegação, legenda e apresentação; a adequação semântica da síntese é avaliada pela Diretriz de Qualidade.
+
 ## 11 Autoria, contribuição e responsabilidade documental
 
 Documentos institucionais devem distinguir, quando aplicável, autoria intelectual, responsabilidade institucional, colaboração, revisão e aprovação. Esses papéis podem coincidir na mesma pessoa, mas não devem ser tratados como equivalentes apenas por conveniência de identificação.
@@ -305,6 +364,8 @@ Documentos institucionais devem distinguir, quando aplicável, autoria intelectu
 A classificação adota subsidiariamente princípios de contributorship do CRediT e de autoria responsável do ICMJE, adaptados ao contexto corporativo; não constitui adoção literal de critérios de publicação acadêmica.
 
 ### 11.1 Papéis e critérios
+
+Tabela 4 — Papéis de autoria, contribuição e responsabilidade
 
 | Papel | Critério institucional | Responsabilidade associada |
 | --- | --- | --- |
@@ -333,7 +394,7 @@ Todo documento institucional versionado deve possuir Controle de Revisão nas se
 
 Ao alterar documento existente, preserve as entradas anteriores e acrescente nova linha; não reescreva o histórico. Mudanças que alterem substancialmente finalidade, abrangência ou arquitetura normativa justificam revisão principal; mudanças que preservem o propósito e refinam regras podem evoluir versão secundária, conforme a governança aplicável.
 
-A necessidade semântica de glossário é definida pela Diretriz de Qualidade e Construção de Conteúdo Documental Institucional vigente. Quando houver glossário formal, apresente-o como elemento não numerado, organizado de forma consistente e, quando aplicável, em ordem alfabética.
+A necessidade semântica de glossário é definida pela Diretriz de Qualidade e Construção de Conteúdo Documental Institucional vigente. Quando necessário, apresente o Glossário após o conteúdo principal e seus anexos, antes do Controle de Revisão (ou das Referências, quando não houver Controle de Revisão). Use título não numerado “Glossário”, com o papel Título nível 1 da seção 7, e inclua-o no Sumário, quando existente. Organize os termos em ordem alfabética em tabela de duas colunas (Termo e Definição), utilizando os papéis de cabeçalho e corpo de tabela da seção 7 e as regras da seção 8.3. O gate formal deve conferir posição, estrutura, tipografia e navegação aplicáveis.
 
 ## 13 Materialização e validação do artefato
 
@@ -362,7 +423,24 @@ A produção de um DOCX institucional não termina quando o conteúdo foi inseri
 
 Para aplicar esta diretriz, identifique primeiro o template e as fontes específicas incidentes; consulte os pontos canônicos desta diretriz para configuração, paleta, tipografia e demais requisitos formais; materialize o conteúdo aprovado sem recriar nem duplicar parâmetros; e execute a validação da seção 13 antes da liberação. A qualidade e a construção do conteúdo permanecem sob a Diretriz de Qualidade e Construção de Conteúdo Documental Institucional vigente. Quando a execução for realizada por IA, o comportamento operacional é regido adicionalmente pelo Contrato Operacional de Execução Documental por IA vigente. Esta seção orienta a aplicação e não substitui nem resume as especificações das seções anteriores.
 
-## 15 Controle de Revisão
+## 15 Matriz de consolidação
+
+Síntese para consulta rápida dos critérios desenvolvidos neste documento. As referências remetem às seções de origem, que prevalecem quanto às condições, exceções e detalhes de aplicação.
+
+Tabela 5 — Consolidação dos critérios e referências
+
+| Dimensão | Síntese | Referência |
+| --- | --- | --- |
+| Precedência | Aplicar fontes e templates específicos pertinentes; explicitar conflitos materiais. | §§ 1–4 |
+| Página e orientação | A4 retrato como padrão; paisagem integral ou mista com decisão estabelecida ou aprovação prévia. | § 5 |
+| Capa e papéis | Identificar responsabilidade e autoria separadamente; registrar contribuições e auxílio de IA quando aplicável. | §§ 6, 11 |
+| Tipografia | Usar papéis semânticos e verificar formatação efetiva; respeitar parâmetros por função. | §§ 7–8 |
+| Componentes | Identificar tabelas e figuras; preservar exceções, referências, legibilidade, proporções e acessibilidade dos diagramas. | §§ 8.5–8.6 |
+| Navegação e síntese | Preservar hierarquia, sumário e paginação; matriz de consolidação quando aplicável, antes de anexos. | §§ 9–10 |
+| Elementos finais | Glossário quando necessário; controle de revisão em documento versionado; referências ao final quando existentes. | §§ 10, 12 |
+| Gate formal | Verificar apresentação, estrutura, consistência e condições de consumo; não presumir verificações não realizadas. | §§ 13–14 |
+
+## 16 Controle de Revisão
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
@@ -383,8 +461,9 @@ Para aplicar esta diretriz, identifique primeiro o template e as fontes específ
 | 3.3 | 21/10/2026 | Consolidação de fonte única para parâmetros formais; ampliação da paleta como referência canônica sem alteração da identidade visual; substituição de valores duplicados por remissões; explicitação de que propriedades críticas de conformidade não podem depender apenas de inferência visual; redução da instrução operacional consolidada para orientação de aplicação; normalização da referência à ABNT NBR 14724:2024 Versão Corrigida:2025; promoção como diretriz institucional vigente após revisão cruzada e validação dirigida. |
 | 3.4 | 23/10/2026 | Verificação da integridade estrutural OOXML e do reconhecimento de títulos; priorização de Sumário atualizável baseado em títulos e redução de bookmarks redundantes; reforço do gate formal para navegação. Validada nos testes A/B/C e R01 e promovida à vigência em 26/10/2026. |
 | 3.5 | 17/11/2026 | Saneamento exclusivamente formal da materialização OOXML: inclusão de w:val="clear" nos sombreamentos incompletos e reordenação de w:tblPr. Nenhuma regra de apresentação, valor tipográfico ou arquitetura normativa foi alterada. Identificação, referências e histórico atualizados, com preservação das entradas anteriores. |
+| 3.6 | 24/11/2026 | Proposta de adoção do formato A4, retrato como padrão e paisagem integral ou por seção mediante decisão estabelecida ou aprovação prévia. Preservados os demais parâmetros e a precedência de templates. Materialização e testes atualizados; homologação pendente. Complementação candidata rc.4: classificação semântica explícita, papéis de blocos técnicos e diagramas textuais e correção formal do destaque Gate de qualidade. Complementação candidata rc.5: estrutura e gate formal do glossário; saneamento da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): identificação numerada, posicionamento, exceções, proveniência, referências cruzadas e listas condicionais de tabelas e figuras; adequação da própria materialização. Complementação candidata rc.8 (27/11/2026): matriz de consolidação; estrutura, legenda e navegação. Complementação candidata rc.9 (27/11/2026): padrão de diagramas gráficos, identidade visual, dimensões, acessibilidade e gate formal. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
 
-Referências
+## Referências
 
 ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR ISO 10013:2021: Sistemas de gestão da qualidade - Orientação para informação documentada. Rio de Janeiro: ABNT, 2021.
 

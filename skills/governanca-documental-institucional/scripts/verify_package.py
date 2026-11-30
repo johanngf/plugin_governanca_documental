@@ -62,6 +62,11 @@ def main():
             expected_status='candidate' if '-' in version else 'stable'
             if release_status!=expected_status:
                 errors.append(f'Versão {version} exige release_status {expected_status!r}, recebido {release_status!r}')
+        diagram=meta.get('diagram_renderer',{})
+        dg=ROOT/'scripts'/'render_diagram.py'
+        if (diagram.get('path')!='scripts/render_diagram.py' or not dg.is_file()
+            or sha(dg)!=diagram.get('sha256') or dg.stat().st_size!=diagram.get('size_bytes')):
+            errors.append('Gerador de diagramas ausente ou hash/tamanho divergente')
         entries=meta.get('sources',[])
         if len(entries)!=4:errors.append('Manifesto deve ter 4 fontes')
         paths=set()

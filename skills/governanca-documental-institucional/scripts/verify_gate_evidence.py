@@ -14,7 +14,7 @@ from typing import Optional
 
 from audit_docx import audit
 
-SUPPORTED_PROFILES = ('none', 'institutional-v3.4', 'institutional-v3.5')
+SUPPORTED_PROFILES = ('none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6')
 COVER_KEYS = ('checked', 'metadata_table_found', 'responsavel_present',
               'autoria_present', 'separate_fields', 'values_present')
 

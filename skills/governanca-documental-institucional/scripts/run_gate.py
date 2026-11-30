@@ -41,7 +41,7 @@ def environment(docx):
     }
 
 
-def run(docx, output_dir, profile='institutional-v3.5', cover=True, bookmark_pages=None, exception_reason=None):
+def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pages=None, exception_reason=None):
     if output_dir.exists():
         raise FileExistsError('A pasta de saída deve ser nova; não sobrescrever evidências: ' + str(output_dir))
     output_dir.mkdir(parents=True, exist_ok=False)
@@ -141,8 +141,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('docx', type=Path)
     ap.add_argument('--output-dir', type=Path)
-    ap.add_argument('--profile', default='institutional-v3.5',
-                    choices=['none', 'institutional-v3.4', 'institutional-v3.5'])
+    ap.add_argument('--profile', default='institutional-v3.6',
+                    choices=['none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6'])
     ap.add_argument('--no-standard-cover', action='store_true',
                     help='Uso excepcional: não valida capa e exige decisão manual separada; NÃO libera gate completo')
     ap.add_argument('--cover-exception-reason', type=str,

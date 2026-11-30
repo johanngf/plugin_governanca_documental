@@ -57,7 +57,7 @@ class TestCoverGateEvidence(unittest.TestCase):
         self.assertEqual(proc.returncode,0)
         self.assertTrue(data['cover_roles']['separate_fields'])
         self.assertTrue(data['cover_roles']['values_present'])
-        self.assertEqual(data['auditor_version'],'1.1.0')
+        self.assertEqual(data['auditor_version'],'1.2.0')
         checked=subprocess.run([sys.executable,str(VERIFY),str(self.doc),str(self.report),'--require-cover-roles'],
                                capture_output=True,text=True)
         self.assertEqual(checked.returncode,0)
