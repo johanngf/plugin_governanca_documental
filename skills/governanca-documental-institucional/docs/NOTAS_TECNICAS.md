@@ -69,3 +69,39 @@ Esses achados não alteram a autoridade institucional das fontes nem implicam au
 - `verify_gate_evidence.py` rejeita relatório JSON sem campos essenciais, com SHA divergente, com `ok=false`, com erros reportados, ou com evidência incompleta de identificação de capa quando ela é exigida. Pode validar um relatório de auditor independente somente após sua normalização fiel para o esquema declarado. Não autentica logs nem prova ordem temporal do gate.
 - A Skill instrui a entregar o relatório JSON ao lado do DOCX; uma resposta textual dizendo que auditou não constitui evidência suficiente. Não autoriza afirmar resultados de ferramentas indisponíveis.
 - Regressões dirigidas: BT-01 da terceira bateria deve falhar por dois papéis ausentes; BT-05 aprovado anteriormente deve passar na conferência de presença dos papéis, mantendo avisos conhecidos sobre campos que requerem validação independente.
+
+## Revisão 1.2.0-rc.1 — 24/11/2026
+
+- Padronização 3.6 candidata: A4 retrato como padrão; paisagem ou orientação mista mediante decisão já estabelecida ou aprovação prévia fundamentada.
+- Perfil `institutional-v3.6` é o padrão do orquestrador e do bootstrap; os perfis 3.4 e 3.5 continuam disponíveis apenas para auditoria histórica. O auditor direto mantém perfil `none` por padrão para não impor parâmetros quando templates específicos prevalecerem.
+- A4 em twips: 11906 × 16838 (retrato), inverso em paisagem; tolerância de 2 twips apenas para arredondamentos de serialização, sem tolerância estética. A orientação omitida é interpretada como retrato.
+- Largura de tabelas fixas de primeiro nível em seções simples: análise conservadora das dimensões explicitadas e do recuo; não substitui renderização nem verifica todas as formas de posicionamento.
+- Outras três normas e transcrições preservadas byte a byte; referências a 3.5 são históricas e não concorrentes.
+- A aprovação de uma orientação é decisão operacional; não pode ser autenticada por auditoria isolada.
+
+## Revisão 1.2.0-rc.2 — consistência tipográfica em células
+
+O auditor verifica fonte e tamanho efetivos de texto latino para os quatro papéis reconhecidos em células. Contexto da capa, cabeçalhos explicitamente marcados e nomes de estilos reconhecidos permitem classificar papéis sem inferir o papel a partir do tamanho observado. Resolve propriedades diretas de run, estilos de caractere, estilo de parágrafo (inclusive padrão e basedOn) e defaults de documento, com resolução de fontes de tema latino quando disponível. Não confunde propriedades do marcador de parágrafo com o run existente. Divergências comprovadas de fonte/tamanho e de papel aplicado são erros; definições de estilos divergentes e estilos diferentes para o mesmo papel são advertências para análise. Não se tenta resolver integralmente a cascata Word, incluindo formatação condicional de tabela, numeração, scripts complexos e elementos não reconhecidos: nesses casos emitir limitações e exigir revisão. Caixas de destaque sem papéis identificáveis não são presumidas como tabelas de dados. Peso, cor e layout continuam sujeitos à verificação formal. O perfil v3.6 mantém A4; os perfis históricos mantêm Carta, mas recebem a nova cobertura tipográfica. A melhoria não altera nenhuma fonte normativa.
+
+
+## Revisão 1.2.0-rc.3 — saneamento de fontes
+
+Qualidade 1.4 e Contrato 0.9 candidatos corrigem, respectivamente, 3 e 16 ocorrências de tamanho efetivo em células, preservam regras e histórico e adotam A4 retrato. Sumários atualizáveis, identificação, referências e hashes atualizados. Padronização 3.6 e Modelo Formal 0.5 permanecem byte a byte idênticos aos da rc.2. O Modelo mantém materialização histórica Carta. Nenhuma alteração de critérios do auditor; apenas identificação da nova revisão e regeneração do payload. Homologação no host e aprovação das fontes pendentes.
+ A inspeção manual corrigiu também a distinção tipográfica do bloco Gate de qualidade (Qualidade, tabela 12). Os 73 testes de regressão passaram em lotes; foram verificados 60 campos PAGEREF nas novas revisões.
+
+## Revisão 1.2.0-rc.4 — classificação semântica e saneamento formal
+
+Padronização 3.6 candidata define classes semânticas e bloco técnico/diagrama textual (Courier New 8,5 pt). Qualidade 1.4 e Contrato 0.9 candidatos recebem estilos identificáveis; Modelo Formal 0.6 candidato preserva estados, transições e invariantes de 0.5, com A4 e Sumário atualizável. A seção 8.4 da Padronização consolida as regras de blocos técnicos. O auditor reconhece papéis semânticos em células e parágrafos explícitos no corpo, não infere papel pela fonte/tamanho e mantém advertências de incerteza. Verifica peso quando determinado sem ambiguidade para rótulos, cabeçalhos, código, diagrama e legenda; não resolve todos os casos de peso, cor, cascata condicional, espaçamento, layout e conteúdo aninhado. Os perfis históricos continuam disponíveis. A conformidade semântica da classificação e as decisões de orientação exigem inspeção própria. As quatro fontes passam no escopo auditado em A4; 119 caches PAGEREF conferidos na renderização local. Atualização de TOC no Word permanece pendente. Nenhuma vigência ou liberação institucional antecipada.
+
+## Revisão focalizada rc.5
+
+Ordem interna de `w:pPr` (sequência CT_PPr, conferida na implementação python-docx) e detector restrito de afastamento interno indevido na capa H-08. A validação é parcial: não mede layout nem verifica XSD integral. H-07 permanece fora do escopo por decisão do solicitante.
+
+## Consolidação rc.5 — 25/11/2026
+
+Saneadas 11 inversões internas de w:pPr nas quatro fontes candidatas; preservados estados e transições. Qualidade 1.4 e Padronização 3.6 complementadas com critérios de glossário condicional, avaliação obrigatória de aplicabilidade e materialização padronizada. H-08 e H-09 originais bloqueados, respectivamente por afastamento interno e três divergências tipográficas mais uma inversão w:pPr. 89 testes distintos aprovados em lotes. Quatro advertências de atualização de TOC no Word mantidas; H-07 excluído por decisão do solicitante. Homologação no host pendente.
+
+
+## Promoção estável — 30/11/2026
+
+Plugin 0.3.0 / Skill 1.2.0. Quatro fontes aprovadas; registros administrativos atualizados, regras preservadas. Regressão local: 140 testes em 13 módulos. Quatro auditorias parciais sem erros, oito advertências de atualização de campos no Word; 125 caches confrontados com mapas preservados. D-00 demonstrou recuperação e execução do gerador oficial no host; D-01/D-02 usaram alternativas, D-03 parcialmente demonstrado com controle local complementar. H-07 excluído. O transporte dos scripts varia por host. A distribuição não substitui os gates nem autoriza automaticamente a liberação institucional de resultados.

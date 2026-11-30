@@ -1,5 +1,12 @@
 # Changelog
 
+## Plugin 0.3.0 / Skill 1.2.0 — aprovado em 2026-11-30
+
+- Integração dos 41 arquivos do instalável aprovado, com inventário de origem e preservação do histórico da v0.2.2.
+- Promoção da RC.9 com Qualidade 1.4, Padronização 3.6, Contrato 0.9 e Modelo Formal 0.6.
+- Regressão e verificadores atualizados para o pacote vigente. O CI instala as dependências exigidas pelos testes de figuras e pelo reparador.
+- A distribuição pública do ZIP original foi autorizada após as notas iniciais. Tag, release e atualização do portal seguem como etapas posteriores.
+
 ## Correção local do CI pré-release — 2026-11-19
 
 - Após integração do PR #2 em `446f175`, a execução remota `44596360350` revelou ausência de `lxml`: quatro verificadores aprovados, erro de importação da suíte original e suíte do repositório não executada.

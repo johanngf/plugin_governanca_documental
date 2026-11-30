@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Contrato_Operacional_Execucao_Documental_por_IA_v0.8.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Contrato_Operacional_Execucao_Documental_por_IA_v0.9.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Contrato_Operacional_Execucao_Documental_por_IA_v0.8
+# Transcrição de consulta — Contrato_Operacional_Execucao_Documental_por_IA_v0.9
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Especificação operacional do workflow institucional de governança documental 
 | Finalidade | Definir o comportamento operacional esperado de uma IA ao criar, revisar, evoluir, corrigir ou materializar documentos institucionais submetidos ao sistema de governança documental. |
 | --- | --- |
 | Escopo | Fluxos institucionais de execução documental por IA, independentemente de fornecedor, modelo, aplicação ou arquitetura de implementação, em conjunto com as fontes normativas e específicas aplicáveis. |
-| Versão | 0.8 - Gate de integridade estrutural e compatibilidade de navegação; saneamento formal |
-| Data de referência | 17 de novembro de 2026 |
-| Situação | Especificação operacional institucional vigente; substitui a versão 0.7 a partir de 17 de novembro de 2026. |
+| Versão | 0.9 — saneamento tipográfico e adequação formal a A4 |
+| Data de referência | 30 de novembro de 2026 |
+| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e materializado com auxílio de IA generativa. A validação da aplicabilidade, da evolução do workflow e da versão adotada permanece sob responsabilidade humana. |
@@ -35,7 +35,7 @@ Sumário
 
 5 Compreensão prévia da atividade	4
 
-6 Verificação da premissa de intervenção	5
+6 Verificação da premissa de intervenção	4
 
 6.1 Condição confirmada	5
 
@@ -45,43 +45,45 @@ Sumário
 
 7 Política de autonomia e escalonamento humano	5
 
-8 Construção e revisão do conteúdo	6
+8 Construção e revisão do conteúdo	5
 
 9 Gate de qualidade do conteúdo	6
 
-10 Transição para materialização	7
+10 Transição para materialização	6
 
 11 Materialização institucional	7
 
 12 Gate do artefato	7
 
-12.1 Verificação da mudança realizada	8
+12.1 Verificação da mudança realizada	7
 
-12.2 Evidência de preservação de escopo	8
+12.2 Evidência de preservação de escopo	7
 
 12.3 Consistência entre elementos equivalentes	8
 
 13 Integridade da mudança declarada	8
 
-14 Evidência e relato de execução	9
+14 Evidência e relato de execução	8
 
 14.1 Rastreabilidade de verificações externas	9
 
-15 Ciclos de correção	10
+15 Ciclos de correção	9
 
-16 Rastreabilidade das fontes internas	10
+16 Rastreabilidade das fontes internas	9
 
-17 Preservação do histórico	10
+17 Preservação do histórico	9
 
 18 Condição de liberação	10
 
-19 Independência de implementação	11
+19 Independência de implementação	10
 
-20 Estado de maturidade	11
+20 Estado de maturidade	10
 
-21 Controle de Revisão	12
+21 Matriz de consolidação	11
 
-Referências	14
+22 Controle de Revisão	12
+
+Referências	13
 
 ## 1 Finalidade
 
@@ -111,6 +113,8 @@ Correção mínima suficiente. Em revisão ou correção, a IA deve alterar some
 
 A execução pode receber combinações diferentes de entradas conforme a atividade. A ausência de determinada classe não implica automaticamente impedimento da execução; a IA deve avaliar se as informações disponíveis são suficientes sem inventar conteúdo ou tomar decisão material não autorizada.
 
+Tabela 1 — Classificação das entradas do workflow
+
 | Classe | Exemplos | Tratamento esperado |
 | --- | --- | --- |
 | Solicitação | Objetivo, alteração desejada, problema alegado | Define a necessidade imediata, mas não constitui automaticamente evidência factual. |
@@ -131,6 +135,8 @@ Quando houver fontes internas concorrentes, a IA deve identificar abrangência, 
 ## 5 Compreensão prévia da atividade
 
 Antes de construir, revisar ou corrigir conteúdo, a IA deve determinar, na medida necessária ao caso, os elementos abaixo. Essa análise não exige necessariamente interação com o usuário: quando o contexto permitir conclusão segura, a IA deve prosseguir sem transformar o workflow em sequência burocrática de confirmações.
+
+Tabela 2 — Dimensões da compreensão prévia
 
 | Dimensão | Resultado esperado |
 | --- | --- |
@@ -170,6 +176,8 @@ Se a IA não possuir capacidade técnica suficiente para verificar a premissa, d
 
 A IA deve diferenciar questões que pode resolver autonomamente daquelas que exigem decisão humana. O escalonamento deve ser pontual: a existência de pendência em uma parte do trabalho não deve impedir o avanço de partes independentes executáveis com segurança.
 
+Tabela 3 — Condutas de autonomia e escalonamento humano
+
 | Situação | Conduta |
 | --- | --- |
 | Ambiguidade trivial ou seguramente inferível | Resolver autonomamente. |
@@ -201,6 +209,8 @@ Quando uma afirmação material depender de fonte externa verificável e a IA po
 ## 9 Gate de qualidade do conteúdo
 
 Antes da materialização final, a IA deve realizar revisão crítica do conteúdo produzido. O gate somente é aprovado quando houver evidência suficiente dos critérios abaixo.
+
+Tabela 4 — Critérios do gate de qualidade do conteúdo
 
 | Critério | Verificação |
 | --- | --- |
@@ -270,6 +280,8 @@ Quando o artefato possuir elementos semanticamente equivalentes, como títulos d
 
 Toda afirmação da IA sobre ações executadas deve corresponder ao estado observável do objeto produzido.
 
+Tabela 5 — Categorias de integridade da mudança
+
 | Categoria | Significado |
 | --- | --- |
 | Ação pretendida | Aquilo que deveria ser executado. |
@@ -326,6 +338,8 @@ Mudanças devem ser incorporadas conforme sua natureza e impacto, sem reescrever
 
 Um documento somente pode ser considerado pronto quando as condições aplicáveis abaixo estiverem satisfeitas.
 
+Tabela 6 — Condições de liberação documental
+
 | Dimensão | Condição |
 | --- | --- |
 | Fontes | Fontes aplicáveis foram identificadas e tratadas segundo seu papel; o conteúdo necessário para aplicar regras por remissão esteve efetivamente acessível ou sua indisponibilidade foi registrada e tratada como pendência/limitação antes da liberação. |
@@ -363,7 +377,23 @@ A bateria dirigida executada sobre a versão 0.4 confirmou os comportamentos esp
 
 Na consolidação prévia à promoção, a revisão de consumo das fontes identificou duas condições operacionais adicionais: a necessidade de acesso efetivo ao conteúdo de regras referenciadas e o comportamento explícito quando uma decisão humana material é necessária, mas não há resposta disponível na execução. A versão 0.6 incorpora essas condições sem alterar estados ou transições do Modelo Formal v0.4. O T09 confirmou o bloqueio localizado quando uma fonte específica obrigatória está indisponível, sem impedir Resultados independentes; o T10 confirmou a manutenção do bloqueio quando uma decisão humana material é necessária e não há resposta disponível, sem adoção de valor padrão ou inferência substitutiva. Com esses deltas validados e a revisão cruzada final concluída, a versão 0.6 foi promovida à vigência naquela revisão.
 
-## 21 Controle de Revisão
+## 21 Matriz de consolidação
+
+Síntese para consulta rápida dos critérios desenvolvidos neste documento. As referências remetem às seções de origem, que prevalecem quanto às condições, exceções e detalhes de aplicação.
+
+Tabela 7 — Consolidação dos critérios e referências
+
+| Dimensão | Síntese | Referência |
+| --- | --- | --- |
+| Entradas e fontes | Classificar entradas e fontes aplicáveis; compreender atividade e condições antes de executar. | §§ 3–5 |
+| Premissa de intervenção | Confirmar a condição no artefato; distinguir ausência de defeito de condição não verificável. | § 6 |
+| Autonomia | Resolver questões inferíveis; escalar decisões materiais e bloquear apenas dependências afetadas. | § 7 |
+| Conteúdo e materialização | Construir, integrar e validar conteúdo antes da materialização; observar regras de intervenção formal. | §§ 8–12 |
+| Integridade e evidência | Comprovar mudança e preservação de escopo; distinguir ações realizadas, verificadas e limitações. | §§ 13–14 |
+| Correção e histórico | Repetir gates afetados após correções; rastrear fontes e preservar histórico. | §§ 15–17 |
+| Liberação | Liberar apenas resultados válidos, sem conflitos materiais ocultos e com evidências aplicáveis. | § 18 |
+
+## 22 Controle de Revisão
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
@@ -375,11 +405,16 @@ Na consolidação prévia à promoção, a revisão de consumo das fontes identi
 | 0.6 | 21/10/2026 | Inclusão da exigência de acessibilidade efetiva do conteúdo necessário das fontes referenciadas; proibição de reconstrução de regra indisponível por memória, aparência ou inferência; definição de comportamento para decisão ou informação material sem resposta humana disponível; validação dirigida desses deltas nos testes T09 e T10; atualização da condição de liberação e do estado de maturidade; compatibilidade confirmada com o Modelo Formal v0.4; promoção como especificação operacional institucional vigente. |
 | 0.7 | 23/10/2026 | Verificação positiva de títulos, integridade OOXML e navegação no ambiente de consumo; validada nos testes A/B/C e R01 com Word para Web. Estados e transições do Modelo Formal v0.4 preservados. Promovida à vigência em 26/10/2026. |
 | 0.8 | 17/11/2026 | Saneamento OOXML de w:shd e w:tblPr; identificação e referências atualizadas. Regras e histórico preservados. |
+| 0.9 | 24/11/2026 | Saneamento formal: correção de 16 ocorrências de tamanho efetivo em células; adequação a A4 retrato e atualização da navegação e identificação. Preservados conteúdo normativo e histórico. Candidata à homologação. Complementação candidata rc.4: identificação semântica dos componentes, sem mudança das regras. Complementação candidata rc.5: saneamento exclusivo da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): materialização de legendas numeradas em componentes de conteúdo, conforme Padronização 3.6 candidata; regras e conteúdo normativo preservados. Complementação candidata rc.8 (27/11/2026): matriz de consolidação como síntese não normativa autônoma, sem alteração das regras. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
 
 Referências
 
-MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental Institucional. Versão 1.3. Diretriz institucional vigente, 2026.
+MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental Institucional. Versão 1.3. Fonte utilizada na revisão anterior, 2026.
 
-MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.5. Diretriz institucional vigente, 2026.
+MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental Institucional. Versão 1.4. Candidata integrante da mesma distribuição; conteúdo normativo preservado, 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.5. Fonte utilizada na revisão anterior, 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.6. Candidata utilizada nesta revisão formal, 2026.
 
 MUNZLINGER, Johann. Modelo Formal do Workflow de Execução Documental por IA. Versão 0.5. Especificação institucional, 2026.

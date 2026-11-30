@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Modelo_Formal_Workflow_Execucao_Documental_IA_v0.5.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Modelo_Formal_Workflow_Execucao_Documental_IA_v0.5
+# Transcrição de consulta — Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6
 
 GOVERNANÇA DOCUMENTAL
 
@@ -12,9 +12,9 @@ Especificação formal do lifecycle de Solicitações, Resultados e Unidades de 
 | Finalidade | Formalizar estados, transições, gates, retornos, checkpoints, cancelamentos e condições de liberação do workflow de execução documental por IA. |
 | --- | --- |
 | Escopo | Decomposição de Solicitações em Resultados e UEs; integração; validação de conteúdo e artefato; preservação de escopo; suspensão, cancelamento e liberação. |
-| Versão | 0.5 - Saneamento formal OOXML, sem alteração do workflow |
-| Data de referência | 17 de novembro de 2026 |
-| Situação | Especificação institucional vigente; substitui a versão 0.4 a partir de 17 de novembro de 2026, sem alteração de estados, transições ou invariantes. |
+| Versão | 0.6 — Saneamento formal e classificação de componentes |
+| Data de referência | 30 de novembro de 2026 |
+| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e materializado com auxílio de IA generativa; validação institucional permanece sob responsabilidade humana. |
@@ -43,49 +43,51 @@ Sumário
 
 4 Estados da Unidade de Execução	4
 
-4.1 Gate de premissa	5
+4.1 Gate de premissa	4
 
 4.2 Transições da UE	5
 
-4.3 Clarificações de percurso da UE	6
+4.3 Clarificações de percurso da UE	5
 
-5 Dependências do Resultado	6
+5 Dependências do Resultado	5
 
 6 Estados do Resultado	6
 
-6.1 Transições do Resultado	7
+6.1 Transições do Resultado	6
 
-6.2 Clarificações de escolha e retorno	8
+6.2 Clarificações de escolha e retorno	7
 
-7 Fluxos principais	8
+7 Fluxos principais	7
 
-7.1 Criação documental	8
+7.1 Criação documental	7
 
-7.2 Resultado exclusivamente textual	8
+7.2 Resultado exclusivamente textual	7
 
 7.3 Intervenção exclusivamente formal	8
 
 7.4 Encerramento legítimo sem alteração	8
 
-7.5 Checkpoint humano	9
+7.5 Checkpoint humano	8
 
-7.6 Cancelamento	9
+7.6 Cancelamento	8
 
-8 Integração e gate global de conteúdo	9
+8 Integração e gate global de conteúdo	8
 
-9 Paralelismo lógico e regra de entrega	9
+9 Paralelismo lógico e regra de entrega	8
 
-10 Checkpoint humano	10
+10 Checkpoint humano	9
 
-11 Cancelamento e terminalidade	10
+11 Cancelamento e terminalidade	9
 
-12 Invariantes do modelo	10
+12 Invariantes do modelo	9
 
-13 Evidências de validação do modelo	11
+13 Evidências de validação do modelo	10
 
-14 Instrução operacional consolidada	11
+14 Instrução operacional consolidada	10
 
-15 Controle de Revisão	12
+15 Matriz de consolidação	11
+
+16 Controle de Revisão	11
 
 Referências	12
 
@@ -112,6 +114,8 @@ A estrutura possui três conceitos: Solicitação, Resultado e Unidade de Execu�
 | Solicitação /     │ /     ├── Resultado A /     │      ├── UE-01 /     │      ├── UE-02 /     │      └── UE-03 /     │ /     └── Resultado B /            └── UE-04 |
 | --- |
 
+Figura 1 — Decomposição de uma Solicitação em Resultados e UEs
+
 ### 2.1 Solicitação
 
 Representa a necessidade apresentada pelo solicitante. Pode originar um ou mais Resultados independentes.
@@ -135,7 +139,11 @@ UEs independentes podem produzir conteúdo, change sets, decisões, evidências 
 | UE-01 — revisão conceitual ─────────┐ /                                       │ / UE-02 — correção ortográfica ─────────┼──► Integração /                                       │ / UE-03 — revisão de referências ───────┘ /                                             │ /                                             ▼ /                                  Conteúdo consolidado único |
 | --- |
 
+Figura 2 — Composição e concorrência de Unidades de Execução
+
 A alteração do artefato consolidado ocorre depois da integração. Independência lógica não implica execução técnica simultânea.
+
+Tabela 1 — Tipos de saída e exemplos
 
 | Tipo de saída | Exemplo |
 | --- | --- |
@@ -147,6 +155,8 @@ A alteração do artefato consolidado ocorre depois da integração. Independên
 | Nenhuma alteração | Premissa alegada não confirmada. |
 
 ## 4 Estados da Unidade de Execução
+
+Tabela 2 — Estados da Unidade de Execução
 
 | Código | Estado | Significado |
 | --- | --- | --- |
@@ -166,7 +176,11 @@ Quando a intervenção depender de defeito ou condição alegada, a premissa dev
 | U1 QUALIFICADA /       │ /       ▼ /  Verificar premissa /       │ /       ├── confirmada ─────────────► U2 EM_EXECUÇÃO /       ├── não confirmada ─────────► U5 ENCERRADA SEM ALTERAÇÃO /       └── não verificável e indispensável ─► U4 AGUARDANDO |
 | --- |
 
+Figura 3 — Verificação da premissa de intervenção
+
 ### 4.2 Transições da UE
+
+Tabela 3 — Transições da Unidade de Execução
 
 | ID | Origem | Condição | Destino |
 | --- | --- | --- | --- |
@@ -203,6 +217,8 @@ Cada Resultado possui um conjunto explícito de UEs obrigatórias. Uma UE é con
 
 ## 6 Estados do Resultado
 
+Tabela 4 — Estados do Resultado
+
 | Código | Estado | Significado |
 | --- | --- | --- |
 | R0 | AGUARDANDO_UNIDADES | Uma ou mais UEs obrigatórias ainda não foram resolvidas. |
@@ -217,6 +233,8 @@ Cada Resultado possui um conjunto explícito de UEs obrigatórias. Uma UE é con
 | RC | CANCELADO | O Resultado foi encerrado por decisão explícita de não prosseguir antes da liberação. |
 
 ### 6.1 Transições do Resultado
+
+Tabela 5 — Transições do Resultado
 
 | ID | Origem | Condição | Destino |
 | --- | --- | --- | --- |
@@ -262,30 +280,42 @@ RT22 só se aplica antes de R7. Depois de R7, eventual revogação, substituiç�
 | R0 → R1 → R2 → R3 → R4 → R5 → R7 /                          └─ quando alteração existente exigir comparação: R5 → R6 → R7 |
 | --- |
 
+Figura 4 — Fluxo de criação documental
+
 ### 7.2 Resultado exclusivamente textual
 
 | R0 → R1 → R2 → R3 → R7 |
 | --- |
+
+Figura 5 — Fluxo de Resultado exclusivamente textual
 
 ### 7.3 Intervenção exclusivamente formal
 
 | R0 → R1 ──RT21──► R4 → R5 → R6 → R7 /  / Pré-condições: base semanticamente válida; escopo exclusivamente formal; nenhuma UE introduziu alteração semântica. |
 | --- |
 
+Figura 6 — Fluxo de intervenção exclusivamente formal
+
 ### 7.4 Encerramento legítimo sem alteração
 
 | UE obrigatória → U5 / Resultado: R0 → R1 → R2 → R3 → R7 /  / Saída final: comunicação de que a intervenção era desnecessária. |
 | --- |
+
+Figura 7 — Encerramento legítimo sem alteração
 
 ### 7.5 Checkpoint humano
 
 | Resultado pré-R7 ──RT17──► RH / UE em U2 ──UT11──► U6 /  / Retorno sem alteração material: RH → estado suspenso; U6 → U2 ou U1 via UT12 / Feedback que altera conteúdo sem reabrir UE obrigatória: RH → R2 / Feedback que reabre/cria UE obrigatória: RH → R0 / Feedback apenas formal: RH → R4 |
 | --- |
 
+Figura 8 — Fluxo de checkpoint humano
+
 ### 7.6 Cancelamento
 
 | Qualquer Resultado pré-R7 ──RT22──► RC / UEs não concluídas: U0/U1/U2/U4/U6 ──UT13──► UC / UEs já U3/U5 permanecem como registro histórico. / Nenhum gate posterior é executado. |
 | --- |
+
+Figura 9 — Fluxo de cancelamento
 
 ## 8 Integração e gate global de conteúdo
 
@@ -305,6 +335,8 @@ Independência de UEs não obriga execução simultânea. A implementação pode
 | --- |
 | Um Resultado somente é entregue como resultado final quando alcança R7 — LIBERADO. |
 
+Tabela 6 — Condições para entrega final
+
 | Situação | Entrega final? |
 | --- | --- |
 | UE em U3 | Não. |
@@ -320,6 +352,8 @@ Resultados independentes podem alcançar R7 em momentos diferentes sem que isso 
 
 RH é excepcional e deliberado. Ao entrar em RH, o Resultado deixa de avançar. UEs em U2 passam para U6. UEs já concluídas ou já bloqueadas mantêm seus estados.
 
+Tabela 7 — Tratamento da Unidade de Execução em checkpoint humano
+
 | Estado da UE ao entrar em RH | Tratamento |
 | --- | --- |
 | U2 | UT11 → U6. |
@@ -334,6 +368,8 @@ No retorno do checkpoint, U6 volta a U2 quando pode simplesmente continuar, ou a
 
 Cancelamento é semanticamente distinto de conclusão, ausência de alteração e checkpoint. RC representa encerramento definitivo do Resultado antes da liberação.
 
+Tabela 8 — Efeitos do cancelamento
+
 | Situação | Efeito |
 | --- | --- |
 | Resultado pré-R7 | RT22 → RC. |
@@ -343,6 +379,8 @@ Cancelamento é semanticamente distinto de conclusão, ausência de alteração 
 | Resultado já em R7 | Não pode voltar a RC; qualquer desfazimento constitui nova Solicitação. |
 
 ## 12 Invariantes do modelo
+
+Tabela 9 — Invariantes do modelo
 
 | ID | Regra |
 | --- | --- |
@@ -381,7 +419,23 @@ A única ambiguidade formal remanescente identificada na bateria dizia respeito 
 
 Ao aplicar este workflow, decomponha a Solicitação em Resultados e UEs apenas no grau necessário; qualifique e execute cada UE conforme suas dependências; preserve bloqueios e checkpoints localizados; integre UEs resolvidas antes do gate global de conteúdo; reutilize validade semântica anterior somente quando RT21 for legitimamente aplicável; materialize e valide artefatos conforme a diretriz vigente; verifique preservação de escopo quando aplicável; libere somente Resultados em R7; e encerre cancelamentos pré-R7 em RC sem liberar artefatos intermediários. Não invente estados ou transições para acomodar casos não cobertos: quando houver lacuna material, trate-a como necessidade de evolução do modelo ou como regra específica fora deste workflow.
 
-## 15 Controle de Revisão
+## 15 Matriz de consolidação
+
+Síntese para consulta rápida dos critérios desenvolvidos neste documento. As referências remetem às seções de origem, que prevalecem quanto às condições, exceções e detalhes de aplicação.
+
+Tabela 10 — Consolidação dos critérios e referências
+
+| Dimensão | Síntese | Referência |
+| --- | --- | --- |
+| Decomposição | Solicitação origina Resultados; cada UE pertence a um Resultado. Conclusão de UE não equivale à entrega. | §§ 2–3 |
+| Dependências e estados | Resolver UEs obrigatórias em U3 ou U5 antes da integração do Resultado. Bloqueio de UE afeta apenas dependentes. | §§ 4–6, 12 |
+| Integração e gates | Integrar antes do gate global de conteúdo; RT21 admite bypass somente em intervenção formal sobre base válida. | §§ 7–8, 12 |
+| Entrega | Resultado final somente em R7; resultados independentes podem ser liberados em momentos distintos. | § 9 |
+| Checkpoint | RH suspende avanço; UEs em U2 passam a U6; requalificar ou retornar a R0 quando o feedback exigir. | § 10 |
+| Cancelamento | RC encerra Resultado pré-R7 sem liberar intermediários; preserva histórico de UEs concluídas. Após R7, desfazimento é nova Solicitação. | § 11 |
+| Invariantes | Conservar condições de integração, preservação, gates e terminalidade; validar a composição global. | §§ 12–14 |
+
+## 16 Controle de Revisão
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
@@ -389,8 +443,9 @@ Ao aplicar este workflow, decomponha a Solicitação em Resultados e UEs apenas 
 | 0.3 | 23/09/2026 | Inclusão de encerramento sem alteração, bypass formal, suspensão de UE durante checkpoint e cancelamento; clarificações de bifurcações identificadas na bateria estrutural. |
 | 0.4 | 24/09/2026 | Estabilização do modelo após regressão dirigida; explicitação do destino de RT19 para R2 ou R0 conforme reabertura/criação de UE obrigatória; incorporação do reteste do falso bypass formal; institucionalização da especificação. |
 | 0.5 | 17/11/2026 | Saneamento exclusivamente formal do DOCX (w:shd e sequência w:tblPr) e atualização de identificação e rastreabilidade das fontes consultadas. Preservados estados, transições, invariantes, condições de liberação e entradas históricas anteriores. |
+| 0.6 | 24/11/2026 | Saneamento exclusivamente formal: adequação a A4 retrato, classificação semântica dos componentes, navegação atualizável e rastreabilidade. Preservados estados, transições, invariantes, condições de liberação e histórico. Candidata à homologação. Complementação candidata rc.5: saneamento exclusivo da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): materialização de legendas numeradas em componentes de conteúdo, conforme Padronização 3.6 candidata; regras e conteúdo normativo preservados. Complementação candidata rc.8 (27/11/2026): matriz de consolidação como síntese não normativa autônoma, sem alteração das regras. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
 
-Referências
+## Referências
 
 MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental Institucional. Versão 1.0. Documento interno, 2026.
 
@@ -407,3 +462,5 @@ MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental
 MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.5. Diretriz institucional vigente, 2026. Utilizada na revisão formal v0.5.
 
 MUNZLINGER, Johann. Contrato Operacional de Execução Documental por IA. Versão 0.8. Especificação operacional vigente, 2026. Utilizada na revisão formal v0.5.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.6. Candidata utilizada na revisão formal v0.6, 2026.

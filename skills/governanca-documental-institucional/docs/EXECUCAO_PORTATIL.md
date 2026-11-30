@@ -1,4 +1,4 @@
-# Execução portátil do gate — Skill 1.1.0
+# Execução portátil do gate — Skill 1.2.0
 
 Documento técnico auxiliar, **não normativo**. Este procedimento não modifica os quatro DOCX canônicos.
 
@@ -20,7 +20,7 @@ Em alguns hosts, os scripts da Skill são legíveis como **recursos textuais** m
 3. **Materialize o recurso exatamente** em arquivo temporário, por exemplo `/tmp/gd-portable/portable_gate.py`. A ferramenta de escrita deve suportar arquivos sem truncamento. Não utilize URLs externas.
 4. **Confira SHA-256 do arquivo salvo** com o valor `runtime_bootstrap.sha256` em `manifest.json`. Se não coincidir, **pare**; não execute uma versão reconstruída ou recortada.
 5. **Valide o payload:** `python /tmp/gd-portable/portable_gate.py --verify-payload`. A ferramenta verifica SHA-256 do ZIP interno e dos três scripts recuperados.
-6. **Execute:** `python /tmp/gd-portable/portable_gate.py /caminho/arquivo-final.docx --output-dir /caminho/gate-novo --profile institutional-v3.5`.
+6. **Execute:** `python /tmp/gd-portable/portable_gate.py /caminho/arquivo-final.docx --output-dir /caminho/gate-novo --profile institutional-v3.6`.
 7. **Colete evidências:** `audit.json`, `verification.json`, `execution.json` e `bootstrap.json`; confira `structural_gate`, `artifact_sha256` e limitações. Se qualquer etapa falhar, não declarar gate aprovado nem substituir os resultados por relato em prosa.
 8. **Complete separadamente** a inspeção visual, gate semântico, referências, limites de workflow e decisão institucional. `institutional_release` permanece `not_authorized` no gate automatizado, inclusive se a parcela estrutural passar.
 
