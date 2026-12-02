@@ -105,3 +105,384 @@ Saneadas 11 inversões internas de w:pPr nas quatro fontes candidatas; preservad
 ## Promoção estável — 30/11/2026
 
 Plugin 0.3.0 / Skill 1.2.0. Quatro fontes aprovadas; registros administrativos atualizados, regras preservadas. Regressão local: 140 testes em 13 módulos. Quatro auditorias parciais sem erros, oito advertências de atualização de campos no Word; 125 caches confrontados com mapas preservados. D-00 demonstrou recuperação e execução do gerador oficial no host; D-01/D-02 usaram alternativas, D-03 parcialmente demonstrado com controle local complementar. H-07 excluído. O transporte dos scripts varia por host. A distribuição não substitui os gates nem autoriza automaticamente a liberação institucional de resultados.
+
+
+## Revisão 1.2.1-rc.1 — 30/11/2026
+
+Candidata de manutenção do plugin 0.3.1-rc.1. Transporte Base64 segmentado do bootstrap oficial, gerado automaticamente e conferido por SHA-256. Os quatro DOCX aprovados, transcrições e scripts de auditoria 1.2.0 permanecem byte a byte iguais à distribuição 0.3.0. A alternativa é condicional às capacidades do host; não cria runtime nem substitui evidência de execução. Teste em chat comum e Projeto fechado pendente.
+
+## Revisão 1.2.1-rc.2 — 30/11/2026
+
+Candidata operacional: reúso condicionado a SHA-256 e payload, eliminação de tentativa integral redundante no mesmo contexto, transporte zlib+Base64 e registro temporal. Auditor 1.2.0 e fontes canônicas intactos. Desempenho no consumidor ainda depende de teste comparável.
+
+## Distribuição 0.4.0 — 01/12/2026
+
+Baseline: ZIP original 0.3.1-rc.2, verificado antes das alterações. A promoção intermediária 0.3.1 foi aprovada pelo solicitante, mas não foi materializada como pacote separado. Evolução 0.4.0 / Skill 1.3.0 / Auditor 1.3.0 / Padronização 3.7: §§ 8.5, 8.6 e 13 refinam alinhamento efetivo e verificação na apresentação final. As demais três fontes e seus espelhos permanecem binariamente idênticos. O perfil 3.7 amplia apenas diagnóstico declarativo de figuras; 3.6 permanece histórico. A auditoria não mede posição renderizada. A normalização de distâncias é orientação operacional para figuras inline centralizadas simples, não reparo universal.
+
+Validação local: 174 testes distintos passaram (15 novos); 1 amostra histórica v3.5 indisponível foi pulada. Execução geral interrompida pelo limite de tempo; módulos restantes executados em lotes. Norma 3.7 renderizada em 16 páginas, inspeção por folhas de contato, 31 destinos PAGEREF conferidos; auditoria e reauditoria parciais sem erros, duas advertências sobre atualização de campos no Word. Amostra A com perfil 3.7: sem erros, uma advertência, reauditoria positiva. Nenhuma alegação de compatibilidade adicional com Word ou Word para Web; o documento real do incidente não foi fornecido. Bateria manual de figuras dispensada por decisão do solicitante; acompanhamento no uso real. Aprovação de implementação e versionamento não implica liberação institucional de todo artefato auditado.
+
+Transporte zlib+Base64, seleção de rota, reúso verificado e instrumentação da RC.2 preservados. A ampliação do núcleo elevou a quantidade de fragmentos de 9 para 10 (36.840 para 39.572 caracteres Base64); a otimização adicional será tratada separadamente. Não há novo benchmark no host consumidor. Ativação do ZIP pelo usuário ainda necessária.
+
+## Distribuição 0.4.1 — 01/12/2026
+
+Baseline 0.4.0 verificada. Skill 1.3.1 seleciona automaticamente a rota binária do executor auxiliar opcional das fontes autorizadas do Projeto, ou reúso privado, antes de transportar texto. Nome indicado no manifesto: `Governanca_Documental_Executor_0.4.0.py`; não substituir enquanto o SHA-256 permanecer idêntico ao bootstrap vigente. Candidato divergente é rejeitado antes de executar; rotas seguintes preservadas. Nenhuma alteração nos quatro DOCX canônicos, espelhos, scripts oficiais, gerador de diagramas, bootstrap ou 10 fragmentos (39.572 caracteres). O-01 demonstrou a rota no Projeto mediante prompt explícito; a descoberta autônoma na 0.4.1 depende de teste no host.
+
+Validação local focal: 36 testes aprovados (7 novos), 1 teste de amostra histórica externa dispensado por indisponibilidade. Amostra A reexecutada via auxiliar e scripts diretos sob perfil 3.7: relatórios de auditoria binariamente idênticos, 0 erros, 1 advertência, reauditoria positiva, DOCX preservado. Não repetida a suíte funcional integral porque os scripts e normas são idênticos à baseline. Não constitui homologação visual, interoperabilidade ou benchmark de ponta a ponta.
+
+## Arquivo de metadados históricos — extração do manifesto 1.3.1
+
+Registro histórico, não consultar na execução corrente; valores originais preservados, inclusive estados de candidatas que não são estados vigentes.
+
+<!-- HISTORICAL_MANIFEST_BEGIN -->
+```json
+{
+  "compatibility_evidence": {
+    "governance_rules": "T01-T10, S01-S06, A/B/C e R01 homologados anteriormente",
+    "explicit_skill_execution": "H00-H05 aprovados com auditorias de artefatos e ressalvas registradas; H00/H04 parcialmente baseados no relato do executor",
+    "word_web_with_skill": "H06: navegação visível em captura; salvamento efetivo confirmado por DOCX rebaixado, com uma única alteração de texto e estrutura preservada",
+    "implicit_activation": "H07 em conversa independente sem @; DOCX auditado, fontes do pacote utilizadas e usuário forneceu indicação visual de acionamento da Skill. Sem log interno do host; não garante seleção automática em outros ambientes.",
+    "word_web_limitations": "Sem garantia geral de compatibilidade, nem validação completa por schema OOXML",
+    "h07": "Documento Registro Inicial de Riscos na Triagem de Solicitacoes: 3 paginas; conteudo e estrutura inspecionados; 7 titulos Heading1; sem violacao w:pPr; campos PAGE/NUMPAGES; audit_docx.py aprovado. O H07 nao inclui novo teste do Word para Web.",
+    "release_limitations": "Validacao OOXML parcial; fontes Arial/Calibri podem ser substituidas na renderizacao local; compatibilidade Word para Web verificada somente no cenario H06; acionamento automatico sem instrumentacao do host."
+  },
+  "historical_candidate_validation_rc6": {
+    "status": "bootstrap_portatil_implementado_regressao_local_pendente_host",
+    "baseline": "Skill 1.1.0-rc.5 / Plugin 0.2.0-rc.5",
+    "change_scope": "recuperacao textual verificavel de scripts com Python disponivel; sem MCP ou rede",
+    "external_word_web": "historico anterior; nao repetido nesta evolucao",
+    "implicit_activation_chatgpt": "historico anterior; nao repetido nesta evolucao",
+    "runtime_access": "pendente demonstracao no host consumidor"
+  },
+  "historical_release_validation_0_2_0": {
+    "status": "stable_internal_controlled",
+    "promoted_from": {
+      "plugin": "0.2.0-rc.6",
+      "skill": "1.1.0-rc.6"
+    },
+    "promoted_on": "2026-11-19",
+    "change_scope": "Apenas versionamento, metadados, instruções de release e identificador do auditor; regras de auditoria e fontes normativas inalteradas.",
+    "evidence": {
+      "explicit_chatgpt_execution": "Demonstração em 2026-11-19: bootstrap portátil, audit.json, verification.json e execution.json reportados; verificação de hashes e reauditoria independente do DOCX final.",
+      "final_docx_sha256": "bd221e5f522d70152ca0dcedb0608aae77976128358ee0d9b9e8549f857903ee",
+      "implicit_chatgpt_execution": "Acesso à Skill demonstrado em projeto isolado, mas transporte completo e execução do gate portátil não comprovados naquele teste.",
+      "word_web": "Evidência histórica de edição e preservação de estrutura no cenário anterior; atualização de TOC nativo não testada."
+    },
+    "gate_scope": "Auditoria OOXML e tipográfica parcial; nenhuma aprovação automática dos gates semântico, visual, workflow, Word para Web ou institucional.",
+    "portability": "Execução dos scripts condicionada a recursos de leitura íntegra, escrita, Python e bytes do DOCX no host; em caso contrário falha fechada.",
+    "host_attestation": "Não fornecida; hashes e timestamps locais não autenticam a ordem de entrega pelo host.",
+    "distribution": "Pacote importável preparado, não publicado nem instalado automaticamente."
+  },
+  "historical_maintenance_revision": {
+    "plugin_version": "0.2.1",
+    "skill_version": "1.1.1",
+    "date": "2026-11-19",
+    "change_scope": "Adição de referência ao portal complementar no plugin, na Skill e no manifesto, sem alterações de regras, scripts, fontes canônicas ou hashes.",
+    "previous_stable": {
+      "plugin": "0.2.0",
+      "skill": "1.1.0"
+    }
+  },
+  "cell_typography_revision": {
+    "status": "candidate",
+    "scope": "Ampliação parcial da resolução de fonte e tamanho em células; sem alterações nas fontes canônicas.",
+    "legacy_profiles": "Mantêm configuração Carta; cobertura tipográfica ampliada também em auditoria histórica.",
+    "limitations": "Papéis ou propriedades não resolvidos exigem inspeção; não substitui cascata Word integral nem avaliação formal."
+  },
+  "source_sanitation_rc3": {
+    "status": "candidate_pending_approval",
+    "source_baseline": "0.3.0-rc.2",
+    "scope": "Qualidade 1.3 -> 1.4 (3 correções); Contrato 0.8 -> 0.9 (16 correções); A4 retrato, sumários atualizáveis, referências e identificação de revisão; conteúdo normativo e histórico preservados. Inspeção manual corrigiu adicionalmente um bloco Gate de qualidade (rótulo e conteúdo separados tipograficamente).",
+    "page_counts": {
+      "qualidade": 10,
+      "contrato-operacional": 12
+    },
+    "pageref_caches_verified": {
+      "qualidade": 31,
+      "contrato-operacional": 29
+    },
+    "limitations": "Inspeção visual local e auditoria parcial, Word/Word Web e validação integral XSD não executados; advertências de papéis não classificados sujeitas a inspeção. Nenhuma vigência antecipada."
+  },
+  "historical_rc3_validation": {
+    "status": "candidate_pending_host_and_normative_approval",
+    "baseline": "Plugin 0.2.2 / Skill 1.1.1",
+    "change_scope": "Padronização 3.6 candidata: A4 retrato, paisagem integral/mista mediante decisão; perfil v3.6 e checkpoint.",
+    "historical_sources": "Modelo Formal 0.5 preservado byte a byte; materialização Carta histórica. Padronização 3.6 preservada desde rc.1; Qualidade 1.4 e Contrato 0.9 candidatos saneados formalmente, sem mudanças nas regras.",
+    "local_regression": "73 testes aprovados: 62 no lote inicial, 1 restante de hardened e 10 de portable, sem sobreposição. Execução única interrompida pelo limite de tempo. Não comprova comportamento no host.",
+    "page_profile": "institutional-v3.6",
+    "legacy_profiles": "institutional-v3.4 e institutional-v3.5 exclusivamente históricos",
+    "normative_artifact": "Padronização 3.6 candidata, 13 páginas renderizadas; 27 caches PAGEREF conferidos contra mapa de páginas, zero erros; Word/TOC pendente",
+    "orientation_checkpoint": "Recomendação e decisão humana anterior à materialização dependente quando a orientação não foi estabelecida; aprovação não inferida pelo auditor."
+  },
+  "semantic_component_revision": {
+    "status": "candidate",
+    "roles": [
+      "GDComponentLabel",
+      "GDComponentContent",
+      "GDTableHeader",
+      "GDTableBody",
+      "GDCodeBlock",
+      "GDTextDiagram",
+      "GDCaption"
+    ],
+    "coverage": "20 destaques, 10 blocos técnicos/diagramas nas fontes; classificação independente da tipografia; fonte/tamanho e peso em casos inequívocos; não equivale à cascata completa do Word.",
+    "model_formal": "0.5 -> 0.6; revisão exclusivamente formal, A4 e TOC nativo."
+  },
+  "historical_rc4_validation": {
+    "status": "candidate_pending_host_and_normative_approval",
+    "baseline": "Plugin 0.3.0-rc.3 / Skill 1.2.0-rc.3",
+    "change_scope": "Classificação semântica de componentes, novo papel monoespaçado, Modelo Formal 0.6 com saneamento formal A4, evidência de paginação e revisão dos quatro DOCX. Nenhuma mudança nos estados e transições do Modelo.",
+    "page_profile": "institutional-v3.6",
+    "legacy_profiles": "institutional-v3.4 e institutional-v3.5 exclusivamente históricos",
+    "limits": "Auditoria parcial; validação de atualização de TOC no Word e homologação no host pendentes. Aprovação institucional não autorizada.",
+    "local_regression": "83 testes: 63 anteriores concluídos no lote geral, 10 de execução portátil em lote separado e 10 novos de componentes em lote separado; todos aprovados. A execução única foi interrompida pelo limite de tempo.",
+    "pages_rendered": {
+      "Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4": 10,
+      "Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6": 11,
+      "Diretriz_Padronizacao_Documental_Institucional_v3.6": 14,
+      "Contrato_Operacional_Execucao_Documental_por_IA_v0.9": 12
+    },
+    "pageref_caches_verified": {
+      "Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4": 31,
+      "Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6": 31,
+      "Diretriz_Padronizacao_Documental_Institucional_v3.6": 28,
+      "Contrato_Operacional_Execucao_Documental_por_IA_v0.9": 29
+    },
+    "source_audit": "Quatro fontes: zero erros e somente advertência de atualização de TOC não testada no Word em cada fonte."
+  },
+  "historical_rc5_validation": {
+    "status": "candidate_pending_host_and_normative_approval",
+    "baseline": "Plugin 0.3.0-rc.4 / Skill 1.2.0-rc.4",
+    "change_scope": "Glossário condicional, ordem interna de pPr, afastamento da capa e reauditoria restrita; saneamento de 11 inversões nas fontes.",
+    "limits": "H-07 excluído por decisão do solicitante; atualização TOC em Word não demonstrada; auditoria parcial; execução no host condicionada.",
+    "local_regression": "89 testes distintos aprovados em lotes, execução única interrompida; sem duplicar contagem.",
+    "source_audit": "4 DOCX, 0 erros, 4 advertências toc_update_not_tested após mapas independentes.",
+    "pages_rendered": 47,
+    "pageref_caches_verified": 119,
+    "sanitation_pPr": 11,
+    "glossary": "avaliação condicional obrigatória no gate semântico; estrutura e inspeção no gate formal; necessidade semântica não automatizada."
+  },
+  "final_candidate_correction": {
+    "baseline": "0.3.0-rc.6 / 1.2.0-rc.6",
+    "scope": "Detecção de espaçamento interno em linha mesclada da capa e alcance incompleto de bookmark REF de legenda; quatro fontes inalteradas.",
+    "status": "candidate_pending_final_normative_approval",
+    "host": "H-07 excluído; transporte do bootstrap não demonstrado na bateria rc.6; não implica execução oficial no host.",
+    "local_regression": "114 testes distintos aprovados: 78 registrados no lote interrompido e 36 nos quatro módulos restantes; 10 novos.",
+    "source_audit": "4 fontes inalteradas, zero erros, 8 advertências relativas à atualização de TOC e SEQ/REF; 120 PAGEREF conferidos com mapas rc.6.",
+    "real_samples": "H-09: afastamento interno detectado; F-06: destino REF incompleto detectado; F-02/F-03/F-05 sem erros; F-04 preserva achados preexistentes."
+  },
+  "historical_rc7_validation": {
+    "status": "candidate_pending_host_and_normative_approval",
+    "baseline": "Plugin 0.3.0-rc.5 / Skill 1.2.0-rc.5",
+    "change_scope": "Legendas numeradas, fontes, referências cruzadas, listas condicionais; cobertura de auditoria parcial; adequação das quatro fontes candidatas.",
+    "limits": "H-07 excluído; atualização de campos no Word não demonstrada; teste do host pendente.",
+    "local_regression": "104 testes distintos aprovados; execução conjunta interrompida; módulos e caso restante concluídos separadamente.",
+    "source_audit": "4 fontes: 0 erros e 8 advertências (4 TOC, 4 SEQ/REF não testados no Word).",
+    "pages_rendered": 50,
+    "pageref_caches_verified": 120,
+    "table_captions": 24,
+    "figure_captions": 9,
+    "visual_scope": "Inspeção de composição em folhas de contato e páginas afetadas, não gate visual integral em escala 100%."
+  },
+  "rc9_validation": {
+    "baseline": "0.3.0-rc.8 / 1.2.0-rc.8",
+    "status": "historical_candidate_validation_completed",
+    "tests": {
+      "distinct_passed": 140,
+      "previous": 116,
+      "new": 24,
+      "method": "lotes; execução conjunta interrompida após 76 sucessos, módulos restantes concluídos"
+    },
+    "sources": {
+      "errors": 0,
+      "warnings": 8,
+      "pageref_checked": 125,
+      "new_rendered_pages": 27,
+      "visual_scope": "inspeção por amostragem, sem gate visual integral"
+    },
+    "diagrams": {
+      "reference_figures_regenerated": 11,
+      "additional_cases": 3,
+      "validation": "comparação visual; não equivalência pixel a pixel"
+    },
+    "glossary": "M-01 e M-03: zero erros; advertência de nomenclatura; M-02 sem erros ou advertências",
+    "limits": "H-07 excluído; Word e execução do gerador no host pendentes; auditoria parcial; gerador opcional.",
+    "host_review": "Parecer RC.9: favorável, com ressalvas D-02 e D-03; aprovação normativa final em 30/11/2026."
+  },
+  "historical_rc9_candidate_release": {
+    "status": "candidate_pending_host_and_normative_approval",
+    "baseline": "Plugin 0.3.0-rc.8 / Skill 1.2.0-rc.8",
+    "change_scope": "Diagramas gráficos institucionais; gerador opcional, auditoria parcial de figuras e classificação do glossário.",
+    "limits": "H-07 excluído; atualização dos campos no Word não demonstrada; aprovação normativa e teste focal no host pendentes."
+  },
+  "historical_release_validation_0_3_0": {
+    "status": "stable_internal_controlled",
+    "promoted_from": "Plugin 0.3.0-rc.9 / Skill 1.2.0-rc.9",
+    "normative_approval_date": "2026-11-30",
+    "change_scope": "Promoção: metadados, registro de aprovação, identificador do auditor e payload. Sem mudança funcional ou normativa.",
+    "host_evidence": "D-00: gerador oficial recuperado e executado, reprodução local com PNG/SVG idênticos. D-01/D-02: geradores alternativos; D-03 parcial com controle negativo local; D-04 aprovado.",
+    "limits": "H-07 excluído; atualização de TOC, SEQ e REF no Word não demonstrada; auditoria parcial; transporte dos scripts variável no host; ativação e publicação externas não realizadas.",
+    "local_regression": {
+      "passed": 140,
+      "modules": 13,
+      "source_audits": 4,
+      "source_errors": 0,
+      "source_warnings": 8,
+      "pageref_checked": 125,
+      "rendered_pages": 52,
+      "changed_pages": 8,
+      "unchanged_pages": 44,
+      "notes": "Comparação de renderizações antes/depois; inspeção de páginas alteradas em folha de contato; não equivale a gate visual integral nem atualização no Word."
+    }
+  },
+  "historical_rc_0_3_1_1": {
+    "status": "candidate_pending_host_validation",
+    "baseline": "Plugin 0.3.0 / Skill 1.2.0",
+    "change_scope": "Somente transporte segmentado e verificável do mesmo bootstrap oficial; normas, auditor 1.2.0 e payload preservados.",
+    "limits": "Execução em chats comuns e projetos fechados pendente; sem mudança de autoridade, gate ou H-07.",
+    "local_validation": {
+      "new_tests_passed": 13,
+      "previous_portable_tests_reexecuted_passed": 9,
+      "previous_external_sample_test": "interrompido pelo limite de execução; não contabilizado",
+      "real_samples": "A: 0 erros, 1 advertência; B: 5 erros, 1 advertência; DOCX inalterados",
+      "host": "pendente; não repetir bateria geral de 140 testes nesta alteração operacional"
+    }
+  },
+  "historical_release_validation_0_3_1_rc2": {
+    "status": "candidate_pending_host_validation",
+    "baseline": "Plugin 0.3.0 / Skill 1.2.0; predecessor 0.3.1-rc.1",
+    "change_scope": "Reuso local validado, selecao de rota sem repeticao redundante, transporte zlib+Base64 e medicao; auditor 1.2.0 e normas intactos",
+    "limits": "Desempenho ponta a ponta e transporte no host pendentes; H-07 excluido",
+    "local_validation": {
+      "segmented_regression_passed": 13,
+      "efficiency_tests_passed": 7,
+      "host": "pending",
+      "full_140_suite": "not repeated; operational change only"
+    },
+    "host_validation_summary": {
+      "decision": "Promoção 0.3.1 aprovada pelo solicitante; ZIP estável intermediário não materializado",
+      "perceived_minutes": {
+        "E-00_RC1": 19,
+        "E-01_RC2": 12,
+        "E-02_RC2": 3
+      },
+      "limits": "Uma execução medida por condição; sem comparação pré-plugin; ausência de regressão limitada à amostra."
+    }
+  },
+  "historical_release_validation_0_4_0": {
+    "status": "local_validation_completed_controlled_release",
+    "baseline": "0.3.1-rc.2 (promoção 0.3.1 aprovada, sem artefato intermediário)",
+    "scope": "Padronização 3.7 §§8.5, 8.6, 13; perfil 3.7, diagnóstico geométrico declarado, orientações de renderização; preservação das otimizações RC.2",
+    "limits": "Bateria manual de figuras dispensada pelo solicitante; documento real do incidente indisponível; Word/Word Web não testados; inspeção de posição no uso real; otimização adicional postergada.",
+    "local_validation": {
+      "tests_distinct_passed": 174,
+      "tests_skipped": 1,
+      "skip_reason": "Amostra histórica externa v3.5 não disponível",
+      "method": "Execução geral interrompida por tempo; módulos restantes reexecutados em lotes, resultados distintos deduplicados",
+      "new_alignment_tests_passed": 15,
+      "package_integrity": "passed",
+      "normative_docx": "16 páginas renderizadas em LibreOffice, inspeção visual por folhas de contato; 31 caches PAGEREF conferidos com mapa de destinos da renderização, auditoria parcial e reauditoria OK, 0 erros, 2 advertências de atualização de campos no Word",
+      "sample_A": "Perfil 3.7, 0 erros e 1 advertência; reauditoria OK; duas figuras elegíveis sem riscos declarados; sem comprovação de alinhamento renderizado",
+      "unchanged_sources": "Qualidade 1.4, Contrato 0.9, Modelo 0.6 e espelhos textuais idênticos à RC.2"
+    },
+    "transport_delta": {
+      "previous_fragments": 9,
+      "current_fragments": 10,
+      "previous_encoded_chars": 36840,
+      "current_encoded_chars": 39572,
+      "note": "Formato zlib+Base64, verificação de integridade, seleção de rota, reúso e temporização preservados; nenhum benchmark de host novo"
+    }
+  },
+  "release_validation": {
+    "status": "local_validation_completed_controlled_release",
+    "baseline": "0.4.0 / Skill 1.3.0",
+    "scope": "Seleção automática de rota binária opcional, sem alteração de normas, auditor 1.3.0, bootstrap, fragmentos ou cobertura.",
+    "host": "O-01 demonstrou acesso binário mediante solicitação explícita na 0.4.0; seleção automática na 0.4.1 pendente.",
+    "local_validation": {
+      "tests_passed": 36,
+      "new_tests_passed": 7,
+      "skipped": 1,
+      "skip_reason": "Amostra histórica externa indisponível",
+      "modules": [
+        "test_auxiliary_route",
+        "test_portable_gate",
+        "test_segmented_gate",
+        "test_transport_efficiency"
+      ],
+      "sample_A": {
+        "artifact_sha256": "20dedab60f4640e24425431a4a5f5d6f583b6d57a9ba3eeb115b083ce003e049",
+        "artifact_unchanged": true,
+        "bootstrap_sha256": "89e17d467998a1cac012b1ea9257457877f67d77270a0d2b3d3dd073b71e29ae",
+        "audit_binary_identical": true,
+        "audit_sha256": "fc6f16dbd712fd5eb79d807075bbfcc8de512f0fcc00c75b9c3da9e45e740b9e",
+        "errors": 0,
+        "warnings": 1,
+        "structural_gate": "passed_partial_scope",
+        "recheck_ok": true,
+        "institutional_release": "not_authorized",
+        "local_seconds": {
+          "auxiliary_validation": 1.9479844439999852,
+          "auxiliary_gate": 3.6541729319999376,
+          "direct_gate": 2.228863517000036
+        },
+        "scope": "Local, sem medir montagem pelo host ou tempo total percebido."
+      },
+      "full_functional_suite": "not_repeated; core and normative sources byte-identical"
+    },
+    "limits": "Descoberta autônoma da Skill no host e tempo de ponta a ponta pendentes; sem alteração da cobertura do auditor; auditoria parcial."
+  }
+}
+```
+<!-- HISTORICAL_MANIFEST_END -->
+
+## Distribuição 0.4.2 — 01/12/2026
+
+Refatoração exclusivamente operacional, sem alteração de fontes, núcleo, bootstrap ou fragmentos. Caminho comum e contingência separados; consulta progressiva e reaproveitamento de leituras verificadas. A seleção autônoma e a redução de latência ainda exigem ensaio no host após instalação.
+
+
+## Evolução 0.4.3 / Skill 1.3.3 (01/12/2026)
+
+Baseline 0.4.2 homologada pelo solicitante após O-05. Alteração exclusivamente operacional: esquemas de verificação e execução 2.0, validação fechada de saída do verificador, consolidação compartilhada e empacotamento de evidências com recibo externo. Auditor 1.3.0 e quatro normas preservados. Bootstrap e fragmentos regenerados; substituir auxiliar do Projeto pelo arquivo da versão 0.4.3. Homologação no host pendente.
+
+Registro de validação da distribuição 0.4.2 (preservado como histórico, antes da homologação O-05):
+
+```json
+{
+  "status": "local_validation_completed_pending_host",
+  "baseline": "0.4.1 / Skill 1.3.1",
+  "scope": "Refatoração de instruções, consultas progressivas, manifesto e documentação; fontes e executor preservados",
+  "host_validation": "pending",
+  "normative_change": false,
+  "tests": {
+    "distinct_passed": 36,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "transport and bootstrap focal regressions; aggregate interrupted, missing modules rerun",
+    "sample_audit_matches_O02": true
+  }
+}
+```
+
+## Distribuição 0.4.4 / Skill 1.3.4 — 01/12/2026
+
+Baseline 0.4.3 homologada pelo solicitante após O-06 (consolidação e robustez). Escopo da 0.4.4 aprovado: agrupamento de consultas independentes quando suportado, com controle de completude e contingência sequencial; consulta condicionada de guias auxiliares; separação entre duração de leitura, janela operacional e processamento da IA efetivamente medido. Não altera auditor, verificador, orquestrador, bootstrap, fragmentos, esquemas ou normas. O auxiliar 0.4.3 continua válido. Ajustada referência desatualizada à Skill na descrição dos manifestos do plugin. O-07 pendente no host; não presumir ganho de latência.
+
+Registro de validação 0.4.3 preservado como histórico anterior à homologação O-06:
+
+```json
+{
+  "status": "local_validation_completed_pending_host",
+  "baseline": "0.4.2 / Skill 1.3.2",
+  "scope": "Consolidação determinística e robustez de aprovação; auditor e fontes preservados",
+  "host_validation": "pending",
+  "normative_change": false,
+  "tests": {
+    "distinct_passed": 198,
+    "failed": 0,
+    "skipped": 1,
+    "new_passed": 17,
+    "scope": "Todos os módulos test_*.py; execução paralela inicial interrompida, complementação individual dos testes faltantes; amostra v3.5 externa ausente",
+    "sample_audit_matches_O05": true,
+    "historical_O05_recheck_ok": true
+  }
+}
+```

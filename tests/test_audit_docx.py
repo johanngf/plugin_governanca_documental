@@ -11,11 +11,12 @@ SK=ROOT/'skills'/'governanca-documental-institucional'
 sys.path.insert(0,str(SK/'scripts'))
 from audit_docx import audit, W
 
-CANON=SK/'references'/'normativas'/'Diretriz_Padronizacao_Documental_Institucional_v3.6.docx'
+CANON=SK/'references'/'normativas'/'Diretriz_Padronizacao_Documental_Institucional_v3.7.docx'
 
 class AuditTest(unittest.TestCase):
     def test_canonical_has_no_order_violation(self):
-        result=audit(CANON)
+        result=audit(CANON, profile="institutional-v3.7")
+        self.assertEqual("institutional-v3.7", result["profile"])
         self.assertFalse([x for x in result['errors'] if 'w:pPr' in x],result['errors'])
 
     def test_malformed_bookmark_before_ppr_is_rejected(self):
@@ -35,7 +36,7 @@ class AuditTest(unittest.TestCase):
                         candidate.insert(0,element)
                         data=ET.tostring(root,encoding='utf-8',xml_declaration=True)
                     out.writestr(record,data)
-            result=audit(fixture)
+            result=audit(fixture, profile="institutional-v3.7")
             self.assertFalse(result['ok'])
             self.assertTrue(any('w:pPr' in x for x in result['errors']),result['errors'])
 

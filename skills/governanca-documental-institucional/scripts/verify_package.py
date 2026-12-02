@@ -99,6 +99,12 @@ def main():
         checked=subprocess.run([sys.executable,str(portable),'--verify-payload','--compare-source'],capture_output=True,text=True)
         if checked.returncode:
             errors.append('Bootstrap portátil não recupera scripts originais: '+checked.stderr.strip())
+    # Transporte segmentado: verificar inventário, índice e bytes derivados.
+    segments=ROOT/'scripts'/'rebuild_segmented_gate.py'
+    if not segments.is_file():errors.append('Verificador de fragmentos ausente')
+    else:
+        checked=subprocess.run([sys.executable,str(segments),'--check'],capture_output=True,text=True)
+        if checked.returncode:errors.append('Fragmentos divergentes: '+checked.stderr.strip())
     repofile=ROOT.parent.parent/'manifest.json'
     if repofile.exists() and manifest.exists() and repofile.read_bytes()!=manifest.read_bytes():
         errors.append('Manifesto do repositório diferente do da Skill')

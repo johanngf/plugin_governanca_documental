@@ -1,6 +1,6 @@
 # Geração de diagramas gráficos institucionais — recurso auxiliar
 
-Este recurso operacionaliza as seções 6.3 da Qualidade 1.4 e 8.6 da Padronização 3.6. Não é uma quinta fonte normativa. Use quando houver benefício semântico; não imponha cards a UML/BPMN ou outras notações específicas. Não converter automaticamente diagramas textuais em imagens.
+Este recurso operacionaliza as seções 6.3 da Qualidade 1.4 e 8.6 da Padronização 3.7. Não é uma quinta fonte normativa. Use quando houver benefício semântico; não imponha cards a UML/BPMN ou outras notações específicas. Não converter automaticamente diagramas textuais em imagens.
 
 ## Contrato de entrada e execução
 
@@ -51,3 +51,7 @@ IDs únicos (letras ASCII, números, hífen, underscore). `groups` preserva a or
 3. Preencha `wp:docPr/@descr` com descrição alternativa específica, sem numeração obsoleta. Não confunda presença de descrição com qualidade semântica. Revise texto, legenda, descrição e referências juntos.
 4. Renderize o documento final. Verifique cortes, fontes efetivas, cores, conectores, associação e paginação. O relatório do gerador registra medidas planejadas e a geometria suportada, mas não comprova a fidelidade semântica nem a aparência em Word. O auditor verifica presença de descrição alternativa de figuras informativas e proporção de PNG/JPEG simples (tolerância de arredondamento de 1%); vetores, recorte/rotação e composições complexas requerem inspeção. Não infere tamanhos internos de imagem.
 5. Se o script estiver acessível apenas como texto, confira o SHA-256 do manifesto e da cópia local antes de executar. Não simule execução. Se não puder transportar, houver falta de Pillow ou fonte adequada, empregue mecanismo equivalente documentado e verifique o resultado; bloqueie apenas a parte que não puder ser validada. Não exigir MCP, rede ou instalação de fontes no host.
+
+### Inserção e posicionamento efetivo
+
+Em figuras simples centralizadas em parágrafo próprio, explicite `wp:inline/@distL="0"` e `@distR="0"`, salvo configuração específica justificada. Confira recuos diretos/herdados, área útil local, dimensões e `wp:effectExtent`. Objetos flutuantes exigem tratamento próprio. Inspecione a posição efetiva no documento renderizado; quando inconclusiva, meça os centros da referência e da figura, preservando proporções e conteúdo. Não compense deslocamentos do DOCX alterando a imagem.

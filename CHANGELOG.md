@@ -1,5 +1,31 @@
 # Changelog
 
+## Plugin 0.4.4 / Skill 1.3.4 — baseline homologada, publicação pendente
+
+- Agrupamento de consultas independentes quando o host oferece suporte, execução sequencial de dependências, tratamento de truncamentos, consulta seletiva e distinção de métricas. As referências de versão nos manifestos foram corrigidas. Núcleo, bootstrap, fragmentos e normas ficaram idênticos aos da 0.4.3.
+- Integração dos 62 arquivos do instalável original, com novo inventário e conferência de fragmentos no CI. A aprovação definitiva de O-07 foi comunicada pelo responsável após a geração do manifesto e das evidências locais. Os logs completos de host não foram fornecidos.
+- Aprovação histórica de 14 verificações focais, sete da rota auxiliar e sete de eficiência de transporte, com sobreposição à suíte de regressão.
+
+## Evoluções incorporadas à v0.4.4
+
+- **0.4.3** — consolidação determinística com `summary.json`, `evidence_sha256.txt`, ZIP de evidências e recibo `.delivery.json`. Esquemas de execução e verificação 2.0. Corrigido `report_sha256` e rejeitada aprovação indevida com saída inválida, incompleta ou negativa. Núcleo auditor e normas preservados. Na regressão histórica, 198 testes passaram e um foi dispensado.
+- **0.4.2** — reorganização da Skill, matriz de aplicabilidade normativa, consulta progressiva e guias de materialização e recuperação textual. As reduções de 53,2%, 78,0% e 42,6% mediram bytes naquela evolução.
+- **0.4.1** — descoberta condicional do auxiliar e validação de integridade, com recuperação textual integral e segmentada como contingências.
+- **0.4.0** — Padronização 3.7, perfil `institutional-v3.7` e auditor estrutural 1.3.0. O diagnóstico examina o alinhamento geométrico declarado de figuras. Qualidade 1.4, Contrato 0.9 e Modelo Formal 0.6 foram preservados.
+- **0.3.1** — transporte compacto, fragmentos, reúso e instrumentação, incorporados à 0.4.0 sem release estável independente.
+
+### Métricas históricas de escopos distintos
+
+| Registro | Medida |
+| --- | --- |
+| RC.1 | 19 min percebidos |
+| RC.2 | 12 min de recuperação e 3 min de reúso |
+| O-05 | Janela instrumentada de 122,059 s, coleta de 59,897 s |
+| O-06 | Janela instrumentada de 60,466 s, coleta de 2,422 ms |
+| O-07 | Operação local de 5,237 s, consolidação de 2,192 ms, empacotamento de 4,428 ms e zero fragmentos |
+
+Os escopos variam entre os registros. Não foi quantificado ganho adicional de latência ponta a ponta para a 0.4.4.
+
 ## Plugin 0.3.0 / Skill 1.2.0 — aprovado em 2026-11-30
 
 - Integração dos 41 arquivos do instalável aprovado, com inventário de origem e preservação do histórico da v0.2.2.

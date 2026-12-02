@@ -1,0 +1,257 @@
+{
+  "archive": "Governanca_Documental_Plugin_Importavel_v0.4.4.zip",
+  "archive_sha256": "3b7d9fb31ab358b8687cb7a3d71a8eca660bb09a4dabcd836bd9128fa4ef787f",
+  "archive_size_bytes": 481425,
+  "root": "governanca-documental-plugin",
+  "file_count": 62,
+  "files": {
+    ".codex-plugin/plugin.json": {
+      "size_bytes": 925,
+      "sha256": "73ab1db96285d0f9d512b5778b4e3e79dfa8b3af436acd2483b7cc7a2b0fb446"
+    },
+    "plugin.json": {
+      "size_bytes": 1088,
+      "sha256": "03250817f828f7724642c8c89c8963da89077d9818bff62e3dd9f8d3521fadce"
+    },
+    "skills/governanca-documental-institucional/SKILL.md": {
+      "size_bytes": 22017,
+      "sha256": "d4699d7695539b432f839401290d0f904e8fcdb5766d993455eda4f843f41322"
+    },
+    "skills/governanca-documental-institucional/docs/DIAGRAMAS_GRAFICOS.md": {
+      "size_bytes": 6254,
+      "sha256": "8d0349616c72907226b1d907a84c2e70f7432a9f451d0e21017c7e6f25668ee5"
+    },
+    "skills/governanca-documental-institucional/docs/EXECUCAO_PORTATIL.md": {
+      "size_bytes": 16722,
+      "sha256": "3f7247f45a2e235a7793903562bc0b58deb7177d50367d05fd532e1266134565"
+    },
+    "skills/governanca-documental-institucional/docs/GATE_FORMAL_EVIDENCIAS.md": {
+      "size_bytes": 17676,
+      "sha256": "f727a271d7f7eaf922da26e9c6b0c4cb24da1fc4fa95872b38d41307b1626759"
+    },
+    "skills/governanca-documental-institucional/docs/MATERIALIZACAO_COMPONENTES.md": {
+      "size_bytes": 12558,
+      "sha256": "40e24538e2eccb24077687e001f5da9d6d11b4cdd193835b0bc9ae6cd30cb2f4"
+    },
+    "skills/governanca-documental-institucional/docs/NOTAS_TECNICAS.md": {
+      "size_bytes": 40859,
+      "sha256": "c9f96198c61e2bfee9739443be3054581e5bfcbf3087ef2df9f8dbfbcefc4cba"
+    },
+    "skills/governanca-documental-institucional/docs/RECUPERACAO_TEXTUAL.md": {
+      "size_bytes": 11197,
+      "sha256": "d5c50b105a5506e152576ccb7d14e9384e28210b19f10112d6ab531f4e4cf119"
+    },
+    "skills/governanca-documental-institucional/docs/TESTE_INTEROPERABILIDADE_WORD_WEB.md": {
+      "size_bytes": 2436,
+      "sha256": "a466540c7f716fc057508b91f7d6b4465704cff8d3732da4e81cead118d8e3a7"
+    },
+    "skills/governanca-documental-institucional/manifest.json": {
+      "size_bytes": 5326,
+      "sha256": "5f9fe8f42261fe6507dda6b91277c1303659fb332b5725bc9b87fdaee734fae5"
+    },
+    "skills/governanca-documental-institucional/references/consulta/Contrato_Operacional_Execucao_Documental_por_IA_v0.9.md": {
+      "size_bytes": 39014,
+      "sha256": "d9fd2e03c5c87d643482a922ea470dcbd597d31c50fc7b912adf746b3fa48041"
+    },
+    "skills/governanca-documental-institucional/references/consulta/Diretriz_Padronizacao_Documental_Institucional_v3.7.md": {
+      "size_bytes": 55692,
+      "sha256": "51bab03ecbe211d771954e7b63d5c43d04905bdfff85161dc6d645f4b1eaaabf"
+    },
+    "skills/governanca-documental-institucional/references/consulta/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4.md": {
+      "size_bytes": 36184,
+      "sha256": "67798b59d7ff464b180596df80ff7f7ae7f1cf9ae767e1a3c6a9062a52ee28cb"
+    },
+    "skills/governanca-documental-institucional/references/consulta/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.md": {
+      "size_bytes": 28348,
+      "sha256": "7ac00312f7e56bb9b85d1e275046917a44f2e0b408f50db5d974b344c8d49b67"
+    },
+    "skills/governanca-documental-institucional/references/normativas/Contrato_Operacional_Execucao_Documental_por_IA_v0.9.docx": {
+      "size_bytes": 63238,
+      "sha256": "65bf41596178538200a4ac0782a8f1e8b6bf4bf2b85fae8ab1e0ab90c37fc405"
+    },
+    "skills/governanca-documental-institucional/references/normativas/Diretriz_Padronizacao_Documental_Institucional_v3.7.docx": {
+      "size_bytes": 68087,
+      "sha256": "4925f746edb3079b4f1127872b1dcb4e5b6b6b619d29df7e64f41038fb5adaaf"
+    },
+    "skills/governanca-documental-institucional/references/normativas/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4.docx": {
+      "size_bytes": 41101,
+      "sha256": "2e7f12d94bb375db7b5e1d0dfb698a17f0efa6811e24bae1d3511b81269de65a"
+    },
+    "skills/governanca-documental-institucional/references/normativas/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.docx": {
+      "size_bytes": 58429,
+      "sha256": "90bd66e2bcaf6f1db1218d63a51efe0c6489ad86543384eb755623a10b2b3bc8"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_01.md": {
+      "size_bytes": 4096,
+      "sha256": "55d657c7fc77d3f5b62cd542d43b59d4ccfd07e21827d31a4ad3027f717d4c98"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_02.md": {
+      "size_bytes": 4096,
+      "sha256": "5b6bbb73069629a3bca5dbc1efa580e30b971586bd988080f185f6db4a95ae19"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_03.md": {
+      "size_bytes": 4096,
+      "sha256": "4393b946258292f3dde708f07c287717c62927bd62ef0ec0ff1558465191988b"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_04.md": {
+      "size_bytes": 4096,
+      "sha256": "68fafc07029813ac8987dbcad314d603efd497609245bba49fd12ad292e4695a"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_05.md": {
+      "size_bytes": 4096,
+      "sha256": "ce0e0eaf01af323e95171c75ab660fe54cf4534a2b71313f9b83f2d0a97085a1"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_06.md": {
+      "size_bytes": 4096,
+      "sha256": "395424f5924bb2de0c97a97915179030e0fbd386e2a50c9ee8e2bba4e83778aa"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_07.md": {
+      "size_bytes": 4096,
+      "sha256": "4750eec22a3d94f5eceaf8b870f5e3c3ec6226554d9ef99f7d954f0227d6f0ee"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_08.md": {
+      "size_bytes": 4096,
+      "sha256": "5b2a19cb08d63b74f2e6adfb8b0e6dc66991fb235edb460712afcd2f16b7735f"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_09.md": {
+      "size_bytes": 4096,
+      "sha256": "27bcfcfa6a9a50b423787dfe99cf4555d68d8d627318747dda90c00fe4fb7218"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_10.md": {
+      "size_bytes": 4096,
+      "sha256": "b90c37f533abe65561198bc4629bfedc54212cd61d4dabd7d32cd0046a818aae"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_11.md": {
+      "size_bytes": 4096,
+      "sha256": "f77d7836d12612c0ea43023ceea42104fcc9066efbf19215e0811d8252bb7f95"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragment_12.md": {
+      "size_bytes": 296,
+      "sha256": "c00ce5a2c86d0e09a3bb5a4a21fa1cc81fe1cf0edd835f23d1b7a5351e10700a"
+    },
+    "skills/governanca-documental-institucional/references/runtime/fragments.json": {
+      "size_bytes": 1622,
+      "sha256": "d500108c83756c205e7e1671e45037d54f89ffc3fd440bbafc919b5282f275d2"
+    },
+    "skills/governanca-documental-institucional/scripts/audit_docx.py": {
+      "size_bytes": 66797,
+      "sha256": "a48aab0dffa92380d49f881ac31478d5410b4872be5a077c0d4785e9e2113db0"
+    },
+    "skills/governanca-documental-institucional/scripts/normalize_docx_tables.py": {
+      "size_bytes": 5438,
+      "sha256": "5f9c90013b84357a6657445f3c9c1fea38a4a8eb27877a8bfc764c424de4706f"
+    },
+    "skills/governanca-documental-institucional/scripts/portable_gate.py": {
+      "size_bytes": 47695,
+      "sha256": "1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71"
+    },
+    "skills/governanca-documental-institucional/scripts/rebuild_portable_gate.py": {
+      "size_bytes": 3325,
+      "sha256": "12df521343810e7f4f031d90e115dd43938c79c1830977b3a68c472d4a245fd6"
+    },
+    "skills/governanca-documental-institucional/scripts/rebuild_segmented_gate.py": {
+      "size_bytes": 3097,
+      "sha256": "a99143819ad68af60fc22c04bee749e32319038b4bce1cf0eb5f31c122969e62"
+    },
+    "skills/governanca-documental-institucional/scripts/render_diagram.py": {
+      "size_bytes": 16600,
+      "sha256": "be009db21b0de599182ac8ee87aeedd3a381d3cd9269461847566cf06dab65da"
+    },
+    "skills/governanca-documental-institucional/scripts/run_gate.py": {
+      "size_bytes": 22628,
+      "sha256": "29ddbd3bb885183e8b239df192dddc0c2b9460b65acaa7cf74e3aece0c1d277f"
+    },
+    "skills/governanca-documental-institucional/scripts/sync_sources.py": {
+      "size_bytes": 4398,
+      "sha256": "86e33280056bfaa27d780271fb78faa60faa7a27651bc282378bc9223d59865f"
+    },
+    "skills/governanca-documental-institucional/scripts/verify_gate_evidence.py": {
+      "size_bytes": 7959,
+      "sha256": "51f979a5ff97cc1ea16e07ab33ccec66e612f75b9643ee420c66c6640c4bc356"
+    },
+    "skills/governanca-documental-institucional/scripts/verify_package.py": {
+      "size_bytes": 6333,
+      "sha256": "8551558e2d375a4f74d5e6912b7c7fea31e737d25d8299d6ad30977f6fefab29"
+    },
+    "skills/governanca-documental-institucional/tests/regression_bt01_bt04.py": {
+      "size_bytes": 3115,
+      "sha256": "c3fca26e71d44d0121356ca38aa690f3fdb32cd2a0fae6727a2564de94cc4a4e"
+    },
+    "skills/governanca-documental-institucional/tests/regression_samples.py": {
+      "size_bytes": 1769,
+      "sha256": "d17c045d3fb1e79a5a893729c168828b4ea6221731bb6dfdae5010c8450b5404"
+    },
+    "skills/governanca-documental-institucional/tests/test_a4_layout.py": {
+      "size_bytes": 4436,
+      "sha256": "2108c78da6def350665f63238d75a18648f2d1f568bf15dd89bdd62b213cb907"
+    },
+    "skills/governanca-documental-institucional/tests/test_audit_docx.py": {
+      "size_bytes": 5871,
+      "sha256": "4cd4f4af6c4036898dd94a6da9ccd161e654201f184dff5b22040e8a7bae9efd"
+    },
+    "skills/governanca-documental-institucional/tests/test_auxiliary_route.py": {
+      "size_bytes": 4421,
+      "sha256": "2fbf30f376d34765d374b60b5df52837a347326b27d2f7bb74bbb86c22ebb3e2"
+    },
+    "skills/governanca-documental-institucional/tests/test_captions.py": {
+      "size_bytes": 3536,
+      "sha256": "517237b3c224f83e3553ce4127b568a78725980ab5ad6381764532e6078963f8"
+    },
+    "skills/governanca-documental-institucional/tests/test_cell_typography.py": {
+      "size_bytes": 5635,
+      "sha256": "4519382becd0329eaf73394c448aeac188a0605de75574b83470309930e9cbb3"
+    },
+    "skills/governanca-documental-institucional/tests/test_cover_gate_evidence.py": {
+      "size_bytes": 6246,
+      "sha256": "041d3f225fdfb057a0f5a478d3cd7944905c0ceafaab3c978ad32ad940e7202f"
+    },
+    "skills/governanca-documental-institucional/tests/test_evidence_consolidation.py": {
+      "size_bytes": 9049,
+      "sha256": "507d552edac69c73cc13b77ac62b9069ba3b0cccd4c4107c6be19438c3ba4fd6"
+    },
+    "skills/governanca-documental-institucional/tests/test_gate_and_repair.py": {
+      "size_bytes": 6183,
+      "sha256": "8b0a55ff68fc926ae617e431f24b82f45e071e463d2682949843eed799c28bd8"
+    },
+    "skills/governanca-documental-institucional/tests/test_graphic_alignment.py": {
+      "size_bytes": 5918,
+      "sha256": "b984ab0e0300b681e668324c65e6428f47c84aa609c266734921a8d0d1af0ea4"
+    },
+    "skills/governanca-documental-institucional/tests/test_hardened_gate.py": {
+      "size_bytes": 8069,
+      "sha256": "a1ccc3a2730e135483a24143df3a489023dfa3f6c95930298558f20de1c1d599"
+    },
+    "skills/governanca-documental-institucional/tests/test_portable_gate.py": {
+      "size_bytes": 5906,
+      "sha256": "5a754632ab54527d0867f2c38d471932c72f95c28dfbbd724be13ac6bd0f7130"
+    },
+    "skills/governanca-documental-institucional/tests/test_rc5_formal.py": {
+      "size_bytes": 2350,
+      "sha256": "487a7992f7dba1284a133c0b8d32f3d83b0fe7cc8a333130d6c129518d1e5a63"
+    },
+    "skills/governanca-documental-institucional/tests/test_rc7_integrity.py": {
+      "size_bytes": 3198,
+      "sha256": "5461f803a38ec9dcbced98fba25d0596bc801905b1285327aeaee385f7abbd98"
+    },
+    "skills/governanca-documental-institucional/tests/test_rc8_matrix.py": {
+      "size_bytes": 1974,
+      "sha256": "4592dd737ab8ae4df68830afe20b67d892a7f6fd6fdcbc7e132d05112edcc804"
+    },
+    "skills/governanca-documental-institucional/tests/test_rc9_diagrams.py": {
+      "size_bytes": 6662,
+      "sha256": "b5836d64a617e8e70c343a79e0bc376634f67ed9e1d95cd1ad3e52d4a53bd3e9"
+    },
+    "skills/governanca-documental-institucional/tests/test_segmented_gate.py": {
+      "size_bytes": 5578,
+      "sha256": "cf60193d330e0157e7eb02127005e2a5246444ca0db9166946fec47c78da3ad9"
+    },
+    "skills/governanca-documental-institucional/tests/test_semantic_components.py": {
+      "size_bytes": 3267,
+      "sha256": "848a1aac5d9abf70f3b2dafad98d4ec02bfc892cea778afa9eac12b650648dfa"
+    },
+    "skills/governanca-documental-institucional/tests/test_transport_efficiency.py": {
+      "size_bytes": 3761,
+      "sha256": "6980054140d4b98f5818332a3c6f06206136806f393d26a668734d75d39a0dfe"
+    }
+  }
+}
