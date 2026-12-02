@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "governanca-documental-plugin",
-  "version": "0.3.0",
-  "description": "Plugin interno de Governança Documental Institucional com Skill 1.2.0 para criação, revisão, auditoria e validação de DOCX institucionais.",
+  "version": "0.4.4",
+  "description": "Plugin interno de Governança Documental Institucional com Skill 1.3.4 para criação, revisão, auditoria e validação de DOCX institucionais.",
   "extensions": {
     "com.openai": {
       "interface": {

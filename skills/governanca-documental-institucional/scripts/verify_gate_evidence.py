@@ -14,7 +14,7 @@ from typing import Optional
 
 from audit_docx import audit
 
-SUPPORTED_PROFILES = ('none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6')
+SUPPORTED_PROFILES = ('none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6','institutional-v3.7')
 COVER_KEYS = ('checked', 'metadata_table_found', 'responsavel_present',
               'autoria_present', 'separate_fields', 'values_present')
 
@@ -24,7 +24,9 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
     """Valida o registro e REAUDITA o DOCX; falha fechado se não houver cobertura."""
     errors = []
     initial_sha = hashlib.sha256(docx.read_bytes()).hexdigest()
-    data = json.loads(report.read_text(encoding='utf-8'))
+    report_bytes = report.read_bytes()
+    report_sha = hashlib.sha256(report_bytes).hexdigest()
+    data = json.loads(report_bytes.decode('utf-8'))
     if not isinstance(data, dict):
         raise ValueError('Relatório JSON precisa ser um objeto')
     if data.get('artifact_sha256') != initial_sha:
@@ -85,6 +87,13 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
                     for key in COVER_KEYS:
                         if cr.get(key) != actual.get(key):
                             errors.append('Relatório diverge da reauditoria de capa: ' + key)
+            if target_profile == 'institutional-v3.7':
+                declared=data.get('graphics')
+                actual=recheck.get('graphics')
+                if not isinstance(declared,dict) or not isinstance(actual,dict) or declared.get('alignment') != actual.get('alignment'):
+                    errors.append('Evidência declarativa de alinhamento ausente ou divergente da reauditoria')
+                if isinstance(declared,dict) and declared.get('rendered_geometry_verified') not in (None, False):
+                    errors.append('Auditor OOXML não comprova geometria renderizada')
             # A ferramenta independente não pode ocultar defeitos detectados
             # pela auditoria empacotada. Ausência de códigos idênticos nos dois
             # auditores não é tratada como equivalência de cobertura.
@@ -93,10 +102,14 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
     after_sha = hashlib.sha256(docx.read_bytes()).hexdigest()
     if after_sha != initial_sha:
         errors.append('DOCX modificado durante a verificação; reexecutar gate')
+    if hashlib.sha256(report.read_bytes()).hexdigest() != report_sha:
+        errors.append('Relatório modificado durante a verificação; reexecutar gate')
     return {
+        'schema': 'gd-gate-verification-2.0',
         'ok': not errors,
         'artifact_sha256': after_sha,
-        'report_sha256': data.get('artifact_sha256'),
+        'report_sha256': report_sha,
+        'reported_artifact_sha256': data.get('artifact_sha256'),
         'report': str(report),
         'profile': profile,
         'expected_profile': expected_profile,

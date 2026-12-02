@@ -32,6 +32,8 @@ jobs:
         run: python3 skills/governanca-documental-institucional/scripts/rebuild_portable_gate.py --check
       - name: Comparar payload com os scripts originais
         run: python3 skills/governanca-documental-institucional/scripts/portable_gate.py --verify-payload --compare-source
+      - name: Conferir fragmentos do gate
+        run: python3 skills/governanca-documental-institucional/scripts/rebuild_segmented_gate.py --check
       - name: Executar testes originais da Skill
         run: python3 -m unittest discover -s skills/governanca-documental-institucional/tests -v
       - name: Executar testes do repositório

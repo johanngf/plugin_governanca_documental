@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 AUDIT = HERE / 'audit_docx.py'
@@ -41,12 +42,12 @@ def environment(docx):
     }
 
 
-def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pages=None, exception_reason=None):
+def run(docx, output_dir, profile='institutional-v3.7', cover=True, bookmark_pages=None, exception_reason=None):
     if output_dir.exists():
         raise FileExistsError('A pasta de saída deve ser nova; não sobrescrever evidências: ' + str(output_dir))
     output_dir.mkdir(parents=True, exist_ok=False)
     record = {
-        'schema': 'gd-gate-execution-1.0',
+        'schema': 'gd-gate-execution-2.0',
         'gate_scope': 'auditoria estrutural e tipográfica PARCIAL; não é aprovação institucional',
         'docx': str(docx),
         'profile': profile,
@@ -73,6 +74,17 @@ def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pag
                                  **details})
 
     def finish():
+        # Também preserva a identidade final em falhas precoces, quando mensurável.
+        if 'artifact_sha256_before' in record and 'artifact_sha256_after' not in record:
+            try:
+                record['artifact_sha256_after'] = sha(docx)
+                event('document_hash_reconfirmed', sha256=record['artifact_sha256_after'],
+                      unchanged=record['artifact_sha256_after']==record['artifact_sha256_before'])
+                if record['artifact_sha256_after'] != record['artifact_sha256_before']:
+                    record['structural_gate'] = 'blocked'
+                    record['failure'] = 'DOCX mudou durante a auditoria'
+            except OSError:
+                record['structural_gate'] = 'not_verifiable'
         record['ended_utc'] = utc()
         (output_dir/'execution.json').write_text(json.dumps(record, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         return record
@@ -91,6 +103,7 @@ def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pag
     record['artifact_sha256_before'] = initial
     record['auditor_sha256'] = sha(AUDIT)
     record['verifier_sha256'] = sha(VERIFY)
+    record['runner_sha256'] = sha(Path(__file__))
     event('document_frozen', sha256=initial)
     cmd = [sys.executable, str(AUDIT), str(docx), '--profile', profile,
            '--report', str(output_dir/'audit.json'), '--json']
@@ -106,11 +119,14 @@ def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pag
     if proc.returncode not in (0, 1) or not (output_dir/'audit.json').is_file():
         record['failure'] = 'Auditoria não executável ou sem relatório'
         return finish()
+    record['audit_sha256'] = sha(output_dir/'audit.json')
     if proc.returncode == 1:
         record['structural_gate'] = 'blocked'
         record['failure'] = 'Auditor identificou problemas bloqueantes'
         return finish()
-    event('audit_report_persisted', audit_sha256=sha(output_dir/'audit.json'))
+    report_hash = sha(output_dir/'audit.json')
+    record['audit_sha256'] = report_hash
+    event('audit_report_persisted', audit_sha256=report_hash)
     vcmd = [sys.executable, str(VERIFY), str(docx), str(output_dir/'audit.json'),
             '--expected-profile', profile]
     if cover:
@@ -118,37 +134,230 @@ def run(docx, output_dir, profile='institutional-v3.6', cover=True, bookmark_pag
     event('verification_started', argv=vcmd)
     verified = subprocess.run(vcmd, capture_output=True, text=True)
     (output_dir/'verify.stderr.txt').write_text(verified.stderr, encoding='utf-8')
-    if verified.stdout.strip():
-        try:
-            raw = json.loads(verified.stdout)
-        except ValueError:
-            raw = {'ok': False, 'parse_error': 'Saída do verificador não é JSON'}
-        (output_dir/'verification.json').write_text(json.dumps(raw, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    # Conservar saída bruta inclusive quando não for JSON. Nunca confundir
+    # existência de arquivo com reauditoria efetiva.
+    (output_dir/'verify.stdout.txt').write_text(verified.stdout, encoding='utf-8')
+    raw = None
+    try:
+        candidate = json.loads(verified.stdout)
+        if isinstance(candidate, dict):
+            raw = candidate
+            write_json(output_dir/'verification.json', raw)
+            record['verification_sha256'] = sha(output_dir/'verification.json')
+    except ValueError:
+        pass
     event('verification_finished', returncode=verified.returncode,
-          rechecked=(output_dir/'verification.json').is_file())
-    final_sha = sha(docx)
+          rechecked=isinstance(raw, dict) and raw.get('recheck_performed') is True,
+          report_created=raw is not None)
+    try:
+        final_sha = sha(docx)
+    except OSError:
+        record['failure'] = 'DOCX final indisponível'
+        return finish()
     record['artifact_sha256_after'] = final_sha
     event('document_hash_reconfirmed', sha256=final_sha, unchanged=final_sha==initial)
-    if verified.returncode == 0 and final_sha == initial:
+    audit_data = read_object(output_dir/'audit.json')
+    problems = approval_problems(record, audit_data, raw, sha(output_dir/'audit.json') if (output_dir/'audit.json').is_file() else None,
+                                 sha(output_dir/'verification.json') if (output_dir/'verification.json').is_file() else None)
+    record['evidence_consistency_errors'] = problems
+    if final_sha != initial or verified.returncode == 1 or (raw and raw.get('ok') is False):
+        record['structural_gate'] = 'blocked'
+    elif verified.returncode == 0 and not problems:
         record['structural_gate'] = 'passed_partial_scope' if cover else 'pending_cover_exception_review'
-    else:
-        record['structural_gate'] = 'blocked' if verified.returncode == 1 or final_sha != initial else 'not_verifiable'
-        record['failure'] = 'Verificador reprovou, não executou ou DOCX mudou durante a auditoria'
+    if record['structural_gate'] in ('blocked', 'not_verifiable'):
+        record['failure'] = 'Verificador reprovou, evidência inválida/ausente ou DOCX alterado'
     return finish()
 
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+
+def read_object(path):
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def approval_problems(record, audit, verify, audit_hash, verify_hash):
+    """Contrato de aprovação da execução corrente, não interpretação histórica."""
+    issues = []
+    expected = record.get('artifact_sha256_before')
+    if not expected or record.get('artifact_sha256_after') != expected:
+        issues.append('artifact_hash_mismatch_or_missing')
+    if not audit or audit.get('ok') is not True or audit.get('profile') != record.get('profile') or audit.get('artifact_sha256') != expected:
+        issues.append('audit_missing_or_inconsistent')
+    items = audit.get('issues') if audit else None
+    if not isinstance(items, list) or any(not isinstance(i, dict) or i.get('severity') not in ('warning','error') or i.get('severity') == 'error' for i in items):
+        issues.append('audit_issues_invalid_or_blocking')
+    if not audit_hash or audit_hash != record.get('audit_sha256'):
+        issues.append('audit_file_hash_mismatch')
+    if not verify_hash or verify_hash != record.get('verification_sha256'):
+        issues.append('verification_file_hash_mismatch')
+    if not verify:
+        return issues + ['verification_missing_or_invalid']
+    checks = {
+        'schema': 'gd-gate-verification-2.0', 'ok': True,
+        'artifact_sha256': expected, 'reported_artifact_sha256': expected,
+        'report_sha256': audit_hash, 'profile': record.get('profile'),
+        'expected_profile': record.get('profile'), 'cover_check_required': record.get('cover_required'),
+        'recheck_performed': True, 'recheck_ok': True, 'errors': [], 'recheck_errors': [],
+        'issues_reported': len(items) if isinstance(items,list) else None,
+    }
+    for key, expected_value in checks.items():
+        actual = verify.get(key)
+        if type(actual) is not type(expected_value) or actual != expected_value:
+            issues.append('verification_' + key + '_mismatch')
+    if not isinstance(verify.get('recheck_warnings'), list):
+        issues.append('verification_warnings_invalid')
+    events = record.get('events', [])
+    expected_phases = ['document_frozen','audit_started','audit_finished','audit_report_persisted','verification_started','verification_finished','document_hash_reconfirmed']
+    if [e.get('phase') for e in events] != expected_phases or [e.get('order') for e in events] != list(range(1,len(events)+1)):
+        issues.append('execution_event_sequence_mismatch')
+    for phase in ('audit_finished','verification_finished'):
+        matches = [e for e in events if e.get('phase') == phase]
+        if len(matches) != 1 or matches[0].get('returncode') != 0:
+            issues.append(phase+'_unsuccessful')
+    return issues
+
+
+def consolidate(docx, output_dir, route, transport_timing=None, context_record=None, fragment_recovery=None):
+    """Única implementação de coleta para rotas direta e portátil.
+
+    Não reaudita, não promove estados; qualquer inconsistência impede entrega
+    de uma conclusão positiva. Registros complementares são declarações locais.
+    """
+    started = time.monotonic_ns()
+    e = read_object(output_dir/'execution.json')
+    if e is None:
+        raise ValueError('execution.json ausente ou inválido')
+    a = read_object(output_dir/'audit.json')
+    v = read_object(output_dir/'verification.json')
+    b = read_object(output_dir/'bootstrap.json')
+    ah = sha(output_dir/'audit.json') if (output_dir/'audit.json').is_file() else None
+    vh = sha(output_dir/'verification.json') if (output_dir/'verification.json').is_file() else None
+    current = sha(docx) if docx.is_file() else None
+    state = e.get('structural_gate')
+    problems = list(e.get('evidence_consistency_errors', []))
+    if state in ('passed_partial_scope','pending_cover_exception_review'):
+        problems.extend(approval_problems(e,a,v,ah,vh))
+        if current != e.get('artifact_sha256_after'):
+            problems.append('artifact_changed_after_gate')
+        if state == 'passed_partial_scope' and e.get('cover_required') is not True:
+            problems.append('cover_exception_cannot_pass')
+        if e.get('runner_sha256') != sha(Path(__file__)):
+            problems.append('runner_hash_mismatch')
+        if route != 'native_direct' and (not b or b.get('artifact_unchanged') is not True or b.get('artifact_sha256_before') != current or b.get('artifact_sha256_after') != current or b.get('runner_returncode') != (0 if state == 'passed_partial_scope' else 1) or b.get('scripts_sha256', {}).get('audit_docx.py') != e.get('auditor_sha256') or b.get('scripts_sha256', {}).get('verify_gate_evidence.py') != e.get('verifier_sha256') or b.get('scripts_sha256', {}).get('run_gate.py') != e.get('runner_sha256') or b.get('route') != route):
+            problems.append('bootstrap_missing_or_inconsistent')
+    for key, expected in [('semantic_gate','not_evaluated'),('visual_gate','not_evaluated'),('institutional_release','not_authorized')]:
+        if e.get(key) != expected:
+            problems.append(key+'_unexpected')
+    if state not in ('passed_partial_scope','pending_cover_exception_review','blocked','not_verifiable'):
+        problems.append('unknown_structural_state')
+    if problems and state not in ('blocked','not_verifiable'):
+        state = 'not_verifiable'
+    # Preserve a documentação complementar sem atribuir-lhe autoridade do gate.
+    for src, name in ((transport_timing,'transport_timing.json'),(context_record,'context_record.json'),(fragment_recovery,'fragment_recovery.json')):
+        if src is not None:
+            if read_object(src) is None:
+                raise ValueError('Registro complementar inválido: '+name)
+            (output_dir/name).write_bytes(src.read_bytes())
+    context = read_object(output_dir/'context_record.json') or {}
+    events = e.get('events',[])
+    def duration(first,last):
+        x = [ev.get('elapsed_monotonic_ms') for ev in events if ev.get('phase') == first]
+        y = [ev.get('elapsed_monotonic_ms') for ev in events if ev.get('phase') == last]
+        return y[0]-x[0] if len(x)==len(y)==1 and isinstance(x[0],int) and isinstance(y[0],int) and y[0]>=x[0] else None
+    items = a.get('issues') if a else None
+    counts = {k:sum(isinstance(i,dict) and i.get('severity')==k for i in items) for k in ('error','warning')} if isinstance(items,list) else None
+    coverage = {k:a.get(k) for k in ('heading_count','bookmark_count','captions','cell_typography','graphics','gate_limits') if k in a} if a else None
+    if coverage and isinstance(coverage.get('graphics'),dict):
+        graphics = dict(coverage['graphics'])
+        if isinstance(graphics.get('alignment'),dict):
+            graphics['alignment'] = {k:v for k,v in graphics['alignment'].items() if k!='occurrences'}
+        coverage['graphics']=graphics
+    summary = {
+        'schema':'gd-gate-summary-1.0','scope':'Consolidação local derivada; não constitui novo gate, assinatura ou liberação institucional',
+        'route':route,'route_source':'argumento local da execução; não atestado pelo host',
+        'document':docx.name,'profile':e.get('profile'),'auditor_version':a.get('auditor_version') if a else None,
+        'structural_gate':state,'execution_structural_gate':e.get('structural_gate'),
+        'semantic_gate':'not_evaluated','visual_gate':'not_evaluated','institutional_release':'not_authorized',
+        'artifact_sha256_before':e.get('artifact_sha256_before'),'artifact_sha256_after':current,
+        'artifact_unchanged':current==e.get('artifact_sha256_before') if current is not None and e.get('artifact_sha256_before') else None,
+        'audit_sha256':ah,'verification_sha256':vh,
+        'execution_sha256':sha(output_dir/'execution.json'),
+        'script_sha256':{'audit_docx.py':e.get('auditor_sha256'),'verify_gate_evidence.py':e.get('verifier_sha256'),'run_gate.py':sha(Path(__file__))},
+        'counts':counts,'issues':items,'cover_roles':a.get('cover_roles') if a else None,
+        'coverage':coverage,
+        'recheck_performed':v.get('recheck_performed') is True if v else False,'recheck_ok':v.get('recheck_ok') if v else None,
+        'verification_errors':v.get('errors') if v else None,
+        'consistency_errors':sorted(set(problems)),
+        'timings_ms':{'audit':duration('audit_started','audit_finished'),'verification':duration('verification_started','verification_finished'), 'orchestrator':events[-1].get('elapsed_monotonic_ms') if events else None,'gate_through_bootstrap':b.get('gate_through_bootstrap_ms') if b else None},
+        'bootstrap_sha256':b.get('bootstrap_sha256') if b else None,
+        'transport_record':'transport_timing.json' if transport_timing else None,
+        'transport_metadata':{k:context[k] for k in ('fragment_count','fragments_recovered','textual_transfers','reused','attempts','rejections') if k in context} if context_record else None,
+        'transport_metadata_source':'registro complementar local declarado; não verificado pelo gate' if context_record else None,
+        'fragment_recovery_record':'fragment_recovery.json' if fragment_recovery else None,
+        'context_record':'context_record.json' if context_record else None,
+        'limitations':e.get('limitations',[]), 'failure':e.get('failure'),
+        'evidence_inventory':'evidence_sha256.txt',
+    }
+    summary['timings_ms']['consolidation_before_serialization']=(time.monotonic_ns()-started)/1e6
+    write_json(output_dir/'summary.json', summary)
+    return summary
+
+
+def package_evidence(output_dir):
+    """Inventário sem auto-hash, ZIP e recibo externo sem dependência circular."""
+    start = time.monotonic_ns()
+    archive = output_dir.with_name(output_dir.name+'.zip')
+    receipt = output_dir.with_name(output_dir.name+'.delivery.json')
+    inventory = output_dir/'evidence_sha256.txt'
+    if archive.exists() or receipt.exists() or inventory.exists():
+        raise FileExistsError('Entrega/inventário já existe; não sobrescrever')
+    files = sorted(p for p in output_dir.iterdir() if p.is_file() and not p.is_symlink())
+    inventory.write_text(''.join(f'{sha(p)}  {p.name}\n' for p in files),encoding='utf-8')
+    with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED) as z:
+        for p in files+[inventory]:
+            z.write(p,p.name)
+    with zipfile.ZipFile(archive) as z:
+        if z.testzip() is not None or set(z.namelist()) != {p.name for p in files+[inventory]} or any(z.read(p.name)!=p.read_bytes() for p in files+[inventory]):
+            raise ValueError('ZIP de evidências inconsistente')
+    result={'schema':'gd-evidence-delivery-1.0','archive':str(archive),'archive_sha256':sha(archive),'file_count':len(files)+1,'inventory_sha256':sha(inventory),'packaging_ms':(time.monotonic_ns()-start)/1e6,'scope':'tempo local até validação do ZIP; exclui escrita deste recibo e entrega pelo host'}
+    with receipt.open('x',encoding='utf-8') as f:
+        json.dump(result,f,ensure_ascii=False,indent=2)
+        f.write('\n')
+    return result
+
+
+def finalize(docx, output_dir, route, transport_timing=None, context_record=None, fragment_recovery=None):
+    summary = consolidate(docx, output_dir, route, transport_timing, context_record, fragment_recovery)
+    delivery = package_evidence(output_dir)
+    return {'structural_gate':summary['structural_gate'],'institutional_release':'not_authorized',
+            'summary':str(output_dir/'summary.json'),'execution_record':str(output_dir/'execution.json'),
+            'delivery':delivery,'delivery_record':str(output_dir.with_name(output_dir.name+'.delivery.json')),
+            'counts':summary['counts'],'consistency_errors':summary['consistency_errors'],
+            'artifact_sha256':summary['artifact_sha256_after'], 'errors':summary['failure']}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('docx', type=Path)
     ap.add_argument('--output-dir', type=Path)
-    ap.add_argument('--profile', default='institutional-v3.6',
-                    choices=['none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6'])
+    ap.add_argument('--profile', default='institutional-v3.7',
+                    choices=['none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6','institutional-v3.7'])
     ap.add_argument('--no-standard-cover', action='store_true',
                     help='Uso excepcional: não valida capa e exige decisão manual separada; NÃO libera gate completo')
     ap.add_argument('--cover-exception-reason', type=str,
                     help='Justificativa obrigatória quando --no-standard-cover; não implica aprovação')
     ap.add_argument('--bookmark-pages', type=Path, help='Mapa externo verificado; não inferir páginas')
     ap.add_argument('--diagnose', action='store_true', help='Apenas diagnostica capacidades, sem declarar gate aprovado')
+    ap.add_argument('--defer-package', action='store_true', help=argparse.SUPPRESS)
+    ap.add_argument('--transport-timing', type=Path)
+    ap.add_argument('--context-record', type=Path)
+    ap.add_argument('--fragment-recovery', type=Path)
     args = ap.parse_args()
     if args.diagnose:
         print(json.dumps(environment(args.docx), ensure_ascii=False, indent=2))
@@ -166,15 +375,19 @@ def main():
     except (OSError, ValueError) as exc:
         print('ERRO:', exc, file=sys.stderr)
         return 2
-    print(json.dumps({'structural_gate': result['structural_gate'],
-                      'institutional_release': result['institutional_release'],
-                      'artifact_sha256': result.get('artifact_sha256_after', result.get('artifact_sha256_before')),
-                      'execution_record': str(args.output_dir/'execution.json'),
-                      'errors': result.get('failure')}, ensure_ascii=False, indent=2))
+    if args.defer_package:
+        response = {'structural_gate':result['structural_gate'],'institutional_release':'not_authorized','execution_record':str(args.output_dir/'execution.json')}
+    else:
+        try:
+            response = finalize(args.docx, args.output_dir, 'native_direct', args.transport_timing, args.context_record, args.fragment_recovery)
+        except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            print('ERRO na consolidação/entrega:',exc,file=sys.stderr)
+            return 2
+    print(json.dumps(response, ensure_ascii=False, indent=2))
     if args.no_standard_cover:
         # O gate não pode ser considerado completo sob exceção não verificada.
         return 1
-    return 0 if result['structural_gate'] == 'passed_partial_scope' else 1
+    return 0 if response['structural_gate'] == 'passed_partial_scope' else 1
 
 
 if __name__ == '__main__':

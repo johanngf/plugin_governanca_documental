@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.6.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.7.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.6
+# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.7
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Padrão institucional para materialização, apresentação e governança formal
 | Finalidade | Estabelecer regras institucionais transversais para materialização, apresentação, identificação, versionamento e validação formal de documentos, preservando consistência visual, rastreabilidade e governança do artefato. |
 | --- | --- |
 | Escopo | Documentos institucionais em formato DOCX produzidos ou revisados no âmbito da organização, independentemente da área, do executor ou da forma de operacionalização, respeitados templates e fontes específicas aplicáveis. |
-| Versão | 3.6 — Formato A4, orientação e classificação de componentes |
-| Data de referência | 30 de novembro de 2026 |
-| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
+| Versão | 3.7 — Alinhamento geométrico efetivo dos componentes |
+| Data de referência | 1 de dezembro de 2026 |
+| Situação | Evolução aprovada em 01/12/2026; vigência mediante ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e revisado com auxílio de IA generativa. A validação da aplicabilidade, da aderência institucional e da versão final permanece sob responsabilidade humana. |
@@ -63,7 +63,7 @@ Sumário
 
 9 Sumário, numeração e mecanismos de navegação	10
 
-10 Referências e elementos finais - apresentação	10
+10 Referências e elementos finais - apresentação	11
 
 11 Autoria, contribuição e responsabilidade documental	11
 
@@ -300,6 +300,8 @@ Não numere metadados da capa, caixas de destaque e blocos técnicos preformatad
 
 Avalie a necessidade de listas de tabelas e figuras conforme a extensão e finalidade do documento. Quando incluídas, utilize listas atualizáveis derivadas das legendas, em seção pré-textual após o Sumário, com títulos não numerados e consistência visual e de navegação com a seção 9. Não crie listas apenas por convenção.
 
+As figuras destinadas à apresentação centralizada devem possuir alinhamento geométrico efetivo em relação à área útil da seção ou ao contêiner de composição aplicável. Considere as margens, os recuos, as dimensões do elemento, os afastamentos laterais e demais propriedades capazes de interferir em seu posicionamento. Os afastamentos laterais efetivos devem ser equivalentes quando a composição exigir centralização, salvo configuração específica devidamente justificada. A centralização declarada no parágrafo ou no elemento gráfico não constitui, isoladamente, evidência de conformidade visual.
+
 ### 8.6 Diagramas gráficos institucionais
 
 O padrão de cards é aplicável a diagramas gráficos institucionais de finalidade geral, sem substituir notações específicas necessárias (como UML ou BPMN). Use a classe semântica definida pela Diretriz de Qualidade. Preserve o padrão de identificação e numeração de figuras da seção 8.5; a legenda permanece externa à imagem. Diagramas textuais mantêm o tratamento da seção 8.4.
@@ -310,7 +312,7 @@ Composição de referência (em pontos): altura mínima do card 58; filete 3; co
 
 Conexões: utilize setas curtas na direção real, com espessura de referência 1,25 pt, ponta de 4,6 pt e semilargura de 2,6 pt. Em sequências simples, a seta curta à esquerda da nova linha pode indicar continuidade inequívoca. Em cenários independentes ou conceitos sem precedência, não introduza conexões indevidas. Ramificações utilizam origem superior centralizada, eixo comum e setas para os destinos independentes. Decisões devem explicitar condições de saída; ciclos recorrentes devem indicar o retorno; relações técnicas devem identificar direção e natureza quando relevantes. Em topologias complexas, empregue conexões ou identificadores inequívocos, sem sobreposição.
 
-Dimensione largura e altura pela área útil da seção e página, preservando proporções; no A4 retrato padrão, largura útil aproximada de 464,8 pt. Para raster, referência de quatro pixels por ponto (288 DPI); admitem-se vetores compatíveis. Centralize a figura sem recuo indevido e preserve a associação com a legenda. Evite áreas vazias artificiais. Caso não caiba, reorganize, elimine redundâncias sem perda de conteúdo, divida em representações coerentes ou avalie paisagem conforme o checkpoint da seção 5. Não deforme nem reduza arbitrariamente fontes.
+Dimensione largura e altura pela área útil da seção e página, preservando proporções; no A4 retrato padrão, largura útil aproximada de 464,8 pt. Para raster, referência de quatro pixels por ponto (288 DPI); admitem-se vetores compatíveis. Centralize efetivamente a figura na área útil aplicável, conforme os critérios de alinhamento geométrico da seção 8.5. Elimine recuos e afastamentos indevidos que interfiram em seu posicionamento e preserve a associação com a legenda. Evite áreas vazias artificiais. Caso não caiba, reorganize, elimine redundâncias sem perda de conteúdo, divida em representações coerentes ou avalie paisagem conforme o checkpoint da seção 5. Não deforme nem reduza arbitrariamente fontes.
 
 Verifique a figura no documento renderizado: legibilidade, ausência de cortes e sobreposições, dimensões, alinhamento, espaçamento, cores, tipografia, direção das conexões, proporção e paginação. Figuras informativas requerem texto alternativo fiel e atualizado; para diagramas complexos, disponibilize informações essenciais em representação textual acessível. Revise a legenda, texto alternativo e referências quando alterar a figura. A inspeção de dimensões ou resolução de imagens raster não comprova sua tipografia interna. A geração pode utilizar qualquer mecanismo que satisfaça estes requisitos, sem obrigar a inclusão de diagramas ou a disponibilidade de uma ferramenta específica.
 
@@ -408,7 +410,7 @@ A produção de um DOCX institucional não termina quando o conteúdo foi inseri
 
 4. Revisar configuração de página, capa, tipografia, hierarquia visual, estilos e níveis estruturais efetivos dos títulos, consistência de elementos equivalentes, componentes, Sumário, paginação, referências, autoria, responsabilidades e Controle de Revisão. Conferir integridade estrutural do DOCX e compatibilidade de navegação com o ambiente de consumo, incluindo a ordem válida dos elementos OOXML: propriedades do parágrafo (w:pPr) devem anteceder conteúdo como bookmarks (w:bookmarkStart). Propriedades críticas devem ser verificáveis a partir de fontes canônicas, sem depender de inferência visual isolada.
 
-5. Inspecionar todas as páginas em tamanho legível e na apresentação final, verificando truncamento, sobreposição, quebras inadequadas, tabelas, cabeçalhos, rodapés, campos automáticos, paginação e consistência visual.
+5. Inspecionar todas as páginas em tamanho legível e na apresentação final, verificando truncamento, sobreposição, quebras inadequadas, tabelas, cabeçalhos, rodapés, campos automáticos, paginação e consistência visual. Verifique o alinhamento geométrico efetivo das figuras e dos demais componentes sujeitos a requisitos de posicionamento, considerando a área útil ou o contêiner aplicável e suas propriedades de composição. A conformidade das propriedades declaradas de alinhamento não substitui a verificação da apresentação efetiva. Quando a inspeção visual não for suficiente para confirmar o posicionamento, utilize medição geométrica ou outro mecanismo equivalente capaz de identificar deslocamentos indevidos. Considere as particularidades do ambiente de renderização e consumo, sem presumir equivalência entre ambientes não verificados.
 
 6. Corrigir qualquer defeito encontrado e repetir a inspeção até que o artefato esteja formal e visualmente aderente.
 
@@ -462,6 +464,7 @@ Tabela 5 — Consolidação dos critérios e referências
 | 3.4 | 23/10/2026 | Verificação da integridade estrutural OOXML e do reconhecimento de títulos; priorização de Sumário atualizável baseado em títulos e redução de bookmarks redundantes; reforço do gate formal para navegação. Validada nos testes A/B/C e R01 e promovida à vigência em 26/10/2026. |
 | 3.5 | 17/11/2026 | Saneamento exclusivamente formal da materialização OOXML: inclusão de w:val="clear" nos sombreamentos incompletos e reordenação de w:tblPr. Nenhuma regra de apresentação, valor tipográfico ou arquitetura normativa foi alterada. Identificação, referências e histórico atualizados, com preservação das entradas anteriores. |
 | 3.6 | 24/11/2026 | Proposta de adoção do formato A4, retrato como padrão e paisagem integral ou por seção mediante decisão estabelecida ou aprovação prévia. Preservados os demais parâmetros e a precedência de templates. Materialização e testes atualizados; homologação pendente. Complementação candidata rc.4: classificação semântica explícita, papéis de blocos técnicos e diagramas textuais e correção formal do destaque Gate de qualidade. Complementação candidata rc.5: estrutura e gate formal do glossário; saneamento da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): identificação numerada, posicionamento, exceções, proveniência, referências cruzadas e listas condicionais de tabelas e figuras; adequação da própria materialização. Complementação candidata rc.8 (27/11/2026): matriz de consolidação; estrutura, legenda e navegação. Complementação candidata rc.9 (27/11/2026): padrão de diagramas gráficos, identidade visual, dimensões, acessibilidade e gate formal. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
+| 3.7 | 01/12/2026 | Refinamento dos requisitos de alinhamento geométrico de figuras e demais componentes aplicáveis, distinção entre alinhamento declarado e efetivo e verificação na apresentação final (seções 8.5, 8.6 e 13). Aprovada para implementação; vigência mediante ativação coordenada. |
 
 ## Referências
 

@@ -725,6 +725,87 @@ def check_captions(root, styles, report, bookmarks):
     if caps:report('warning','caption_fields_update_not_tested','Campos SEQ/REF: estrutura e sequência armazenada examinadas; atualização efetiva no editor não testada',part)
     return {'table_captions':stats['tabela'],'figure_captions':stats['figura'],'ref_fields':stats['ref'],'limits':'Associação de componentes no corpo principal e caches SEQ simples/complexos em parágrafo; listas de legendas, disposição visual, campos em outros contextos e atualização no editor exigem inspeção.'}
 
+def check_figure_alignment(root, styles, styles_root, settings, report):
+    """Conservative declared geometry, not a layout/rendering engine (3.7 only)."""
+    wp='{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
+    pic='{http://schemas.openxmlformats.org/drawingml/2006/picture}'
+    part='word/document.xml'; body=root.find(W+'body')
+    parents={c:p for p in root.iter() for c in p}
+    sections={}; sect=body.find(W+'sectPr') if body is not None else None
+    for child in reversed(list(body) if body is not None else []):
+        if child.tag==W+'p':
+            local_sect=child.find(W+'pPr/'+W+'sectPr')
+            if local_sect is not None:sect=local_sect
+            sections[child]=sect
+    defaults=styles_root.find(W+'docDefaults/'+W+'pPrDefault/'+W+'pPr') if styles_root is not None else None
+    default_sid=next((sid for sid,s in styles.items() if s.get(W+'type')=='paragraph' and s.get(W+'default') in ('1','true')),None)
+    def properties(p):
+        pp=p.find(W+'pPr'); ps=pp.find(W+'pStyle') if pp is not None else None
+        sid=ps.get(W+'val') if ps is not None else default_sid
+        chain=[];seen=set()
+        while sid:
+            if sid in seen or sid not in styles:return None
+            seen.add(sid);s=styles[sid];chain.append(s.find(W+'pPr'))
+            base=s.find(W+'basedOn');sid=base.get(W+'val') if base is not None else None
+        result={}
+        for x in [defaults,*reversed(chain),pp]:
+            if x is not None:
+                for e in x:result.setdefault(local(e.tag),{}).update(e.attrib)
+        return result
+    def attr_int(attrs,k,default=None):
+        return int(attrs.get(W+k,default))
+    entries=[];counts=collections.Counter()
+    for c in root.iter():
+        if c.tag not in (wp+'inline',wp+'anchor') or not list(c.iter(pic+'pic')):continue
+        pr=c.find(wp+'docPr'); n=len(entries)+1
+        e={'occurrence':n,'docPr_id':pr.get('id') if pr is not None else None,'name':pr.get('name') if pr is not None else None,'part':part,'kind':local(c.tag),'diagnostics':[]}
+        entries.append(e)
+        def issue(code,message,severity='warning'):
+            e['diagnostics'].append(code);counts[code]+=1
+            report(severity,code,f'Figura gráfica {n} ({e["name"] or "sem nome"}): {message}',part)
+        p=parents.get(c)
+        while p is not None and p.tag!=W+'p':p=parents.get(p)
+        if p is None or parents.get(p) is not body or c.tag!=wp+'inline' or len(list(p.iter(wp+'inline')))+len(list(p.iter(wp+'anchor')))!=1 or len(list(c.iter(pic+'pic')))!=1 or text_of(p):
+            issue('graphic_alignment_unresolved','contêiner local, objeto flutuante ou composição não resolvida; inspecionar posicionamento.');continue
+        props=properties(p)
+        if props is None:
+            issue('graphic_alignment_unresolved','cadeia de estilos não resolvida.');continue
+        jc=props.get('jc',{}).get(W+'val');e['paragraph_alignment']=jc
+        if jc!='center':
+            e['scope']='não identificado como centralizado; conferir intenção na inspeção';continue
+        e['scope']='parágrafo próprio centralizado no corpo principal';counts['inline_distances_checked']+=1
+        left,right=c.get('distL'),c.get('distR');e['distL_emu']=left;e['distR_emu']=right
+        if left is None or right is None:issue('graphic_inline_distance_unspecified','distL/distR não explicitados; risco de materialização.')
+        try:
+            dl=int(left) if left is not None else None;dr=int(right) if right is not None else None
+        except ValueError:
+            issue('graphic_alignment_unresolved','distâncias laterais não interpretáveis.');continue
+        if any(v is not None and v!=0 for v in (dl,dr)):issue('graphic_inline_distance_nonzero','distância lateral não nula; conferir intenção.')
+        if dl is not None and dr is not None and dl!=dr:issue('graphic_inline_distance_asymmetric','distâncias laterais assimétricas; conferir posição efetiva.')
+        ind=props.get('ind',{});sec=sections.get(p);eff=c.find(wp+'effectExtent');e['effect_extent_emu']=dict(eff.attrib) if eff is not None else None
+        try:
+            if any(local(k) not in ('left','right','start','end','firstLine','hanging') for k in ind) or ('start' in [local(k) for k in ind] and W+'left' in ind) or (W+'end' in ind and W+'right' in ind) or any(k in props for k in ('numPr','framePr','bidi','mirrorIndents')):raise ValueError('recuos ou direção complexos')
+            il=attr_int(ind,'start',ind.get(W+'left',0));ir=attr_int(ind,'end',ind.get(W+'right',0));fl=attr_int(ind,'firstLine',0);hang=attr_int(ind,'hanging',0)
+            e['indent_twips']={'left':il,'right':ir,'first_line':fl,'hanging':hang}
+            if il!=ir or fl or hang:issue('graphic_paragraph_indent_asymmetric','recuos efetivos potencialmente assimétricos; conferir contexto.')
+            if sec is None or (settings is not None and settings.find(W+'mirrorMargins') is not None):raise ValueError('seção ou margens espelhadas')
+            cols=sec.find(W+'cols');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar')
+            if cols is not None and (int(cols.get(W+'num','1'))!=1 or len(cols)):raise ValueError('colunas')
+            if pg is None or mar is None or attr_int(mar.attrib,'gutter',0)!=0 or sec.find(W+'bidi') is not None:raise ValueError('página ou medianiz/direção')
+            width=attr_int(pg.attrib,'w')-attr_int(mar.attrib,'left')-attr_int(mar.attrib,'right')
+            ext=c.find(wp+'extent');cx=int(ext.get('cx')) if ext is not None else 0
+            e['reference_width_twips']=width;e['extent_width_emu']=cx
+            # No assertion of physical overflow for complex layout or negative indents.
+            if min(il,ir,fl,hang)<0 or fl or hang or width-il-ir<=0 or cx<=0:raise ValueError('recuos/dimensões não resolvidos')
+            available=(width-il-ir)*635
+            e['available_width_emu']=available;counts['widths_checked']+=1
+            if cx>available:issue('graphic_available_width_exceeded','largura declarada da figura excede a largura disponível calculada no parágrafo simples.','error')
+            if eff is not None and any(int(eff.get(k,'0'))!=0 for k in ('l','r')):issue('graphic_alignment_unresolved','extensão gráfica lateral adicional; medir apresentação.')
+        except (ValueError,TypeError,AttributeError):
+            issue('graphic_alignment_unresolved','referência geométrica/recuos não resolvidos com segurança; inspecionar.')
+    return {'occurrences':entries,'counts':dict(counts),'rendered_geometry_verified':False,'scope':'Geometria declarada no corpo principal; contextos complexos requerem inspeção. Não mede posição renderizada.'}
+
+
 def check_graphic_figures(path, root, report):
     """Partial picture geometry/accessibility audit. No OCR, no semantic alt validation."""
     WP='{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
@@ -880,13 +961,15 @@ def audit(path, profile='none', page_map=None, check_cover_identification=False)
     cell_typography=None
     captions=None
     graphics=None
-    if profile in ('institutional-v3.4','institutional-v3.5','institutional-v3.6'):
+    if profile in ('institutional-v3.4','institutional-v3.5','institutional-v3.6','institutional-v3.7'):
         check_typography(styles,roots,report)
         cell_typography=check_cell_typography(styles,roots,report)
-        if profile == 'institutional-v3.6':
+        if profile in ('institutional-v3.6','institutional-v3.7'):
             check_a4_sections(root, report)
             captions=check_captions(root, styles, report, bookmark_names)
             graphics=check_graphic_figures(path,root,report)
+            if profile == "institutional-v3.7":
+                graphics["alignment"]=check_figure_alignment(root,styles,roots.get("word/styles.xml"),roots.get("word/settings.xml"),report)
             if check_cover_identification:
                 check_cover_component_spacing(root, styles, report)
         else:
@@ -913,7 +996,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('docx',type=Path)
     ap.add_argument('--json',action='store_true')
-    ap.add_argument('--profile',choices=['none','institutional-v3.4','institutional-v3.5','institutional-v3.6'],default='none',
+    ap.add_argument('--profile',choices=['none','institutional-v3.4','institutional-v3.5','institutional-v3.6','institutional-v3.7'],default='none',
                     help='Perfil institucional é opt-in porque templates específicos podem prevalecer')
     ap.add_argument('--check-cover-identification',action='store_true',
                     help='Verifica campos separados de Responsável pelo documento e Autoria na capa padronizada; para templates excepcionais, executar gate manual e registrar a justificativa')
@@ -926,7 +1009,7 @@ def main():
             raise ValueError('Mapa de bookmarks deve ser um JSON com números inteiros positivos')
         result=audit(args.docx,profile=args.profile,page_map=pages,check_cover_identification=args.check_cover_identification)
         result['artifact_sha256']=hashlib.sha256(args.docx.read_bytes()).hexdigest()
-        result['auditor_version']='1.2.0'
+        result['auditor_version']='1.3.0'
         result['gate_limits']=['sem verificação completa por esquema OOXML/XSD', 'sem inspeção visual',
                               'sem aprovação semântica', 'sem teste no Word para Web']
         if args.report:
