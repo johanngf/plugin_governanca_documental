@@ -1,8 +1,8 @@
 # Governança Documental Institucional — Plugin
 
-Esta revisão integra a baseline homologada **0.4.4 / Skill 1.3.4**, com publicação pendente.
+A [release estável v0.4.4](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.4.4) do plugin de Governança Documental Institucional, com a **Skill v1.3.4**, foi publicada em 02/12/2026. Baixe o [ZIP oficial](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.4/Governanca_Documental_Plugin_Importavel_v0.4.4.zip) e consulte o [portal de instalação e uso](https://johanngf.github.io/gf_ferramentas_internas/governanca/). O [executor auxiliar v0.4.3](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.4/Governanca_Documental_Executor_0.4.3.py) é opcional e está disponível separadamente.
 
-A [release estável v0.3.0](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.3.0) do plugin de Governança Documental Institucional, com a **Skill v1.2.0**, foi publicada em 30/11/2026. Baixe o [ZIP oficial](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.3.0/Governanca_Documental_Plugin_Importavel_v0.3.0_ESTAVEL.zip) e consulte o [portal de instalação e uso](https://johanngf.github.io/gf_ferramentas_internas/governanca/).
+A [referência versionada da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/blob/v0.4.4/README.md) preserva o registro da integração na tag. A publicação do pacote, a instalação no ambiente do usuário e a homologação funcional são etapas distintas.
 
 O repositório foi renomeado de `skill_governanca_documental` para `plugin_governanca_documental`. A [v0.2.2](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.2.2) é uma release histórica do plugin. A tag histórica [v1.0.0](https://github.com/johanngf/plugin_governanca_documental/tree/v1.0.0) registra a distribuição da Skill independente, com seus procedimentos e evidências próprios.
 
@@ -14,7 +14,7 @@ A raiz `governanca-documental-plugin/` do ZIP corresponde a `plugin.json`, `.cod
 
 O instalável homologado `Governanca_Documental_Plugin_Importavel_v0.4.4.zip` tem 481.425 bytes e SHA-256 `3b7d9fb31ab358b8687cb7a3d71a8eca660bb09a4dabcd836bd9128fa4ef787f`. O [inventário](tests/source_0.4.4.json) registra os 62 arquivos originais. Os inventários v0.3.0 e v0.2.2 permanecem disponíveis para consulta histórica. Os snapshots Source code do GitHub são gerados separadamente.
 
-O escopo de uso é institucional (`internal-single-organization`), com titularidade e direitos reservados. A distribuição futura segue o modelo público do ZIP aprovado anteriormente. Depois da publicação, para atualizar, remova a instalação anterior, instale o ZIP oficial, confira a Skill e as fontes e invoque o plugin explicitamente. A [documentação versionada da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/blob/v0.3.0/README.md) registra a integração anterior.
+O escopo de uso é institucional (`internal-single-organization`), com titularidade e direitos reservados. A distribuição é pública e segue o modelo aprovado. Para atualizar, remova a instalação anterior, instale o ZIP oficial, confira a Skill e as fontes e invoque o plugin explicitamente. A [documentação versionada da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/blob/v0.3.0/README.md) registra a integração anterior.
 
 ## Rotas de execução
 
@@ -22,7 +22,7 @@ O escopo de uso é institucional (`internal-single-organization`), com titularid
 2. Se necessário, use o auxiliar do Projeto ou um executor local reutilizável com integridade conferida. Quando o host permitir anexar arquivos às fontes do Projeto, o executor pode ser anexado como arquivo Python.
 3. Se o auxiliar não estiver disponível, use a recuperação textual integral quando viável. A recuperação segmentada é a contingência.
 
-O auxiliar opcional `Governanca_Documental_Executor_0.4.3.py` tem 47.695 bytes e SHA-256 `1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71`, conforme `runtime_bootstrap.sha256` do manifesto. É idêntico a `scripts/portable_gate.py` e será disponibilizado como asset separado. Um auxiliar 0.4.3 já instalado e íntegro pode ser reutilizado. Se houver divergência de integridade, interrompa a rota afetada sem executar a cópia divergente ou improvisar outro auditor. O plugin inclui os arquivos necessários, com execução dependente do runtime e das permissões do host.
+O auxiliar opcional `Governanca_Documental_Executor_0.4.3.py` tem 47.695 bytes e SHA-256 `1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71`, conforme `runtime_bootstrap.sha256` do manifesto. É idêntico a `scripts/portable_gate.py` e está disponível como asset separado da release. Um auxiliar 0.4.3 já instalado e íntegro pode ser reutilizado. Se houver divergência de integridade, interrompa a rota afetada sem executar a cópia divergente ou improvisar outro auditor. O plugin inclui os arquivos necessários, com execução dependente do runtime e das permissões do host.
 
 Consulte os guias de [execução portátil](skills/governanca-documental-institucional/docs/EXECUCAO_PORTATIL.md), [materialização](skills/governanca-documental-institucional/docs/MATERIALIZACAO_COMPONENTES.md) e [recuperação textual](skills/governanca-documental-institucional/docs/RECUPERACAO_TEXTUAL.md).
 
@@ -50,7 +50,7 @@ O verificador original confere versões, fontes, hashes, transcrições e bootst
 
 A regressão local desta integração, com Python 3.12.3 e as dependências fixadas no CI, aprovou os cinco verificadores. A suíte da Skill descobriu 199 testes, com 198 aprovados e um ignorado por ausência de amostra externa. Os 11 testes do repositório passaram.
 
-O workflow `.github/workflows/validate.yml` executa os sete comandos em pull requests e pushes para `main`, com Ubuntu 24.04, Python 3.12 e permissões de leitura. Consulte o [CI pós-merge da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/actions/runs/46441187138) para a evidência histórica.
+O workflow `.github/workflows/validate.yml` executa os sete comandos em pull requests e pushes para `main`, com Ubuntu 24.04, Python 3.12 e permissões de leitura. O [CI pós-merge da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/actions/runs/46915315746) confirmou cinco verificadores e 209 testes aprovados, com um teste ignorado. Consulte o [CI pós-merge da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/actions/runs/46441187138) para a evidência histórica.
 
 A suíte original inclui um teste condicional com amostra externa em `/mnt/data/`; ele é ignorado quando a amostra não está disponível. Os scripts `regression_samples.py` e `regression_bt01_bt04.py` exigem artefatos externos não incluídos no pacote. Sua presença não comprova execução desses cenários nesta migração.
 

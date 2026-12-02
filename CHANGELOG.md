@@ -1,6 +1,6 @@
 # Changelog
 
-## Plugin 0.4.4 / Skill 1.3.4 — baseline homologada, publicação pendente
+## Plugin 0.4.4 / Skill 1.3.4 — release publicada em 2026-12-02
 
 - Agrupamento de consultas independentes quando o host oferece suporte, execução sequencial de dependências, tratamento de truncamentos, consulta seletiva e distinção de métricas. As referências de versão nos manifestos foram corrigidas. Núcleo, bootstrap, fragmentos e normas ficaram idênticos aos da 0.4.3.
 - Integração dos 62 arquivos do instalável original, com novo inventário e conferência de fragmentos no CI. A aprovação definitiva de O-07 foi comunicada pelo responsável após a geração do manifesto e das evidências locais. Os logs completos de host não foram fornecidos.
