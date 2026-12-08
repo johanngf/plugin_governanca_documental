@@ -119,7 +119,7 @@ class TestGateAndRepair(unittest.TestCase):
         self.assertEqual(j['artifact_sha256'],hashlib.sha256(self.original.read_bytes()).hexdigest())
         self.assertIn('table_properties_order',[i['code'] for i in j['issues']])
         self.assertFalse(j['ok'])
-        self.assertEqual(j['auditor_version'],'1.3.0')
+        self.assertEqual(j['auditor_version'],'1.5.1')
         self.assertEqual(j,json.loads(proc.stdout))
         second=subprocess.run([sys.executable,str(AUDIT),str(self.original),'--report',str(report)],capture_output=True,text=True)
         self.assertEqual(second.returncode,2)

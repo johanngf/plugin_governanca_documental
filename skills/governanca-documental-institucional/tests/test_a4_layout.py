@@ -56,7 +56,7 @@ class A4Layout(unittest.TestCase):
   self.fixture([(11907,16840,None)]);self.assertNotIn('page_size_not_a4',self.codes())
  def test_gate_default_current_and_portable(self):
   self.fixture([(11906,16838,None),(16838,11906,'landscape')]);out=self.root/'gate'
-  p=subprocess.run([sys.executable,str(BASE/'scripts/portable_gate.py'),str(self.path),'--output-dir',str(out)],capture_output=True,text=True)
+  p=subprocess.run([sys.executable,str(BASE/'scripts/portable_gate.py'),str(self.path),'--output-dir',str(out),'--profile','institutional-r5'],capture_output=True,text=True)
   self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-  a=json.loads((out/'audit.json').read_text());self.assertEqual(a['profile'],'institutional-v3.7');self.assertTrue(a['ok']);self.assertTrue((out/'bootstrap.json').exists())
+  a=json.loads((out/'audit.json').read_text());self.assertEqual(a['profile'],'institutional-r5');self.assertTrue(a['ok']);self.assertTrue((out/'bootstrap.json').exists())
 if __name__=='__main__':unittest.main()

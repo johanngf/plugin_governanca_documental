@@ -68,7 +68,22 @@ def main():
             or sha(dg)!=diagram.get('sha256') or dg.stat().st_size!=diagram.get('size_bytes')):
             errors.append('Gerador de diagramas ausente ou hash/tamanho divergente')
         entries=meta.get('sources',[])
-        if len(entries)!=4:errors.append('Manifesto deve ter 4 fontes')
+        roles = ('padronizacao','qualidade','contrato-operacional','modelo-formal')
+        if not isinstance(entries,list) or len(entries)!=4 or any(not isinstance(e,dict) for e in entries):
+            errors.append('Manifesto deve ter 4 fontes'); entries=[]
+        if sorted(str(e.get('role')) for e in entries) != sorted(roles):
+            errors.append('Papéis canônicos ausentes, desconhecidos ou repetidos')
+        if any(not isinstance(e.get('version'),str) or not e['version'].strip() for e in entries):
+            errors.append('Versão de fonte canônica ausente ou inválida')
+        from audit_docx import TECHNICAL_PROFILES
+        mapping = meta.get('audit_profile_mapping')
+        standard = next((e for e in entries if e.get('role')=='padronizacao'),{})
+        if (not isinstance(mapping,dict) or mapping.get('role')!='padronizacao'
+            or mapping.get('source_version')!=standard.get('version')
+            or mapping.get('source_sha256')!=standard.get('canonical',{}).get('sha256')
+            or mapping.get('profile') not in TECHNICAL_PROFILES[1:]
+            or not isinstance(mapping.get('reason'),str) or not mapping['reason'].strip()):
+            errors.append('Vinculação normativa/perfil técnico ausente, divergente ou não suportada')
         paths=set()
         for e in entries:
             for key in ['canonical','derived']:

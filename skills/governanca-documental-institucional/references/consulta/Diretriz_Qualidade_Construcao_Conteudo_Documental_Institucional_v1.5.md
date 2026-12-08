@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4
+# Transcrição de consulta — Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Critérios transversais para construção, revisão e validação do conteúdo d
 | Finalidade | Estabelecer critérios institucionais transversais para concepção, estruturação, fundamentação, revisão e validação do conteúdo de documentos, de modo que sejam claros, compreensíveis para o público previsto, navegáveis, rastreáveis, proporcionais e suficientemente autossuficientes para seu uso. |
 | --- | --- |
 | Escopo | Documentos institucionais produzidos ou revisados no âmbito da organização, independentemente da área, da ferramenta, do executor ou da forma de operacionalização, respeitados templates, diretrizes, normas e requisitos específicos aplicáveis. |
-| Versão | 1.4 — saneamento tipográfico e adequação formal a A4 |
-| Data de referência | 30 de novembro de 2026 |
-| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
+| Versão | 1.5 — saneamento formal e política de definições |
+| Data de referência | 7 de dezembro de 2026 |
+| Situação | Revisão formal e terminológica autorizada — consolidada para ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e revisado com auxílio de IA generativa. A validação do conteúdo, da aplicabilidade e da adoção permanece sob responsabilidade humana. |
@@ -33,7 +33,7 @@ Sumário
 
 2 Aplicação, complementaridade e tratamento de conflitos	3
 
-3 Base normativa	4
+3 Base normativa	3
 
 3.1 Referências normativas	4
 
@@ -49,7 +49,7 @@ Sumário
 
 5.2 Compreensibilidade e adequação ao público	5
 
-5.3 Navegabilidade semântica	6
+5.3 Navegabilidade semântica	5
 
 5.4 Correção e coerência	6
 
@@ -65,9 +65,11 @@ Sumário
 
 6.2 Consistência terminológica	6
 
+6.2.1 Definições e contextualização terminológica	7
+
 6.3 Escolha proporcional da forma de representação	7
 
-7 Proveniência, fundamentação e rastreabilidade	7
+7 Proveniência, fundamentação e rastreabilidade	8
 
 7.1 Tratamento conforme a natureza da afirmação	8
 
@@ -75,19 +77,19 @@ Sumário
 
 8 Fonte autoritativa, dependências e redução de duplicação	8
 
-9 Requisitos específicos fora desta diretriz	8
+9 Requisitos específicos fora desta diretriz	9
 
 10 Processo de construção e validação do conteúdo	9
 
 10.1 Gate de qualidade de conteúdo	9
 
-11 Instrução operacional consolidada	9
+11 Instrução operacional consolidada	10
 
-12 Matriz de consolidação	10
+12 Matriz de consolidação	11
 
-13 Controle de Revisão	10
+13 Controle de Revisão	11
 
-Referências	11
+Referências	12
 
 ## 1 Finalidade, escopo e posição na arquitetura documental
 
@@ -222,7 +224,23 @@ A estrutura deve reduzir esforço de leitura e manutenção. O documento deve or
 
 ### 6.2 Consistência terminológica
 
-Use o mesmo termo para o mesmo conceito ao longo do documento e respeite definições institucionais vigentes. Variações estilísticas que alterem ou confundam significado devem ser evitadas. Depois de apresentada a forma por extenso com a sigla, preserve a mesma sigla nas ocorrências subsequentes quando ela continuar inequívoca. Avalie obrigatoriamente, na estruturação, a necessidade de glossário conforme finalidade e público. Inclua-o quando termos técnicos, siglas, estrangeirismos ou conceitos institucionais necessários à compreensão justificarem seu uso. Defina somente termos utilizados e relevantes, de modo conciso, preciso, contextualizado e coerente com fontes oficiais e institucionais aplicáveis; evite definições circulares e conhecimento comum. Revise as definições após consolidar o conteúdo. O glossário complementa a contextualização na primeira ocorrência relevante e não a substitui. A apresentação é regida pela Diretriz de Padronização vigente.
+Use o mesmo termo para o mesmo conceito ao longo do documento e respeite definições institucionais vigentes. Variações estilísticas que alterem ou confundam significado devem ser evitadas. Depois de apresentada a forma por extenso com a sigla, preserve a mesma sigla nas ocorrências subsequentes quando ela continuar inequívoca. Avalie obrigatoriamente, na estruturação, a necessidade de glossário conforme finalidade e público. Inclua-o quando termos técnicos, siglas, estrangeirismos ou conceitos institucionais necessários à compreensão justificarem seu uso. Defina somente termos utilizados e relevantes, de modo conciso, preciso, contextualizado e coerente com fontes oficiais e institucionais aplicáveis; evite definições circulares e conhecimento comum. Revise as definições após consolidar o conteúdo. A relação entre contextualização e glossário segue a seção 6.2.1. A apresentação é regida pela Diretriz de Padronização vigente.
+
+#### 6.2.1 Definições e contextualização terminológica
+
+A apresentação de definições deve ser proporcional à finalidade do documento, ao repertório do público previsto e à necessidade de compreensão dos termos utilizados.
+
+Termos técnicos, conceitos institucionais, siglas, estrangeirismos, sistemas, ferramentas e outras denominações especializadas devem ser definidos ou contextualizados quando seu significado não puder ser legitimamente pressuposto.
+
+Quando a compreensão imediata for necessária, apresente contextualização suficiente na primeira ocorrência relevante do termo. Não introduza definições tardiamente após sua utilização, salvo quando houver progressão conceitual deliberada e justificada.
+
+A definição poderá ser apresentada exclusivamente no Glossário quando a ausência de explicação imediata não prejudicar a compreensão do conteúdo. Quando houver contextualização no corpo textual e definição no Glossário, ambas devem ser complementares, coerentes e proporcionais às suas respectivas funções.
+
+Não reproduza definições integrais em múltiplas ocorrências sem benefício concreto. Contextualizações adicionais são admissíveis quando necessárias à compreensão de componentes ou partes destinadas à consulta independente.
+
+As definições não substituem regras, responsabilidades, condições, exceções ou procedimentos, que devem permanecer em suas localizações autoritativas.
+
+Após a consolidação editorial ou reorganização do conteúdo, verifique novamente a localização das primeiras ocorrências relevantes, a consistência terminológica e a adequação das definições ao conteúdo efetivamente apresentado.
 
 ### 6.3 Escolha proporcional da forma de representação
 
@@ -301,12 +319,12 @@ Tabela 5 — Etapas de construção e validação do conteúdo
 
 ### 10.1 Gate de qualidade de conteúdo
 
-| Gate de qualidade / O conteúdo somente deve ser considerado pronto quando sua finalidade e público estiverem claros; informações materiais possuírem tratamento e proveniência adequados; a estrutura permitir compreensão e consulta; siglas e conceitos necessários estiverem contextualizados de forma compatível com o público; termos e decisões forem coerentes; a aplicabilidade do glossário tiver sido avaliada e, quando necessário, suas definições forem precisas e consistentes com o conteúdo; os parágrafos funcionarem como unidades coerentes de raciocínio, sem fragmentação mecânica por sentença; texto e componentes estruturados forem complementares sem repetição desnecessária; o nível de detalhe for proporcional; dependências externas estiverem identificadas; e o público previsto puder utilizar o documento sem depender de explicações recorrentes do autor. A conformidade visual do artefato é validada separadamente pela Diretriz de Padronização Documental Institucional vigente. |
+| Gate de qualidade / O conteúdo somente deve ser considerado pronto quando sua finalidade e público estiverem claros; informações materiais possuírem tratamento e proveniência adequados; a estrutura permitir compreensão e consulta; siglas e conceitos necessários estiverem tratados conforme a política de definições e contextualização terminológica da seção 6.2.1; termos e decisões forem coerentes; a aplicabilidade do glossário tiver sido avaliada e, quando necessário, suas definições forem precisas e consistentes com o conteúdo; os parágrafos funcionarem como unidades coerentes de raciocínio, sem fragmentação mecânica por sentença; texto e componentes estruturados forem complementares sem repetição desnecessária; o nível de detalhe for proporcional; dependências externas estiverem identificadas; e o público previsto puder utilizar o documento sem depender de explicações recorrentes do autor. A conformidade visual do artefato é validada separadamente pela Diretriz de Padronização Documental Institucional vigente. |
 | --- |
 
 ## 11 Instrução operacional consolidada
 
-Ao construir ou revisar conteúdo documental institucional, identifique primeiro finalidade, público, resultado esperado e fontes aplicáveis. Estruture o conteúdo segundo a lógica de uso do leitor; redija com clareza e precisão; agrupe em um mesmo parágrafo as frases que desenvolvem a mesma unidade de raciocínio e quebre o parágrafo somente quando houver mudança semântica ou progressão relevante; forneça contexto suficiente sem explicar o que o público legitimamente já domina; apresente siglas por extenso na primeira ocorrência relevante quando necessário à compreensão e preserve seu uso consistente; organize assuntos conexos de forma navegável; use texto e componentes estruturados de forma complementar, evitando repetição meramente narrativa; diferencie fatos, decisões, hipóteses, inferências e recomendações quando relevante; utilize fontes adequadas e atuais para afirmações materiais; prefira fontes autoritativas a duplicações; mantenha terminologia consistente; dimensione profundidade e estrutura de forma proporcional; e verifique se o documento permanece utilizável sem dependência recorrente de seu autor. A operacionalização pode ser humana, automatizada, assistida por IA ou híbrida e não altera estes critérios. Requisitos específicos continuam em suas fontes próprias; a apresentação e a validação formal do artefato seguem a Diretriz de Padronização Documental Institucional vigente.
+Ao construir ou revisar conteúdo documental institucional, identifique primeiro finalidade, público, resultado esperado e fontes aplicáveis. Estruture o conteúdo segundo a lógica de uso do leitor; redija com clareza e precisão; agrupe em um mesmo parágrafo as frases que desenvolvem a mesma unidade de raciocínio e quebre o parágrafo somente quando houver mudança semântica ou progressão relevante; forneça contexto suficiente sem explicar o que o público legitimamente já domina; aplique os critérios de siglas e definições das seções 5.2 e 6.2–6.2.1, inclusive após reorganizar o conteúdo; organize assuntos conexos de forma navegável; use texto e componentes estruturados de forma complementar, evitando repetição meramente narrativa; diferencie fatos, decisões, hipóteses, inferências e recomendações quando relevante; utilize fontes adequadas e atuais para afirmações materiais; prefira fontes autoritativas a duplicações; mantenha terminologia consistente; dimensione profundidade e estrutura de forma proporcional; e verifique se o documento permanece utilizável sem dependência recorrente de seu autor. A operacionalização pode ser humana, automatizada, assistida por IA ou híbrida e não altera estes critérios. Requisitos específicos continuam em suas fontes próprias; a apresentação e a validação formal do artefato seguem a Diretriz de Padronização Documental Institucional vigente.
 
 ## 12 Matriz de consolidação
 
@@ -332,6 +350,7 @@ Tabela 6 — Consolidação dos critérios e referências
 | 1.2 | 21/10/2026 | Inclusão do critério de coesão textual e paragrafação; formalização do parágrafo como unidade coerente de raciocínio; vedação à quebra mecânica por sentença; atualização do processo de redação, do gate de qualidade e da instrução operacional a partir de feedback de uso; validação dirigida dos comportamentos de coesão e promoção como diretriz institucional vigente após revisão cruzada final. |
 | 1.3 | 17/11/2026 | Saneamento exclusivamente formal da estrutura OOXML: complementação de w:shd com w:val="clear" e ordenação de propriedades w:tblPr. Preservados integralmente o conteúdo normativo, os critérios de qualidade e o histórico de versões. Atualizadas identificação e referência da fonte institucional utilizada. |
 | 1.4 | 24/11/2026 | Saneamento formal: correção de 3 ocorrências de tamanho efetivo em células e distinção tipográfica no bloco Gate de qualidade; adequação a A4 retrato e atualização da navegação e identificação. Preservados conteúdo normativo e histórico. Candidata à homologação. Complementação candidata rc.4: identificação semântica dos componentes, sem mudança das regras. Complementação candidata rc.5: avaliação e critérios de glossário; saneamento da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): critérios semânticos de identificação, referência e proveniência de tabelas e figuras; inclusão de legendas nas tabelas de conteúdo. Complementação candidata rc.8 (27/11/2026): matriz de consolidação; critérios de aplicabilidade e consistência. Complementação candidata rc.9 (27/11/2026): classificação, proporcionalidade, fidelidade semântica e acessibilidade de diagramas gráficos. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
+| 1.5 | 07/12/2026 | Saneamento exclusivamente formal: correção de 34 ocorrências de justificação e 7 de composição vertical; atualização da identificação, navegação e rastreabilidade. Disposições normativas e histórico preservados. Perfil de auditoria institutional-v3.8, com regras inalteradas na Padronização 3.9. Complementação candidata rc.3 (07/12/2026): inclusão da política de definições e contextualização terminológica (§ 6.2.1), adequação da regra de glossário, do gate semântico e da instrução operacional consolidada. Demais disposições preservadas. |
 
 Referências
 
@@ -346,3 +365,7 @@ INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 24495-1:2023: Plain language
 MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.5. Fonte utilizada na revisão anterior, 2026.
 
 MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.6. Candidata utilizada nesta revisão formal, 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.8. Fonte utilizada no saneamento exclusivamente formal de 07/12/2026; regras preservadas na revisão 3.9.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.9, candidata. Fonte de materialização da complementação rc.3, 2026.
