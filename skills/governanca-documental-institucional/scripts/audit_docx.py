@@ -20,6 +20,18 @@ import xml.etree.ElementTree as ET
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 
+# Identidades técnicas estáveis; aliases são compatibilidade de entrada/evidência histórica.
+TECHNICAL_PROFILES = ('none', 'institutional-r1', 'institutional-r2', 'institutional-r3', 'institutional-r4', 'institutional-r5')
+PROFILE_ALIASES = dict(zip(('institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6', 'institutional-v3.7', 'institutional-v3.8'), TECHNICAL_PROFILES[1:]))
+SUPPORTED_PROFILES = TECHNICAL_PROFILES + tuple(PROFILE_ALIASES)
+
+
+def resolve_profile(profile):
+    if not isinstance(profile, str) or profile not in SUPPORTED_PROFILES:
+        raise ValueError('Perfil técnico ausente ou não suportado: ' + repr(profile))
+    return PROFILE_ALIASES.get(profile, profile)
+
+
 # CT_TblPrBase (ECMA-376/ISO 29500): ver fontes em docs/NOTAS_TECNICAS.md.
 TBLPR_SEQUENCE = ('tblStyle', 'tblpPr', 'tblOverlap', 'bidiVisual',
     'tblStyleRowBandSize', 'tblStyleColBandSize', 'tblW', 'jc',
@@ -28,7 +40,7 @@ TBLPR_SEQUENCE = ('tblStyle', 'tblpPr', 'tblOverlap', 'bidiVisual',
 TBLPR_RANK = {name: index for index, name in enumerate(TBLPR_SEQUENCE)}
 # Ordem relativa de CT_PPr, conforme CT_PPr de python-docx; não é validação XSD.
 PPR_RANK = {name: i for i, name in enumerate('pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange'.split())}
-# Papel -> fonte e tamanho em pontos, seção 7 da Padronização 3.6 (tipografia preservada).
+# Papel -> fonte e tamanho em pontos, parâmetros dos perfis técnicos institucionais.
 ROLE_STYLES = {'Normal': ('Arial', 10), 'Heading1': ('Calibri', 15.5),
                'Heading2': ('Calibri', 12), 'Heading3': ('Calibri', 10.5)}
 
@@ -580,7 +592,7 @@ def check_a4_sections(root, report):
 
 
 
-def check_captions(root, styles, report, bookmarks):
+def check_captions(root, styles, report, bookmarks, vertical_context=None):
     """Body-level component association and supported SEQ/REF fields; no Word field update.
 
     Classify from explicit semantic roles, header markers, or recognized front/end matter.
@@ -635,7 +647,7 @@ def check_captions(root, styles, report, bookmarks):
             level=style_outline(styles,sid)
             if level is not None and level<=8: heading=re.sub(r'^\d+(?:\.\d+)*\s+','',text_of(n).strip()).casefold()
             fs=fields(n); seq=[(x,y) for x,y in fs if re.match(r'^SEQ\s+',x,re.I)]
-            if role(n)=='caption' or seq:
+            if role(n)=='caption' or seq or (vertical_context is not None and vertical_role(styles,sid)=='caption'):
                 # GDCaption can also be used for non-numbered source/notes, not treated as captions.
                 if seq or re.match(r'^\s*(Tabela|Figura)\b',text_of(n),re.I): caps[i]=(n,seq)
             if n.find('.//'+W+'drawing') is not None or n.find('.//'+W+'pict') is not None:kinds[i]='figure'
@@ -651,7 +663,7 @@ def check_captions(root, styles, report, bookmarks):
         if not m:
             report('error','caption_title_invalid',f'Legenda sem identificação e título válidos: {tx[:90]}',part);continue
         kind=m.group(1).casefold(); num=int(m.group(2));counts[kind]+=1;stats[kind]+=1
-        if role(p)!='caption':report('error','caption_role_missing',f'{tx[:80]}: estilo semântico de legenda não identificado',part)
+        if role(p)!='caption' and not (vertical_context is not None and vertical_role(styles,val(p,W+'pPr/'+W+'pStyle'))=='caption'):report('error','caption_role_missing',f'{tx[:80]}: estilo semântico de legenda não identificado',part)
         if len(seq)!=1 or not re.fullmatch(r'SEQ\s+'+kind+r'(?:\s+\\\*\s+ARABIC)?',seq[0][0],re.I):
             report('error','caption_seq_invalid',f'{tx[:80]}: esperado um campo SEQ {m.group(1)} em sequência contínua',part)
         elif seq[0][1]!=str(num):report('error','caption_seq_cache_mismatch',f'{tx[:80]}: resultado armazenado do SEQ diverge da identificação',part)
@@ -671,8 +683,8 @@ def check_captions(root, styles, report, bookmarks):
         if alignment is not None and alignment!=wanted:report('error','caption_alignment',f'{tx[:80]}: alinhamento {alignment}; esperado {wanted}',part)
         elif alignment is None:report('warning','caption_alignment_unresolved',f'{tx[:80]}: alinhamento não resolvido',part)
         distance=pp_prop('spacing','after' if kind=='tabela' else 'before')
-        if distance is not None and distance!='60':report('error','caption_spacing',f'{tx[:80]}: afastamento declarado {distance} twips; esperado 60 (3 pt)',part)
-        elif distance is None:report('warning','caption_spacing_unresolved',f'{tx[:80]}: afastamento não resolvido',part)
+        if vertical_context is None and distance is not None and distance!='60':report('error','caption_spacing',f'{tx[:80]}: afastamento declarado {distance} twips; esperado 60 (3 pt)',part)
+        elif vertical_context is None and distance is None:report('warning','caption_spacing_unresolved',f'{tx[:80]}: afastamento não resolvido',part)
         j=neighbor(i,1 if kind=='tabela' else -1); expected=('table',) if kind=='tabela' else ('figure','optional_figure')
         if kinds.get(j) not in expected:report('error','caption_orphan_or_wrong_position',f'{tx[:80]}: componente correspondente não identificado na posição esperada',part)
         else:associations[j].append(i)
@@ -680,6 +692,8 @@ def check_captions(root, styles, report, bookmarks):
         if k in ('table','figure') and not associations[i]:report('error','caption_required_missing',f'Componente {i+1} ({k}) sem legenda numerada associada',part)
         if len(associations[i])>1:report('error','caption_multiple',f'Componente {i+1} tem mais de uma legenda associada',part)
         if k=='unknown':report('warning','caption_component_unresolved',f'Tabela em posição {i+1}: aplicabilidade de legenda não determinada; verificar classe semântica',part)
+    if vertical_context is not None:
+        vertical_context.update(kinds=kinds, caps=caps, associations=dict(associations))
     # Index offsets of bookmark boundaries in caption paragraphs; use semantic
     # caption identity, not a bookmark naming convention or REF cache alone.
     # A number-only bookmark is legitimate if it covers the entire number.
@@ -724,6 +738,288 @@ def check_captions(root, styles, report, bookmarks):
                         report('warning','caption_ref_target_unresolved',f'REF {target!r}: alcance do bookmark de legenda não resolvido; conferir manualmente',part)
     if caps:report('warning','caption_fields_update_not_tested','Campos SEQ/REF: estrutura e sequência armazenada examinadas; atualização efetiva no editor não testada',part)
     return {'table_captions':stats['tabela'],'figure_captions':stats['figura'],'ref_fields':stats['ref'],'limits':'Associação de componentes no corpo principal e caches SEQ simples/complexos em parágrafo; listas de legendas, disposição visual, campos em outros contextos e atualização no editor exigem inspeção.'}
+
+def vertical_role(styles, sid):
+    """Explicit role aliases for r5; legacy caption classification stays unchanged."""
+    import unicodedata
+    roles={'legendainferior':'caption','legendasuperior':'caption','gdcaptionabove':'caption','gdcaptionbelow':'caption',
+           'fonteassociada':'source','notaassociada':'note','gdsource':'source','gdnote':'note',
+           'gdassociatedsource':'source','gdassociatednote':'note','textopequeno':'small','gdsmalltext':'small'}
+    seen=set()
+    while sid and sid not in seen and sid in styles:
+        seen.add(sid); st=styles[sid]; name=st.find(W+'name')
+        for v in (sid,name.get(W+'val','') if name is not None else ''):
+            key=''.join(c for c in unicodedata.normalize('NFKD',v.casefold()) if c.isascii() and c.isalnum())
+            if key in roles:return roles[key]
+        base=st.find(W+'basedOn');sid=base.get(W+'val') if base is not None else None
+    return None
+
+
+def check_vertical_spacing(root, styles, styles_root, context, report, standard_cover=False):
+    """r5: declared spacing of supported main-flow boundaries, never rendered geometry.
+
+    Resolve direct/style/default property groups conservatively. Automatic/line-based,
+    contextual, list inheritance, floating, section/page boundaries and uncertain roles
+    stay unresolved rather than being silently approved or misclassified as errors.
+    """
+    body=root.find(W+'body'); nodes=list(body) if body is not None else []
+    wp='{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
+    part='word/document.xml'; findings=[]; kinds=context.get('kinds',{}); caps=context.get('caps',{}); assoc=context.get('associations',{})
+    def val(node,path,attr='val'):
+        e=node.find(path);return e.get(W+attr) if e is not None else None
+    default=next((sid for sid,st in styles.items() if st.get(W+'type')=='paragraph' and st.get(W+'default') in ('1','true','on')),None)
+    defaults=styles_root.find(W+'docDefaults/'+W+'pPrDefault/'+W+'pPr') if styles_root is not None else None
+    def sid(p):return val(p,W+'pPr/'+W+'pStyle') or default
+    def chain(p):
+        layers=[('direct',p.find(W+'pPr'))];seen=set();s=sid(p)
+        while s:
+            if s in seen or s not in styles:return layers,False
+            seen.add(s);st=styles[s];layers.append(('style:'+s,st.find(W+'pPr')));s=val(st,W+'basedOn')
+        layers.append(('docDefaults',defaults));return layers,True
+    def attr(layers,tag,key):
+        for origin,layer in layers:
+            e=layer.find(W+tag) if layer is not None else None
+            if e is not None and e.get(W+key) is not None:return e.get(W+key),origin
+        return None,'default'
+    def flag(layers,tag):
+        for origin,layer in layers:
+            e=layer.find(W+tag) if layer is not None else None
+            if e is not None:return e.get(W+'val','1') not in ('0','false','off')
+        return False
+    def spacing(p,side):
+        layers,valid=chain(p); result={'side':side,'style':sid(p),'twips':None,'origin':None}
+        if not valid:result['reason']='unresolved_style_chain';return result
+        if any(layer is not None and layer.find(W+'numPr') is not None for _,layer in layers):result['reason']='numbering_spacing_not_resolved';return result
+        if flag(layers,'pageBreakBefore') or p.find(W+'pPr/'+W+'sectPr') is not None or p.find('.//'+W+'br') is not None:
+            result['reason']='break_or_section';return result
+        auto,_=attr(layers,'spacing',side+'Autospacing');lines,_=attr(layers,'spacing',side+'Lines')
+        if auto not in (None,'0','false','off') or lines is not None:
+            result['reason']='automatic_or_line_based';return result
+        raw,origin=attr(layers,'spacing',side)
+        try: result.update(twips=int(raw) if raw is not None else 0,origin=origin)
+        except (ValueError,TypeError):result['reason']='invalid_spacing'
+        return result
+    def role(i,n):
+        if n.tag==W+'tbl':
+            if n.find(W+'tblPr/'+W+'tblpPr') is not None:return 'unknown'
+            k=kinds.get(i,'unknown')
+            if k in ('table','optional_figure'):return 'block'
+            if k=='exempt':
+                # Only explicit component roles; cover metadata / glossary / revision table excluded separately.
+                roles=[cell_style_role(styles,sid(p)) for p in n.iter(W+'p') if text_of(p)]
+                first=[text_of(c).casefold() for c in n.findall(W+'tr/'+W+'tc')[:2]]
+                if first and first[0] in ('finalidade','escopo','versão','termo','responsável pelo documento','autoria'):return 'excluded'
+                if roles and all(r in ('label','value','code','diagram') for r in roles):return 'block'
+                return 'excluded'
+            return 'unknown'
+        if n.tag!=W+'p':return 'excluded'
+        if n.find(W+'pPr/'+W+'sectPr') is not None:return 'excluded'
+        if i in kinds:
+            if n.find('.//'+wp+'anchor') is not None or n.find('.//'+W+'pict') is not None or (n.find('.//'+wp+'inline') is not None and text_of(n)):return 'unknown'
+            return 'block'
+        if i in caps:return 'caption'
+        r=vertical_role(styles,sid(n));cr=cell_style_role(styles,sid(n))
+        if r in ('source','note'):return r
+        if (r=='small' or cr=='caption') and re.match(r'^(Fonte|Nota)(?:s)?\s*:',text_of(n),re.I):return 'source' if text_of(n).casefold().startswith('fonte') else 'note'
+        ol=val(n,W+'pPr/'+W+'outlineLvl')
+        try:level=int(ol) if ol is not None else style_outline(styles,sid(n))
+        except ValueError:level=None
+        if level in (0,1,2):return 'heading'+str(level+1)
+        if not text_of(n):return 'empty'
+        if cr in ('code','diagram'):return 'block'
+        if r=='small' or cr=='caption':return 'unknown'
+        if n.find(W+'pPr/'+W+'numPr') is not None or (sid(n) or '').casefold().startswith('list'):return 'list'
+        # Only explicit body styles or the document default. Unknown roles stay unresolved.
+        if sid(n) in (None,default,'Normal','GDBody','CorpodoTexto','CorpoTexto'):return 'prose'
+        layers,valid=chain(n)
+        if valid and any(o in ('style:Normal','style:GDBody','style:CorpodoTexto') for o,_ in layers) and (sid(n) or '').casefold().startswith(('gdprose','gdafter','corpo')):return 'prose'
+        return 'unknown'
+    roles=[role(i,n) for i,n in enumerate(nodes)]
+    # Standard cover and pre-textual matter have their own composition rules.
+    start=0
+    if standard_cover:
+        start=next((i for i,n in enumerate(nodes) if roles[i]=='heading1' and re.match(r'^1\s',text_of(n))),0)
+        if start==0:report('warning','vertical_main_flow_unresolved','Início do corpo principal não identificado por título numerado; conferir escopo de capa e elementos pré-textuais',part)
+    units={}; relationships={}; explicit_separators=set()
+    for i,indices in assoc.items():
+        if roles[i]!='block' or len(indices)!=1:continue
+        j=indices[0];roles[j]='caption';units[i]=units[j]=i
+        if abs(i-j)==1:relationships[min(i,j)]=60
+        else:
+            # A truly empty paragraph containing only explicit positive spacing and no structural markers
+            # between an associated component and its caption is a provable artificial separator.
+            for k in range(min(i,j)+1,max(i,j)):
+                n=nodes[k]; pp=n.find(W+'pPr'); sp=pp.find(W+'spacing') if pp is not None else None
+                if n.tag==W+'p' and sp is not None and list(n)==[pp] and all(x.tag in (W+'spacing',W+'pStyle') for x in pp):
+                    try: positive=any(int(sp.get(W+side,'0'))>0 for side in ('before','after'))
+                    except ValueError:positive=False
+                    if positive:explicit_separators.add(k)
+            if not any(k in explicit_separators for k in range(min(i,j)+1,max(i,j))):
+                report('warning','vertical_association_intervening','Componente e legenda separados por elementos intermediários; verificar afastamento artificial e paginação',part)
+    for i,r in enumerate(roles):
+        if r=='block' or (r=='unknown' and i in kinds):units.setdefault(i,i)
+        if r in ('source','note') and i-1 in units:
+            units[i]=units[i-1]
+            if roles[i-1]!=r:relationships[i-1]=60
+    def record(i,expected,status,values=None,reason=None):
+        entry={'left_index':i+1,'right_index':i+2,'left_role':roles[i],'right_role':roles[i+1],'expected_twips':expected,'status':status}
+        if values is not None:entry['properties']=values
+        if reason:entry['reason']=reason
+        findings.append(entry)
+        if status=='error':
+            if reason=='explicit_artificial_separator':report('error','vertical_artificial_separator',f'Transição {i+1}→{i+2}: parágrafo vazio com afastamento positivo explícito entre componente e legenda',part)
+            else:report('error','vertical_spacing_mismatch',f'Transição {i+1}→{i+2}: {entry.get("properties")} incompatível com {expected} twips',part)
+        elif status=='unresolved':report('warning','vertical_spacing_unresolved',f'Transição {i+1}→{i+2}: {reason}; conferir composição',part)
+    for i in range(start,max(start,len(nodes)-1)):
+        a,b=roles[i:i+2];left,right=nodes[i:i+2]
+        if a=='excluded' or b=='excluded':continue
+        if i not in units and i+1 not in units:continue
+        if 'empty' in (a,b):
+            if i in explicit_separators or i+1 in explicit_separators:record(i,60,'error',reason='explicit_artificial_separator')
+            else:record(i,None,'unresolved',reason='empty_paragraph_or_layout_separator')
+            continue
+        if 'unknown' in (a,b) or (any(r in ('source','note') for r in (a,b)) and (i not in units or i+1 not in units) and a=='block'):
+            record(i,None,'unresolved',reason='semantic_or_floating_boundary');continue
+        if i in relationships:expected=relationships[i]
+        elif units.get(i) is not None and units.get(i)==units.get(i+1):continue  # same-role associated text, no new transverse parameter
+        elif a.startswith('heading'):expected={'heading1':120,'heading2':80,'heading3':50}[a]
+        elif b.startswith('heading'):expected={'heading1':300,'heading2':220,'heading3':160}[b]
+        else:expected=120
+        # A table has no paragraph spacing on its outer boundary. When both sides are tables,
+        # or floating/complex geometry is present, only visual/contextual verification can decide.
+        values=[]
+        if left.tag==W+'p':values.append(spacing(left,'after'))
+        if right.tag==W+'p':values.append(spacing(right,'before'))
+        if not values or any(v['twips'] is None for v in values):record(i,expected,'unresolved',values,'no_resolvable_spacing');continue
+        if left.tag==right.tag==W+'p' and sid(left)==sid(right):
+            if flag(chain(left)[0],'contextualSpacing'):values[0]['twips']=0;values[0]['origin']+='; contextual suppression'
+            if flag(chain(right)[0],'contextualSpacing'):values[1]['twips']=0;values[1]['origin']+='; contextual suppression'
+        actual=max(v['twips'] for v in values)
+        record(i,expected,'conform' if actual==expected else 'error',values)
+    return {'schema':'gd-vertical-spacing-1.0','rendered_spacing_verified':False,
+            'counts':dict(collections.Counter(x['status'] for x in findings)),'occurrences':findings,
+            'main_flow_start_index':start+1 if nodes else None,
+            'limits':'Main flow, identified roles and resolvable declared paragraph spacing only; excludes actual line boxes, table internals, page layout, unsupported style/numbering and floating objects.'}
+
+
+def check_prose_typography(root, styles, styles_root, context, report, standard_cover=False):
+    """Section 8.1, main-flow prose only; declared OOXML, not layout.
+
+    Conservative role classification and paragraph property cascade. Unknown roles,
+    unsupported inheritance or ambiguous competing units remain explicit limitations.
+    """
+    import unicodedata
+    part='word/document.xml'
+    body=root.find(W+'body'); nodes=list(body) if body is not None else []
+    findings=[]; excluded=collections.Counter()
+    defaults=styles_root.find(W+'docDefaults/'+W+'pPrDefault/'+W+'pPr') if styles_root is not None else None
+    default_ids=[sid for sid,st in styles.items() if st.get(W+'type')=='paragraph' and st.get(W+'default') in ('1','true','on')]
+    default=default_ids[0] if len(default_ids)==1 else None
+    def val(node,path,attr='val'):
+        el=node.find(path) if node is not None else None
+        return el.get(W+attr) if el is not None else None
+    def key(v):
+        return ''.join(c for c in unicodedata.normalize('NFKD',v.casefold()) if c.isascii() and c.isalnum())
+    def layers_for(p):
+        sid=val(p,W+'pPr/'+W+'pStyle') or default
+        layers=[('direct',p.find(W+'pPr'))]; ids=[]; names=[]; seen=set(); stid=sid
+        valid=bool(sid) and len(default_ids)<=1
+        while stid:
+            if stid in seen or stid not in styles or styles[stid].get(W+'type')!='paragraph':
+                valid=False;break
+            seen.add(stid);st=styles[stid];ids.append(stid);names.extend([key(stid),key(val(st,W+'name') or '')]);layers.append(('style:'+stid,st.find(W+'pPr')))
+            stid=val(st,W+'basedOn')
+        layers.append(('docDefaults',defaults))
+        return sid,layers,ids,names,valid
+    def attr(layers,tag,k='val'):
+        for origin,pp in layers:
+            el=pp.find(W+tag) if pp is not None else None
+            if el is not None and el.get(W+k) is not None:return el.get(W+k),origin
+        return None,'default'
+    def has(layers,tag):return any(pp is not None and pp.find(W+tag) is not None for _,pp in layers)
+    def outline(p):
+        _,layers,_,_,_=layers_for(p);v,_=attr(layers,'outlineLvl')
+        try:return int(v) if v is not None else None
+        except ValueError:return None
+    start=0
+    if standard_cover:
+        start=next((i for i,n in enumerate(nodes) if n.tag==W+'p' and outline(n)==0 and re.match(r'^1\s',text_of(n))),None)
+        if start is None:
+            report('warning','prose_main_flow_unresolved','Início do corpo principal não identificado; conferir prosa e limites da capa/Sumário',part)
+    references=False
+    body_aliases={'normal','gdbody','gdprose','bodytext','corpodotexto','corpotexto','gdbodytext'}
+    nonprose_prefixes=('heading','titulo','toc','sumario','gdcaption','caption','legenda','gdcover','cover','list','lista','reference','gdreference','referencia','gdsource','gdnote','fonteassociada','notaassociada','gdsmall','textopequeno','gdcomponent','gdtable','gdcode','gdtextdiagram','blocotecnico','diagramatextual','footnote','endnote','header','footer','gdfigure')
+    def emit(i,sid,status,reason=None,props=None):
+        entry={'paragraph_index':i+1,'style':sid,'text':text_of(nodes[i])[:120],'status':status}
+        if reason:entry['reason']=reason
+        if props is not None:entry['properties']=props
+        findings.append(entry)
+        if status=='unresolved':report('warning','prose_typography_unresolved',f'Parágrafo {i+1}: {reason}; verificar papel e propriedades efetivas',part)
+    def prop(name,value,origin,expected,status):return {'property':name,'value':value,'origin':origin,'expected':expected,'status':status}
+    def integer(value):
+        try:return int(value)
+        except (ValueError,TypeError):return None
+    for i,n in enumerate(nodes):
+        if n.tag!=W+'p':
+            if n.tag in (W+'sdt',W+'customXml') and text_of(n):
+                emit(i,None,'unresolved','nested_main_flow_not_resolved')
+            continue
+        tx=text_of(n)
+        if not tx:excluded['empty']+=1;continue
+        sid,layers,ids,names,valid=layers_for(n)
+        lev=outline(n)
+        if lev is not None and 0<=lev<=8:
+            if lev==0:references=bool(re.match(r'^(?:\d+\s+)?referências(?:\s|$)',tx,re.I))
+            excluded['heading']+=1;continue
+        if start is None:
+            emit(i,sid,'unresolved','main_flow_boundary_unresolved');continue
+        if i<start:excluded['front_matter']+=1;continue
+        if references:excluded['references_section']+=1;continue
+        if i in context.get('caps',{}) or i in context.get('kinds',{}) or n.find('.//'+W+'drawing') is not None or n.find('.//'+W+'pict') is not None:
+            excluded['component']+=1;continue
+        if not valid:emit(i,sid,'unresolved','unresolved_style_chain');continue
+        if any(k.startswith(nonprose_prefixes) for k in names) or cell_style_role(styles,sid) or vertical_role(styles,sid):excluded['nonprose_role']+=1;continue
+        if has(layers,'numPr'):excluded['numbering']+=1;continue
+        instructions=' '.join([e.text or '' for e in n.iter(W+'instrText')]+[e.get(W+'instr','') for e in n.iter(W+'fldSimple')])
+        if re.search(r'\b(?:TOC|PAGEREF)\b',instructions,re.I):excluded['navigation_field']+=1;continue
+        # Explicit body roles, Normal/default only in the main flow; arbitrary descendants
+        # are not presumed prose simply because they inherit Normal.
+        own=names[:2]
+        if not (sid==default or any(k in body_aliases or k.startswith(('gdprose','gdafter','corpodotexto','corpotexto')) for k in own)):
+            emit(i,sid,'unresolved','semantic_role_not_resolved');continue
+        if has(layers,'framePr') or n.find('.//'+W+'txbxContent') is not None or re.search(r'_{3,}',tx) or re.match(r'^\s*(?:\d+[.)]|[•▪◦])\s+',tx):
+            emit(i,sid,'unresolved','special_composition_or_form_field');continue
+        props=[]
+        jc,origin=attr(layers,'jc')
+        bidi=next((pp.find(W+'bidi').get(W+'val','1') for _,pp in layers if pp is not None and pp.find(W+'bidi') is not None),'0')
+        if jc is None and bidi not in ('0','false','off'):props.append(prop('alignment',None,origin,'both','unresolved'))
+        else:
+            jc=jc or 'left';props.append(prop('alignment',jc,origin,'both','conform' if jc=='both' else 'error' if jc in ('left','right','center','start','end','distribute','mediumKashida','highKashida','lowKashida','thaiDistribute','numTab') else 'unresolved'))
+        # Attribute inheritance is independent. Competing first-line/hanging/character
+        # units across layers are not reduced to an invented effective twip value.
+        inds={k:attr(layers,'ind',k) for k in ('firstLine','hanging','firstLineChars','hangingChars')}
+        present={k:v for k,v in inds.items() if v[0] is not None}
+        values=[integer(v[0]) for v in present.values()]
+        if any(v is None for v in values) or (len(present)>1 and any(v!=0 for v in values)):
+            props.append(prop('first_line_indent',present,'cascade',0,'unresolved'))
+        elif not present or all(v==0 for v in values):props.append(prop('first_line_indent',0,'; '.join(k+':'+v[1] for k,v in present.items()) or 'default',0,'conform'))
+        else:
+            k,(v,o)=next(iter(present.items()));props.append(prop('first_line_indent',{k:integer(v)},o,0,'error'))
+        line,lo=attr(layers,'spacing','line');rule,ro=attr(layers,'spacing','lineRule');rule=rule or 'auto'
+        line_value=integer(line) if line is not None else (240 if rule=='auto' else None)
+        status='unresolved' if line_value is None or line_value<=0 or rule not in ('auto','exact','atLeast') else 'conform' if rule=='auto' and line_value==276 else 'error'
+        props.append(prop('line_spacing',{'line':line_value,'lineRule':rule},{'line':lo,'lineRule':ro},{'line':276,'lineRule':'auto'},status))
+        status='error' if any(p['status']=='error' for p in props) else 'unresolved' if any(p['status']=='unresolved' for p in props) else 'conform'
+        emit(i,sid,status,'property_resolution_incomplete' if status=='unresolved' else None,props)
+        for pp in props:
+            if pp['status']=='error':report('error','prose_'+pp['property']+'_mismatch',f'Parágrafo {i+1}: {pp["property"]}={pp["value"]!r}; esperado {pp["expected"]!r}; origem {pp["origin"]}',part)
+            elif pp['status']=='unresolved' and status=='error':report('warning','prose_typography_unresolved',f'Parágrafo {i+1}: {pp["property"]} não resolvido',part)
+    counts=collections.Counter(x['status'] for x in findings)
+    return {'scope':'prosa identificável no fluxo principal; não inclui componentes, textos em células, cabeçalhos/rodapés nem geometria renderizada',
+            'rendered_typography_verified':False,'main_flow_start_index':start+1 if start is not None else None,
+            'examined':len(findings),'conform':counts['conform'],'error':counts['error'],'unresolved':counts['unresolved'],
+            'excluded':dict(sorted(excluded.items())),'occurrences':findings}
+
 
 def check_figure_alignment(root, styles, styles_root, settings, report):
     """Conservative declared geometry, not a layout/rendering engine (3.7 only)."""
@@ -867,6 +1163,8 @@ def check_graphic_figures(path, root, report):
 
 
 def audit(path, profile='none', page_map=None, check_cover_identification=False):
+    requested_profile = profile
+    profile = resolve_profile(profile)
     issues=[]
     def report(severity, code, message, part=None):
         issues.append({'severity':severity, 'code':code, 'message':message, 'part':part})
@@ -961,14 +1259,20 @@ def audit(path, profile='none', page_map=None, check_cover_identification=False)
     cell_typography=None
     captions=None
     graphics=None
-    if profile in ('institutional-v3.4','institutional-v3.5','institutional-v3.6','institutional-v3.7'):
+    vertical=None
+    prose=None
+    if profile in ('institutional-r1','institutional-r2','institutional-r3','institutional-r4','institutional-r5'):
         check_typography(styles,roots,report)
         cell_typography=check_cell_typography(styles,roots,report)
-        if profile in ('institutional-v3.6','institutional-v3.7'):
+        if profile in ('institutional-r3','institutional-r4','institutional-r5'):
             check_a4_sections(root, report)
-            captions=check_captions(root, styles, report, bookmark_names)
+            context={} if profile=='institutional-r5' else None
+            captions=check_captions(root, styles, report, bookmark_names, context)
+            if context is not None:
+                vertical=check_vertical_spacing(root,styles,roots.get('word/styles.xml'),context,report,check_cover_identification)
+                prose=check_prose_typography(root,styles,roots.get('word/styles.xml'),context,report,check_cover_identification)
             graphics=check_graphic_figures(path,root,report)
-            if profile == "institutional-v3.7":
+            if profile in ("institutional-r4","institutional-r5"):
                 graphics["alignment"]=check_figure_alignment(root,styles,roots.get("word/styles.xml"),roots.get("word/settings.xml"),report)
             if check_cover_identification:
                 check_cover_component_spacing(root, styles, report)
@@ -983,12 +1287,14 @@ def audit(path, profile='none', page_map=None, check_cover_identification=False)
                         report('error','page_size_not_letter',f'Seção {i}: {w} × {h} twips; esperado Carta/Letter (12240 × 15840)', 'word/document.xml')
     errors=[i for i in issues if i['severity']=='error']
     warnings=[i for i in issues if i['severity']=='warning']
-    return {'file':str(path), 'profile':profile, 'ok':not errors, 'errors':[i['message'] for i in errors],
+    return {'file':str(path), 'profile':requested_profile, 'technical_profile':profile, 'ok':not errors, 'errors':[i['message'] for i in errors],
             'warnings':[i['message'] for i in warnings], 'issues':issues,
             'heading_count':len(headings), 'headings':headings,
             'bookmark_count':len(starts), 'internal_hyperlink_count':len(anchors),
             'toc_field_detected':bool(fields['toc']), 'pageref_field_count':fields['pageref'],
             'pageref_cache_checked':fields['cache_checked'], 'cover_roles':cover_roles, 'cell_typography':cell_typography, 'captions':captions, 'graphics':graphics,
+            **({'vertical_spacing':vertical} if vertical is not None else {}),
+            **({'prose_typography':prose} if prose is not None else {}),
             'scope':'Auditoria OOXML e tipografia por papel PARCIAL; não constitui aprovação de gate formal ou de liberação institucional.'}
 
 
@@ -996,7 +1302,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('docx',type=Path)
     ap.add_argument('--json',action='store_true')
-    ap.add_argument('--profile',choices=['none','institutional-v3.4','institutional-v3.5','institutional-v3.6','institutional-v3.7'],default='none',
+    ap.add_argument('--profile',choices=SUPPORTED_PROFILES,default='none',
                     help='Perfil institucional é opt-in porque templates específicos podem prevalecer')
     ap.add_argument('--check-cover-identification',action='store_true',
                     help='Verifica campos separados de Responsável pelo documento e Autoria na capa padronizada; para templates excepcionais, executar gate manual e registrar a justificativa')
@@ -1009,7 +1315,7 @@ def main():
             raise ValueError('Mapa de bookmarks deve ser um JSON com números inteiros positivos')
         result=audit(args.docx,profile=args.profile,page_map=pages,check_cover_identification=args.check_cover_identification)
         result['artifact_sha256']=hashlib.sha256(args.docx.read_bytes()).hexdigest()
-        result['auditor_version']='1.3.0'
+        result['auditor_version']='1.5.1'
         result['gate_limits']=['sem verificação completa por esquema OOXML/XSD', 'sem inspeção visual',
                               'sem aprovação semântica', 'sem teste no Word para Web']
         if args.report:

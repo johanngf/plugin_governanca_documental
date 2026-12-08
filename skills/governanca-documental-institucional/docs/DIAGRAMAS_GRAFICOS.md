@@ -1,6 +1,6 @@
 # Geração de diagramas gráficos institucionais — recurso auxiliar
 
-Este recurso operacionaliza as seções 6.3 da Qualidade 1.4 e 8.6 da Padronização 3.7. Não é uma quinta fonte normativa. Use quando houver benefício semântico; não imponha cards a UML/BPMN ou outras notações específicas. Não converter automaticamente diagramas textuais em imagens.
+Este recurso operacionaliza as seções 6.3 da Qualidade vigente e 8.6 da Padronização vigente. Não é uma quinta fonte normativa. Use quando houver benefício semântico; não imponha cards a UML/BPMN ou outras notações específicas. Não converter automaticamente diagramas textuais em imagens.
 
 ## Contrato de entrada e execução
 

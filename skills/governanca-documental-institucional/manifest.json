@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "governanca-documental-institucional",
-  "skill_version": "1.3.4",
+  "skill_version": "1.3.8",
   "release_status": "stable",
   "distribution_scope": "internal-single-organization",
   "created_on": "2026-10-26",
@@ -10,70 +10,70 @@
   "sources": [
     {
       "role": "contrato-operacional",
-      "version": "0.9",
+      "version": "0.10",
       "canonical": {
-        "path": "references/normativas/Contrato_Operacional_Execucao_Documental_por_IA_v0.9.docx",
-        "sha256": "65bf41596178538200a4ac0782a8f1e8b6bf4bf2b85fae8ab1e0ab90c37fc405",
-        "size_bytes": 63238
+        "path": "references/normativas/Contrato_Operacional_Execucao_Documental_por_IA_v0.10.docx",
+        "sha256": "a4f33ad8d314d87689e43ea5474dc950b3a4e9a7a5ede9d76e1e3f35fbcc3339",
+        "size_bytes": 63380
       },
       "derived": {
-        "path": "references/consulta/Contrato_Operacional_Execucao_Documental_por_IA_v0.9.md",
-        "sha256": "d9fd2e03c5c87d643482a922ea470dcbd597d31c50fc7b912adf746b3fa48041",
-        "size_bytes": 39014
+        "path": "references/consulta/Contrato_Operacional_Execucao_Documental_por_IA_v0.10.md",
+        "sha256": "696fa7d204b1ba38bd94408535dc2dcd9ce870e1862ac031cd6467d7b38c0518",
+        "size_bytes": 39511
       }
     },
     {
       "role": "padronizacao",
-      "version": "3.7",
+      "version": "3.9",
       "canonical": {
-        "path": "references/normativas/Diretriz_Padronizacao_Documental_Institucional_v3.7.docx",
-        "sha256": "4925f746edb3079b4f1127872b1dcb4e5b6b6b619d29df7e64f41038fb5adaaf",
-        "size_bytes": 68087
+        "path": "references/normativas/Diretriz_Padronizacao_Documental_Institucional_v3.9.docx",
+        "sha256": "90c30417381034074304cffaf6c77bf2aac0f00d0b1d47a4122b3099e148310d",
+        "size_bytes": 69407
       },
       "derived": {
-        "path": "references/consulta/Diretriz_Padronizacao_Documental_Institucional_v3.7.md",
-        "sha256": "51bab03ecbe211d771954e7b63d5c43d04905bdfff85161dc6d645f4b1eaaabf",
-        "size_bytes": 55692
+        "path": "references/consulta/Diretriz_Padronizacao_Documental_Institucional_v3.9.md",
+        "sha256": "b478ddff3c3f27c4ae39e22bac4b739a1f9bf061934db07b5ccca34188be5181",
+        "size_bytes": 59941
       }
     },
     {
       "role": "qualidade",
-      "version": "1.4",
+      "version": "1.5",
       "canonical": {
-        "path": "references/normativas/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4.docx",
-        "sha256": "2e7f12d94bb375db7b5e1d0dfb698a17f0efa6811e24bae1d3511b81269de65a",
-        "size_bytes": 41101
+        "path": "references/normativas/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5.docx",
+        "sha256": "f3340b9ef954770ea9e376c085a06472cc15fe89bc7d322c3a7daa8bb109b988",
+        "size_bytes": 42259
       },
       "derived": {
-        "path": "references/consulta/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.4.md",
-        "sha256": "67798b59d7ff464b180596df80ff7f7ae7f1cf9ae767e1a3c6a9062a52ee28cb",
-        "size_bytes": 36184
+        "path": "references/consulta/Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5.md",
+        "sha256": "ff9ca3e23f6bf07afd98059e92ec4f7ec774a3581940dd80c13dcbc649450197",
+        "size_bytes": 38904
       }
     },
     {
       "role": "modelo-formal",
-      "version": "0.6",
+      "version": "0.7",
       "canonical": {
-        "path": "references/normativas/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.docx",
-        "sha256": "90bd66e2bcaf6f1db1218d63a51efe0c6489ad86543384eb755623a10b2b3bc8",
-        "size_bytes": 58429
+        "path": "references/normativas/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7.docx",
+        "sha256": "b8993a57663f7479a759c9921876b30f88e0aaeca55e210c1306fba4bb66821a",
+        "size_bytes": 58681
       },
       "derived": {
-        "path": "references/consulta/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.md",
-        "sha256": "7ac00312f7e56bb9b85d1e275046917a44f2e0b408f50db5d974b344c8d49b67",
-        "size_bytes": 28348
+        "path": "references/consulta/Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7.md",
+        "sha256": "aa362f1e64b8eb53582e453c392fa01201522125b863f4d7e34167de2214aded",
+        "size_bytes": 28841
       }
     }
   ],
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-08",
   "runtime_bootstrap": {
     "path": "scripts/portable_gate.py",
-    "sha256": "1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71",
-    "payload_zip_sha256": "0835cc6cb959676a017434879394912576f445cf316b6771cb460019be81908a",
+    "sha256": "403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a",
+    "payload_zip_sha256": "1a39677d2455298ea2030678ada761afaa9e2793e38b93ec8c34b8ebd47658e5",
     "core_files_sha256": {
-      "audit_docx.py": "a48aab0dffa92380d49f881ac31478d5410b4872be5a077c0d4785e9e2113db0",
-      "verify_gate_evidence.py": "51f979a5ff97cc1ea16e07ab33ccec66e612f75b9643ee420c66c6640c4bc356",
-      "run_gate.py": "29ddbd3bb885183e8b239df192dddc0c2b9460b65acaa7cf74e3aece0c1d277f"
+      "audit_docx.py": "f61cbbd432aa64f3ca3e62424144d66aa631110df7f6b18334c3ff061690a825",
+      "verify_gate_evidence.py": "daca09f877cb1b889fa498ad266ee13c946786fd7f18209fa77547a359e02992",
+      "run_gate.py": "c65c337907e97146632394de963b654ab978bdf64cd6e074ddbc660113839e97"
     },
     "scope": "execucao local condicional; nao fornece runtime"
   },
@@ -95,35 +95,120 @@
   },
   "runtime_segments": {
     "index_path": "references/runtime/fragments.json",
-    "index_sha256": "d500108c83756c205e7e1671e45037d54f89ffc3fd440bbafc919b5282f275d2",
-    "count": 12,
+    "index_sha256": "99f6d3392b2120834067b6dbd9261e1e772806819812e1093171b697b38d7b5c",
+    "count": 14,
     "chunk_bytes_max": 3072,
-    "bootstrap_sha256": "1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71",
+    "bootstrap_sha256": "403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a",
     "encoding": "base64+zlib",
-    "packed_size": 34012,
-    "encoded_chars": 45352,
+    "packed_size": 41416,
+    "encoded_chars": 55224,
     "scope": "transporte alternativo; nao fornece runtime"
   },
   "runtime_auxiliary": {
-    "filename": "Governanca_Documental_Executor_0.4.3.py",
+    "filename": "Governanca_Documental_Executor_0.4.8.py",
     "optional": true,
     "integrity_reference": "runtime_bootstrap.sha256",
     "core_reference": "runtime_bootstrap.core_files_sha256",
-    "size_bytes": 47695,
+    "size_bytes": 56847,
     "scope": "copia operacional binaria opcional, sem autoridade normativa; descoberta condicional ao host; nunca executar divergente"
   },
   "historical_records": "docs/NOTAS_TECNICAS.md",
   "release_validation": {
-    "status": "local_validation_completed_pending_host",
-    "baseline": "0.4.3 / Skill 1.3.3",
-    "scope": "Agrupamento condicional de consultas independentes, guias por necessidade e distinção de métricas; fontes e núcleo preservados",
-    "host_validation": "pending_O07",
-    "normative_change": false,
-    "tests": {
-      "distinct_passed": 14,
+    "status": "stable_package_consolidated_local_checks_and_host_O10_complete_activation_pending",
+    "baseline": "0.4.7 / Skill 1.3.7 homologada pelo solicitante em 07/12/2026 após O-09",
+    "scope": "Saneamento formal rc.1 e desacoplamento rc.2 preservados; política de definições na Qualidade 1.5 candidata e guias operacionais",
+    "host_validation": "O-10 aprovado na rc.3: r5, executor 0.4.8, zero erros, 4 advertências primárias, reauditoria aprovada; política terminológica aplicada. Núcleo preservado na consolidação estável.",
+    "normative_change": true,
+    "source_document_revision": true,
+    "results": [
+      {
+        "document": "Contrato_Operacional_Execucao_Documental_por_IA_v0.10.docx",
+        "pages": 13,
+        "sha256": "a4f33ad8d314d87689e43ea5474dc950b3a4e9a7a5ede9d76e1e3f35fbcc3339",
+        "errors": 0,
+        "warnings": 2,
+        "pageref_checked": 30,
+        "strict_verification": true
+      },
+      {
+        "document": "Diretriz_Padronizacao_Documental_Institucional_v3.9.docx",
+        "pages": 17,
+        "sha256": "90c30417381034074304cffaf6c77bf2aac0f00d0b1d47a4122b3099e148310d",
+        "errors": 0,
+        "warnings": 10,
+        "pageref_checked": 31,
+        "strict_verification": true
+      },
+      {
+        "document": "Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5.docx",
+        "pages": 12,
+        "sha256": "f3340b9ef954770ea9e376c085a06472cc15fe89bc7d322c3a7daa8bb109b988",
+        "errors": 0,
+        "warnings": 4,
+        "pageref_checked": 33,
+        "strict_verification": true
+      },
+      {
+        "document": "Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7.docx",
+        "pages": 12,
+        "sha256": "b8993a57663f7479a759c9921876b30f88e0aaeca55e210c1306fba4bb66821a",
+        "errors": 0,
+        "warnings": 2,
+        "pageref_checked": 32,
+        "strict_verification": true
+      }
+    ],
+    "inherited_regression": {
+      "version": "0.4.6",
+      "ok": 244,
+      "skipped": 1,
+      "rerun_full_suite": true
+    },
+    "known_limitations": [
+      "Word/Word para Web e atualização efetiva TOC/SEQ/REF não testados; não se declara interoperabilidade.",
+      "Inspeção local: seis páginas finais alteradas examinadas em escala legível; 48 idênticas à renderização anterior já examinada. Sem garantia de ampliação integral a 100%.",
+      "Área ociosa antes da matriz de Qualidade preservada. Advertências contextualizadas; reauditoria não repete conferência PAGEREF.",
+      "Ativação coordenada e portal ainda pendentes; contexto normativo não autentica consulta."
+    ],
+    "rc2_regression": {
+      "distinct_passed": 258,
+      "skipped": 1,
       "failed": 0,
-      "scope": "test_transport_efficiency.py and test_auxiliary_route.py; core unchanged; full suite not repeated",
-      "sample_audit_matches_O06": true
+      "new_focal_tests": 14,
+      "profile_equivalence_comparisons": 30,
+      "normative_gates_rechecked": 4,
+      "historical_report_verifications": 4,
+      "formal_source_revision_simulation": true
+    },
+    "source_gate_records": "Quatro gates finais sobre DOCX consolidados, com mapas de paginação conferidos contra nova renderização; reauditoria não recebe mapa.",
+    "rc3_validation": {
+      "change": "§6.2.1 e remissões coerentes; atualização da Skill e guia; revisão 1.5 ainda candidata",
+      "new_executor_tests_run": 0,
+      "regression_basis": "258 aprovados e 1 dispensado na rc.2; scripts, testes, runtime e demais fontes preservados",
+      "quality_gate_partial": true,
+      "quality_rendered_pages": 12,
+      "pageref_verified": 33
+    },
+    "final_consolidation": {
+      "date": "2026-12-08",
+      "scope": "Correções de capa, Sumário, cabeçalho e identificação de distribuição; conteúdo normativo e histórico preservados.",
+      "errors": 0,
+      "warnings": 18,
+      "reaudits_passed": 4,
+      "pages": 54,
+      "pageref_checked": 126,
+      "pixel_identical_pages": 48,
+      "changed_pages_reviewed": 6,
+      "executor_unchanged": true,
+      "host_evidence": "O-10 rc.3; não repetido na versão estável devido a núcleo idêntico",
+      "activation_pending": true
     }
+  },
+  "audit_profile_mapping": {
+    "role": "padronizacao",
+    "source_version": "3.9",
+    "source_sha256": "90c30417381034074304cffaf6c77bf2aac0f00d0b1d47a4122b3099e148310d",
+    "profile": "institutional-r5",
+    "reason": "Revisão exclusivamente formal de 3.8 para 3.9; critérios auditáveis preservados; equivalência do perfil legado e da identidade técnica demonstrada na regressão. Consolidação formal final em 08/12/2026 sem mudança dos parâmetros."
   }
 }

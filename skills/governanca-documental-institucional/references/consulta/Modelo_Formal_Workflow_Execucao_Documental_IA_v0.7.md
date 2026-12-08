@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Modelo_Formal_Workflow_Execucao_Documental_IA_v0.6
+# Transcrição de consulta — Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7
 
 GOVERNANÇA DOCUMENTAL
 
@@ -12,9 +12,9 @@ Especificação formal do lifecycle de Solicitações, Resultados e Unidades de 
 | Finalidade | Formalizar estados, transições, gates, retornos, checkpoints, cancelamentos e condições de liberação do workflow de execução documental por IA. |
 | --- | --- |
 | Escopo | Decomposição de Solicitações em Resultados e UEs; integração; validação de conteúdo e artefato; preservação de escopo; suspensão, cancelamento e liberação. |
-| Versão | 0.6 — Saneamento formal e classificação de componentes |
-| Data de referência | 30 de novembro de 2026 |
-| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
+| Versão | 0.7 — saneamento exclusivamente formal |
+| Data de referência | 7 de dezembro de 2026 |
+| Situação | Revisão formal autorizada — consolidada para ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e materializado com auxílio de IA generativa; validação institucional permanece sob responsabilidade humana. |
@@ -444,6 +444,7 @@ Tabela 10 — Consolidação dos critérios e referências
 | 0.4 | 24/09/2026 | Estabilização do modelo após regressão dirigida; explicitação do destino de RT19 para R2 ou R0 conforme reabertura/criação de UE obrigatória; incorporação do reteste do falso bypass formal; institucionalização da especificação. |
 | 0.5 | 17/11/2026 | Saneamento exclusivamente formal do DOCX (w:shd e sequência w:tblPr) e atualização de identificação e rastreabilidade das fontes consultadas. Preservados estados, transições, invariantes, condições de liberação e entradas históricas anteriores. |
 | 0.6 | 24/11/2026 | Saneamento exclusivamente formal: adequação a A4 retrato, classificação semântica dos componentes, navegação atualizável e rastreabilidade. Preservados estados, transições, invariantes, condições de liberação e histórico. Candidata à homologação. Complementação candidata rc.5: saneamento exclusivo da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): materialização de legendas numeradas em componentes de conteúdo, conforme Padronização 3.6 candidata; regras e conteúdo normativo preservados. Complementação candidata rc.8 (27/11/2026): matriz de consolidação como síntese não normativa autônoma, sem alteração das regras. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
+| 0.7 | 07/12/2026 | Saneamento exclusivamente formal: correção de 33 ocorrências de justificação e 14 de composição vertical; atualização da identificação, navegação e rastreabilidade. Disposições normativas e histórico preservados. Perfil de auditoria institutional-v3.8, com regras inalteradas na Padronização 3.9. |
 
 ## Referências
 
@@ -464,3 +465,5 @@ MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão
 MUNZLINGER, Johann. Contrato Operacional de Execução Documental por IA. Versão 0.8. Especificação operacional vigente, 2026. Utilizada na revisão formal v0.5.
 
 MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.6. Candidata utilizada na revisão formal v0.6, 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.8. Fonte utilizada no saneamento exclusivamente formal de 07/12/2026; regras preservadas na revisão 3.9.

@@ -12,9 +12,7 @@ from pathlib import Path
 import sys
 from typing import Optional
 
-from audit_docx import audit
-
-SUPPORTED_PROFILES = ('none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6','institutional-v3.7')
+from audit_docx import audit, SUPPORTED_PROFILES, resolve_profile
 COVER_KEYS = ('checked', 'metadata_table_found', 'responsavel_present',
               'autoria_present', 'separate_fields', 'values_present')
 
@@ -37,8 +35,17 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
         errors.append('Perfil da auditoria ausente')
     elif profile not in SUPPORTED_PROFILES:
         errors.append('Perfil não verificável pelo auditor empacotado: ' + profile)
-    if expected_profile is not None and profile != expected_profile:
-        errors.append('Perfil declarado difere do perfil exigido: ' + str(expected_profile))
+    technical_profile = resolve_profile(profile) if isinstance(profile, str) and profile in SUPPORTED_PROFILES else None
+    expected_technical = None
+    if expected_profile is not None:
+        try:
+            expected_technical = resolve_profile(expected_profile)
+        except ValueError:
+            errors.append('Perfil exigido não suportado: ' + str(expected_profile))
+        if technical_profile != expected_technical:
+            errors.append('Perfil declarado difere do perfil exigido: ' + str(expected_profile))
+    if ('technical_profile' in data or data.get('auditor_version') == '1.5.1') and data.get('technical_profile') != technical_profile:
+        errors.append('Identidade técnica do perfil ausente ou divergente')
     if not any(isinstance(data.get(k), str) and data[k].strip()
                for k in ('auditor', 'auditor_version')):
         errors.append('Identificador do auditor ausente')
@@ -69,8 +76,8 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
 
     # Comparação independente com bytes reais, não apenas hash de um JSON.
     recheck = None
-    if isinstance(profile, str) and profile in SUPPORTED_PROFILES:
-        target_profile = expected_profile or profile
+    if technical_profile is not None and (expected_profile is None or expected_technical == technical_profile):
+        target_profile = technical_profile
         try:
             recheck = audit(docx, profile=target_profile,
                             check_cover_identification=require_cover_roles)
@@ -87,13 +94,20 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
                     for key in COVER_KEYS:
                         if cr.get(key) != actual.get(key):
                             errors.append('Relatório diverge da reauditoria de capa: ' + key)
-            if target_profile == 'institutional-v3.7':
+            if target_profile in ('institutional-r4','institutional-r5'):
                 declared=data.get('graphics')
                 actual=recheck.get('graphics')
                 if not isinstance(declared,dict) or not isinstance(actual,dict) or declared.get('alignment') != actual.get('alignment'):
                     errors.append('Evidência declarativa de alinhamento ausente ou divergente da reauditoria')
                 if isinstance(declared,dict) and declared.get('rendered_geometry_verified') not in (None, False):
                     errors.append('Auditor OOXML não comprova geometria renderizada')
+            if target_profile == 'institutional-r5':
+                declared=data.get('vertical_spacing'); actual=recheck.get('vertical_spacing')
+                if not isinstance(declared,dict) or declared != actual or declared.get('rendered_spacing_verified') is not False:
+                    errors.append('Evidência de espaçamento vertical ausente ou divergente da reauditoria')
+                declared=data.get('prose_typography'); actual=recheck.get('prose_typography')
+                if not isinstance(declared,dict) or declared != actual or declared.get('rendered_typography_verified') is not False:
+                    errors.append('Evidência de tipografia de prosa ausente ou divergente da reauditoria')
             # A ferramenta independente não pode ocultar defeitos detectados
             # pela auditoria empacotada. Ausência de códigos idênticos nos dois
             # auditores não é tratada como equivalência de cobertura.
@@ -113,6 +127,8 @@ def inspect(docx: Path, report: Path, require_cover_roles: bool = False,
         'report': str(report),
         'profile': profile,
         'expected_profile': expected_profile,
+        'technical_profile': technical_profile,
+        'expected_technical_profile': expected_technical,
         'issues_reported': len(issues) if isinstance(issues, list) else None,
         'cover_check_required': require_cover_roles,
         'recheck_performed': recheck is not None,

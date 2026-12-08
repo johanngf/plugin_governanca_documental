@@ -486,3 +486,49 @@ Registro de validação 0.4.3 preservado como histórico anterior à homologaç�
   }
 }
 ```
+
+## Evolução 0.4.5 / Skill 1.3.5 — 03/12/2026
+
+Baseline 0.4.4 homologada. Evolução aprovada para implementação: Padronização 3.8, política de composição vertical na seção 8, manutenção da aplicabilidade condicional de fontes/notas, auditor 1.4.0 e perfil institutional-v3.8. Perfis históricos preservados. Afastamentos declarados resolvidos não comprovam geometria renderizada; casos complexos exigem verificação contextual. Executor auxiliar regenerado. Validação focal local concluída (19 testes de transição, duas amostras renderizadas, gate parcial da norma, preservação dos resultados da Amostra A no perfil 3.7 e rejeição de evidência adulterada); regressão ampliada interrompida pelo limite de execução do ambiente. Distribuição para validação, não homologação ou vigência; não ativar antes da conclusão da regressão e homologação no consumidor.
+
+## Evolução 0.4.6 / Skill 1.3.6 — 03/12/2026
+
+Complementação focal após o piloto 0.4.5: aplicação da regra preexistente de prosa (§ 8.1), auditor 1.5.0 com evidências declarativas e reauditoria, orientações para separadores estruturais de tabelas consecutivas e distinção entre justificação declarada e renderizada. Quatro normas, perfis históricos 3.4–3.7 e orquestrador preservados. Novo controle somente no perfil 3.8. Relatórios 3.8 anteriores conservam seu significado histórico. Não corrige divergência de renderização entre Word e LibreOffice. Distribuição para validação local e no consumidor.
+
+Validação local: 244 testes distintos aprovados, 1 dispensado por amostra histórica indisponível, 27 testes específicos novos. Regressão completada em módulos e casos restantes. Diretriz de Branches v1.9: 17 erros de justificação, 1 papel não resolvido, sem alteração do DOCX. Amostra A mantém dois erros verticais no perfil 3.8; cópia experimental corrigida passa com reauditoria. Diagnóstico prospectivo das quatro normas registrou problemas de materialização preexistentes, sem alteração das fontes aprovadas. Homologação no consumidor pendente.
+
+## Evolução 0.4.7 / Skill 1.3.7 — 04/12/2026
+
+Escopo aprovado: concepção preventiva e consolidação editorial global proporcional no percurso semântico existente, com aprofundamento condicionado em `docs/CONSOLIDACAO_EDITORIAL.md`; preservação de escopo, comparação por proposições materiais, complementaridade, autoridade e métricas exclusivamente diagnósticas. Nenhum novo gate, estado, transição, regra normativa ou controle OOXML. As quatro normas, espelhos, auditor 1.5.0, verificador, orquestrador, bootstrap, auxiliar 0.4.6 e 14 fragmentos são preservados byte a byte. Não substituir o auxiliar.
+
+A regressão da 0.4.6 (244 aprovados, 1 dispensado) é evidência histórica do código inalterado; não foi repetida integralmente. A validação da 0.4.7 distingue verificação do pacote, regressão estrutural focal e avaliação de mesa de CE-01–CE-12 (entradas, saídas exemplificadas e critérios); esta última não constitui teste independente de comportamento no consumidor. Homologação cumulativa da 0.4.6 e 0.4.7 e piloto editorial pendentes. A v1.10 de Branches não foi disponibilizada nesta execução; não presumir sua equivalência semântica ou resultados do auditor 1.5.0. Permanecem as pendências de materialização das fontes normativas e de interoperabilidade já registradas, fora deste escopo.
+
+
+## 0.4.8-rc.1 — 07/12/2026
+
+Baseline funcional 0.4.7 homologada após O-09. Revisões formais candidatas: Padronização 3.9, Qualidade 1.5, Contrato 0.10, Modelo Formal 0.7. Corrigidos 205 desvios de justificação e 30 de espaçamento detectados, mais um ajuste contextual de lista–bloco. Identificação, Controle de Revisão, referência histórica 3.8 e dois caches PAGEREF atualizados. 125 PAGEREF conferidos; quatro gates e reauditorias parciais aprovados, 18 advertências. Perfil técnico `institutional-v3.8`, auditor 1.5.0, executor 0.4.6 e 14 fragmentos inalterados. Inspeção visual geral de 53 páginas e focal, sem conclusão integral em ampliação; interoperabilidade não testada. Candidata não liberada, portal não publicado. A omissão de `prose_typography` no resumo permanece dívida registrada, sem alteração do núcleo nesta distribuição.
+
+
+## 0.4.8-rc.2 — identidades técnicas independentes (2026-12-07)
+
+O manifesto é o ponto de vinculação explícita entre a fonte canônica vigente e o perfil técnico. As fontes da rc.1 permanecem binariamente preservadas. Os identificadores anteriores são aliases históricos, não critérios para escolher a norma vigente:
+
+| Alias histórico | Identidade técnica |
+|---|---|
+| `institutional-v3.4` | `institutional-r1` |
+| `institutional-v3.5` | `institutional-r2` |
+| `institutional-v3.6` | `institutional-r3` |
+| `institutional-v3.7` | `institutional-r4` |
+| `institutional-v3.8` | `institutional-r5` |
+
+A Padronização 3.9 mantém os requisitos de 3.8 e está vinculada a r5. A escolha do perfil é explícita; alias e identidade resolvida ficam nas evidências, sem alterar relatórios históricos. O verificador aceita equivalência de aliases, não ausência de cobertura requerida. Relatórios antigos sem evidência de prosa não passam por mera troca de nome. O auditor direto sem perfil continua diagnóstico `none`, nunca equivalente ao gate institucional. O resumo incorpora `prose_typography` sem a lista de ocorrências, que permanece no relatório completo. A declaração `normative_context` usa o registro complementar existente e não autentica fontes nem prova consulta; a Skill resolve o manifesto e controla aplicabilidade. A revisão documental futura pode atualizar a vinculação após avaliação expressa de compatibilidade, sem regenerar o executor quando os controles permanecerem iguais.
+
+
+## 0.4.8-rc.3 — 07/12/2026
+
+Política de definições aprovada: Qualidade 1.5 candidata complementada com § 6.2.1, substituição da disposição incompatível sobre glossário por remissão e adequação do gate semântico e instrução consolidada. Skill e guia editorial atualizados, sem novo gate. Identificação, revisão, referências, Sumário e navegação atualizados. Gate r5 e reauditoria da Qualidade: zero erros, quatro advertências, 33 PAGEREF, 12 páginas. Demais fontes, scripts, testes e fragmentos binariamente preservados; executor 0.4.8 mantido. Testes comportamentais independentes no host e interoperabilidade não executados; inspeção integral das três fontes preservadas ainda pendente. Distribuição candidata, não ativada.
+
+
+## 0.4.8 — 08/12/2026
+
+O-10 aprovado na rc.3 (gate parcial e avaliação terminológica). Consolidação: centralização de elementos de capa (Padronização, Qualidade, Contrato), 9 pt após títulos de capa (Padronização e Qualidade), centralização dos títulos de Sumário (Qualidade e Contrato), remoção de filete de cabeçalho da capa do Contrato e atualização da identificação das quatro fontes para ativação coordenada. Corpo normativo e histórico preservados; 54 páginas, 48 pixel-identênticas à rc.3, seis alteradas examinadas; 126 PAGEREF conferidos, quatro gates e reauditorias aprovados no escopo parcial, 18 advertências primárias. Núcleo, executor 0.4.8 e fragmentos preservados; regressão de 258 testes herdada da rc.2 e homologação O-10 herdada da rc.3. Reauditoria não repete comparação com mapa de páginas: dívida técnica registrada. Word/Word para Web não testados, atualização efetiva de campos não comprovada. Ativação coordenada e portal pendentes; não declarar instalação ou publicação realizada.

@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.7.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Diretriz_Padronizacao_Documental_Institucional_v3.9.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.7
+# Transcrição de consulta — Diretriz_Padronizacao_Documental_Institucional_v3.9
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Padrão institucional para materialização, apresentação e governança formal
 | Finalidade | Estabelecer regras institucionais transversais para materialização, apresentação, identificação, versionamento e validação formal de documentos, preservando consistência visual, rastreabilidade e governança do artefato. |
 | --- | --- |
 | Escopo | Documentos institucionais em formato DOCX produzidos ou revisados no âmbito da organização, independentemente da área, do executor ou da forma de operacionalização, respeitados templates e fontes específicas aplicáveis. |
-| Versão | 3.7 — Alinhamento geométrico efetivo dos componentes |
-| Data de referência | 1 de dezembro de 2026 |
-| Situação | Evolução aprovada em 01/12/2026; vigência mediante ativação coordenada. |
+| Versão | 3.9 — saneamento exclusivamente formal |
+| Data de referência | 7 de dezembro de 2026 |
+| Situação | Revisão formal autorizada — consolidada para ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e revisado com auxílio de IA generativa. A validação da aplicabilidade, da aderência institucional e da versão final permanece sob responsabilidade humana. |
@@ -49,43 +49,43 @@ Sumário
 
 8 Componentes documentais	7
 
-8.1 Corpo do texto e listas	7
+8.1 Corpo do texto e listas	8
 
 8.2 Caixas de destaque	8
 
 8.3 Tabelas e matrizes	8
 
-8.4 Blocos técnicos e diagramas textuais	8
+8.4 Blocos técnicos e diagramas textuais	9
 
 8.5 Legendas, identificação e referências cruzadas	9
 
-8.6 Diagramas gráficos institucionais	9
+8.6 Diagramas gráficos institucionais	10
 
-9 Sumário, numeração e mecanismos de navegação	10
+9 Sumário, numeração e mecanismos de navegação	11
 
 10 Referências e elementos finais - apresentação	11
 
-11 Autoria, contribuição e responsabilidade documental	11
+11 Autoria, contribuição e responsabilidade documental	12
 
-11.1 Papéis e critérios	11
+11.1 Papéis e critérios	12
 
 11.2 Identificação e registro das contribuições	12
 
-11.3 Uso de IA generativa	12
+11.3 Uso de IA generativa	13
 
-12 Controle de revisão, versionamento e glossário	12
+12 Controle de revisão, versionamento e glossário	13
 
-13 Materialização e validação do artefato	12
+13 Materialização e validação do artefato	13
 
-13.1 Gate de qualidade formal	13
+13.1 Gate de qualidade formal	14
 
-14 Orientação operacional de aplicação	13
+14 Orientação operacional de aplicação	14
 
-15 Matriz de consolidação	14
+15 Matriz de consolidação	15
 
-16 Controle de Revisão	14
+16 Controle de Revisão	15
 
-Referências	16
+Referências	17
 
 ## 1 Finalidade, escopo e separação de responsabilidades
 
@@ -238,9 +238,9 @@ Tabela 3 — Papéis tipográficos institucionais
 
 Não use fontes, tamanhos ou cores adicionais por preferência estética. Ênfases no corpo devem ser feitas com negrito de forma pontual. Evite sublinhado, caixa alta excessiva e variações tipográficas decorativas.
 
-Títulos devem permanecer junto ao parágrafo ou componente subsequente. Valores tipográficos, dimensionais, de espaçamento e de recuo são valores únicos de padronização, não faixas de escolha. Cada parâmetro formal deve possuir um ponto canônico nesta diretriz: a tabela da seção 5 é a fonte dos parâmetros de página e da paleta; a tabela desta seção é a fonte dos parâmetros tipográficos nela definidos. As demais seções devem remeter a esses pontos em vez de repetir valores. Elementos de mesmo papel visual devem usar o mesmo padrão em todo o documento.
+Títulos devem permanecer junto ao parágrafo ou componente subsequente. Valores tipográficos, dimensionais, de espaçamento e de recuo são valores únicos de padronização, não faixas de escolha. Cada parâmetro formal deve possuir um ponto canônico nesta diretriz: a tabela da seção 5 é a fonte dos parâmetros de página e da paleta; a tabela desta seção é a fonte dos parâmetros tipográficos nela definidos. As demais seções devem remeter a esses pontos em vez de repetir valores. Elementos de mesmo papel visual devem usar o mesmo padrão em todo o documento. Os espaçamentos tipográficos individuais devem ser combinados conforme a política de composição vertical da seção 8.
 
-Elementos que exercem o mesmo papel semântico e hierárquico, especialmente títulos do mesmo nível, devem utilizar o mesmo estilo de parágrafo ou de componente quando esse mecanismo estiver disponível. Não reproduza manualmente propriedades para simular equivalência nem aplique formatação direta que crie variações pontuais de fonte, tamanho, cor, peso, alinhamento, recuo ou espaçamento. Exceções visuais entre elementos equivalentes somente são admitidas quando decorrerem de regra específica identificável ou de template aplicável. Para títulos hierárquicos de seção, a conformidade requer estilo de parágrafo de título efetivamente aplicado, nativo ou institucional, com nível estrutural correspondente. Aparência visual, bookmarks e hyperlinks não substituem essa estrutura.
+Elementos que exercem o mesmo papel semântico e hierárquico, especialmente títulos do mesmo nível, devem utilizar o mesmo estilo de parágrafo ou de componente quando esse mecanismo estiver disponível. Não reproduza manualmente propriedades para simular equivalência nem aplique formatação direta que crie variações pontuais de fonte, tamanho, cor, peso, alinhamento, recuo ou espaçamento. Exceções visuais entre elementos equivalentes somente são admitidas quando decorrerem de regra específica identificável ou de template aplicável. Para títulos hierárquicos de seção, a conformidade requer estilo de parágrafo de título efetivamente aplicado, nativo ou institucional, com nível estrutural correspondente. Aparência visual, bookmarks e hyperlinks não substituem essa estrutura. As variações de afastamento exigidas pela transição concreta da seção 8 constituem regra específica identificável; preserve o papel semântico do estilo.
 
 Em componentes com cabeçalho, rótulo ou título interno associado a conteúdo subordinado, a hierarquia semântica aprovada deve ser refletida visualmente. Quando a diferenciação utilizar tamanho de fonte, o elemento de cabeçalho ou rótulo deve utilizar tamanho superior ao conteúdo correspondente, além do peso previsto para seu papel.
 
@@ -252,9 +252,19 @@ A escolha semântica entre prosa, lista, tabela, matriz, destaque ou outro compo
 
 Classifique explicitamente cada componente por sua função: prosa, título estrutural, lista, tabela ou matriz, componente de identificação, caixa de destaque, bloco técnico preformatado, diagrama textual, figura ou diagrama gráfico, e legenda. A forma de materialização não determina a classe: uma tabela de composição pode representar destaque, código ou diagrama. Use estilos semânticos identificáveis para os papéis aplicáveis, sem inferir o papel pela própria fonte, tamanho, cor ou quantidade de células.
 
+A composição vertical deve preservar a associação visual entre elementos semanticamente relacionados e estabelecer separação consistente entre componentes independentes. Considere como unidade de composição o componente principal e os elementos associados, incluindo, quando aplicáveis, rótulos, legendas, fontes e notas. Determine os afastamentos externos pelos limites da unidade, não exclusivamente pelo elemento principal.
+
+Distinga os afastamentos internos, de associação e externos. Os parâmetros internos específicos permanecem definidos nas respectivas regras de apresentação. Aplique afastamento de 3 pt entre o componente e sua legenda e entre elementos associados consecutivos de papéis distintos, incluindo fontes e notas, quando existentes. A aplicabilidade de fonte e nota permanece definida na seção 8.5.
+
+Aplique afastamento externo de 6 pt nas transições entre prosa ou listas e blocos estruturados, em ambas as direções, e entre blocos estruturados independentes consecutivos. Na ausência de fonte ou nota, a própria tabela ou outro componente encerra a unidade. Preserve os parâmetros da prosa, listas, títulos e demais elementos com regra própria. Nas transições envolvendo títulos estruturais, aplique o afastamento pertinente ao título, sem acrescentar o afastamento geral. As regras específicas de templates prevalecem conforme a seção 2.
+
+Controle os afastamentos por estilos ou propriedades de composição adequadas ao mecanismo de materialização. Considere interação das propriedades adjacentes, herança, entrelinhamento, margens internas, posicionamento e ambiente de consumo. Não utilize parágrafos vazios para produzir afastamentos artificiais nem valores cumulativos ou concorrentes que resultem em composição incompatível. A presença de propriedades nos dois lados não configura, isoladamente, erro.
+
+Preserve a associação dos elementos relacionados durante a paginação. Não introduza afastamentos artificiais no início ou término das páginas nem impeça indiscriminadamente a divisão de componentes cuja continuidade seja admitida. Os parâmetros de composição não correspondem necessariamente à distância entre os limites visíveis de conteúdo; a conformidade declarada não comprova isoladamente a composição renderizada. Verifique a apresentação efetiva conforme a seção 13.
+
 ### 8.1 Corpo do texto e listas
 
-O corpo textual em prosa utiliza o papel “Corpo do texto” da tabela tipográfica da seção 7, com alinhamento justificado, sem recuo de primeira linha e entrelinhamento 1,15. O alinhamento justificado aplica-se à prosa contínua; listas, tabelas, referências, caixas de destaque e demais componentes estruturados seguem o alinhamento definido para seu papel, mantendo alinhamento à esquerda por padrão quando não houver regra específica. O espaçamento deve ser controlado pelo estilo; não use parágrafos vazios para simular afastamento.
+O corpo textual em prosa utiliza o papel “Corpo do texto” da tabela tipográfica da seção 7, com alinhamento justificado, sem recuo de primeira linha e entrelinhamento 1,15. O alinhamento justificado aplica-se à prosa contínua; listas, tabelas, referências, caixas de destaque e demais componentes estruturados seguem o alinhamento definido para seu papel, mantendo alinhamento à esquerda por padrão quando não houver regra específica. O espaçamento deve ser controlado pelo estilo; não use parágrafos vazios para simular afastamento. Nas transições com blocos estruturados, observe a política transversal da seção 8.
 
 Listas utilizam o papel “Listas” da tabela tipográfica da seção 7 e permanecem alinhadas à esquerda. Padronize a distância horizontal entre marcador ou numerador e início do texto em 0,85 cm. Em níveis subsequentes, preserve a mesma distância e altere apenas o recuo do nível hierárquico. Quando houver alíneas formais, utilize letras minúsculas seguidas de parêntese conforme a ABNT NBR 6024.
 
@@ -264,7 +274,7 @@ Quando um destaque for semanticamente justificado, o bloco deve ocupar a largura
 
 Subtipos de destaque incluem princípio, regra, critério, controle, advertência, limitação, orientação, exemplo, nota informativa e caracterização. Identifique a finalidade pelo rótulo e conteúdo; preserve o padrão visual comum, com rótulo em entrelinhamento simples e conteúdo subordinado distinto. A caixa pode ser materializada em uma célula com parágrafos distintos, em linhas próprias ou por mecanismo equivalente.
 
-Entre qualquer bloco visual estruturado e o primeiro parágrafo comum subsequente, aplique 6 pt de afastamento. Se o elemento seguinte for um título, utilize apenas o espaçamento anterior próprio desse título; não some valores.
+Aplique a política de composição vertical da seção 8, considerando os limites da unidade de composição e a precedência dos títulos.
 
 ### 8.3 Tabelas e matrizes
 
@@ -276,7 +286,7 @@ Quando uma tabela ou matriz for utilizada, aplique layout fixo e limite sua larg
 
 - Células de rótulo em tabelas de identificação: use o “Fundo azul claro de rótulo” da seção 5 e aplique o papel “Rótulo de componente” da tabela tipográfica da seção 7.
 
-- Alinhamento vertical central e margens internas de 0,14 cm em todas as células, salvo substituição explícita por template específico.
+- Alinhamento vertical central e margens internas de 0,14 cm em todas as células, salvo substituição explícita por template específico. Margens internas não substituem afastamentos externos; aplique a política da seção 8.
 
 - Repetir a linha de cabeçalho quando a tabela ocupar mais de uma página e evitar quebra de uma mesma linha entre páginas quando isso prejudicar a leitura.
 
@@ -286,17 +296,17 @@ Quando uma tabela ou matriz for utilizada, aplique layout fixo e limite sua larg
 
 ### 8.4 Blocos técnicos e diagramas textuais
 
-Blocos técnicos preformatados representam código-fonte, pseudocódigo, comandos, configurações, saídas de execução, consultas e modelos estruturados. Diagramas textuais representam árvores, fluxos, transições de estados, relacionamentos e sequências. Ambos aplicam o papel da tabela tipográfica da seção 7, alinhamento à esquerda, entrelinhamento simples, fundo de destaque, margens internas de 0,14 cm e ausência de bordas. Rótulo opcional segue o papel Rótulo de componente. Preserve espaços, indentação, quebras e caracteres relevantes; mantenha o conteúdo editável e copiável, sem converter em imagem ou adicionar realce meramente estético.
+Blocos técnicos preformatados representam código-fonte, pseudocódigo, comandos, configurações, saídas de execução, consultas e modelos estruturados. Diagramas textuais representam árvores, fluxos, transições de estados, relacionamentos e sequências. Ambos aplicam o papel da tabela tipográfica da seção 7, alinhamento à esquerda, entrelinhamento simples, fundo de destaque, margens internas de 0,14 cm e ausência de bordas. Rótulo opcional segue o papel Rótulo de componente. Preserve espaços, indentação, quebras e caracteres relevantes; mantenha o conteúdo editável e copiável, sem converter em imagem ou adicionar realce meramente estético. A separação externa obedece à política da seção 8.
 
 Não reduza a tipografia para acomodar linhas extensas; avalie a organização ou a orientação da página conforme seção 5. Em novos documentos, mantenha explicações em prosa preferencialmente fora da representação monoespaçada. Legendas identificam figuras ou tabelas e utilizam o papel Texto pequeno da seção 7. Na materialização DOCX, utilize estilos de parágrafo ou caractere semanticamente identificáveis para rótulo, conteúdo, cabeçalho e corpo de tabela, bloco técnico, diagrama textual e legenda. Identificadores de implementação podem variar, desde que o papel seja inequívoco e verificável.
 
 ### 8.5 Legendas, identificação e referências cruzadas
 
-Identifique as tabelas e matrizes de conteúdo com “Tabela N — Título”, acima do componente e alinhado à esquerda da tabela; identifique figuras e diagramas gráficos de conteúdo com “Figura N — Título”, abaixo e centralizado. Diagramas textuais que exerçam função de figura podem integrar a sequência de figuras. Use o papel Texto pequeno da seção 7, entrelinhamento simples, afastamento de 3 pt entre identificação e componente e estilo semântico de legenda. Preserve a associação na paginação; uma tabela continuada em outra página conserva o mesmo número e repete seu cabeçalho quando aplicável.
+Identifique as tabelas e matrizes de conteúdo com “Tabela N — Título”, acima do componente e alinhado à esquerda da tabela; identifique figuras e diagramas gráficos de conteúdo com “Figura N — Título”, abaixo e centralizado. Diagramas textuais que exerçam função de figura podem integrar a sequência de figuras. Use o papel Texto pequeno da seção 7, entrelinhamento simples, afastamento de associação conforme a seção 8 e estilo semântico de legenda. Preserve a associação na paginação; uma tabela continuada em outra página conserva o mesmo número e repete seu cabeçalho quando aplicável.
 
 Numere tabelas e figuras em sequências independentes, contínuas e atualizáveis. Em DOCX, utilize campos SEQ Tabela e SEQ Figura; use campos REF e bookmarks quando houver referências cruzadas no texto. Verifique a identificação, títulos, posição, associação, sequência, caches e destinos de referências, sem declarar atualização efetiva no editor quando não testada. A classe semântica, e não o uso de tabela na composição, determina a aplicabilidade.
 
-Não numere metadados da capa, caixas de destaque e blocos técnicos preformatados; Glossário e Controle de Revisão dispensam legenda numerada por já possuírem título estrutural próprio. Quando a proveniência não for inequívoca, indique a fonte externa ou interna aplicável, ou elaboração própria quando pertinente; identifique dados fictícios e inclua notas explicativas necessárias. Posicione fonte e notas abaixo do componente, com o papel Texto pequeno. Não repita fonte inequívoca apenas por formalidade.
+Não numere metadados da capa, caixas de destaque e blocos técnicos preformatados; Glossário e Controle de Revisão dispensam legenda numerada por já possuírem título estrutural próprio. Quando a proveniência não for inequívoca, indique a fonte externa ou interna aplicável, ou elaboração própria quando pertinente; identifique dados fictícios e inclua notas explicativas necessárias. Posicione fonte e notas abaixo do componente, com o papel Texto pequeno. Não repita fonte inequívoca apenas por formalidade. Aplique os afastamentos de associação e externos da seção 8; a ausência de fonte ou nota não dispensa o afastamento externo pertinente.
 
 Avalie a necessidade de listas de tabelas e figuras conforme a extensão e finalidade do documento. Quando incluídas, utilize listas atualizáveis derivadas das legendas, em seção pré-textual após o Sumário, com títulos não numerados e consistência visual e de navegação com a seção 9. Não crie listas apenas por convenção.
 
@@ -312,7 +322,7 @@ Composição de referência (em pontos): altura mínima do card 58; filete 3; co
 
 Conexões: utilize setas curtas na direção real, com espessura de referência 1,25 pt, ponta de 4,6 pt e semilargura de 2,6 pt. Em sequências simples, a seta curta à esquerda da nova linha pode indicar continuidade inequívoca. Em cenários independentes ou conceitos sem precedência, não introduza conexões indevidas. Ramificações utilizam origem superior centralizada, eixo comum e setas para os destinos independentes. Decisões devem explicitar condições de saída; ciclos recorrentes devem indicar o retorno; relações técnicas devem identificar direção e natureza quando relevantes. Em topologias complexas, empregue conexões ou identificadores inequívocos, sem sobreposição.
 
-Dimensione largura e altura pela área útil da seção e página, preservando proporções; no A4 retrato padrão, largura útil aproximada de 464,8 pt. Para raster, referência de quatro pixels por ponto (288 DPI); admitem-se vetores compatíveis. Centralize efetivamente a figura na área útil aplicável, conforme os critérios de alinhamento geométrico da seção 8.5. Elimine recuos e afastamentos indevidos que interfiram em seu posicionamento e preserve a associação com a legenda. Evite áreas vazias artificiais. Caso não caiba, reorganize, elimine redundâncias sem perda de conteúdo, divida em representações coerentes ou avalie paisagem conforme o checkpoint da seção 5. Não deforme nem reduza arbitrariamente fontes.
+Dimensione largura e altura pela área útil da seção e página, preservando proporções; no A4 retrato padrão, largura útil aproximada de 464,8 pt. Para raster, referência de quatro pixels por ponto (288 DPI); admitem-se vetores compatíveis. Centralize efetivamente a figura na área útil aplicável, conforme os critérios de alinhamento geométrico da seção 8.5. Elimine recuos e afastamentos indevidos que interfiram em seu posicionamento e preserve a associação com a legenda. Evite áreas vazias artificiais. Caso não caiba, reorganize, elimine redundâncias sem perda de conteúdo, divida em representações coerentes ou avalie paisagem conforme o checkpoint da seção 5. Não deforme nem reduza arbitrariamente fontes. Considere também os limites da imagem, inclusive áreas vazias internas, ao avaliar a composição vertical conforme a seção 8.
 
 Verifique a figura no documento renderizado: legibilidade, ausência de cortes e sobreposições, dimensões, alinhamento, espaçamento, cores, tipografia, direção das conexões, proporção e paginação. Figuras informativas requerem texto alternativo fiel e atualizado; para diagramas complexos, disponibilize informações essenciais em representação textual acessível. Revise a legenda, texto alternativo e referências quando alterar a figura. A inspeção de dimensões ou resolução de imagens raster não comprova sua tipografia interna. A geração pode utilizar qualquer mecanismo que satisfaça estes requisitos, sem obrigar a inclusão de diagramas ou a disponibilidade de uma ferramenta específica.
 
@@ -410,7 +420,7 @@ A produção de um DOCX institucional não termina quando o conteúdo foi inseri
 
 4. Revisar configuração de página, capa, tipografia, hierarquia visual, estilos e níveis estruturais efetivos dos títulos, consistência de elementos equivalentes, componentes, Sumário, paginação, referências, autoria, responsabilidades e Controle de Revisão. Conferir integridade estrutural do DOCX e compatibilidade de navegação com o ambiente de consumo, incluindo a ordem válida dos elementos OOXML: propriedades do parágrafo (w:pPr) devem anteceder conteúdo como bookmarks (w:bookmarkStart). Propriedades críticas devem ser verificáveis a partir de fontes canônicas, sem depender de inferência visual isolada.
 
-5. Inspecionar todas as páginas em tamanho legível e na apresentação final, verificando truncamento, sobreposição, quebras inadequadas, tabelas, cabeçalhos, rodapés, campos automáticos, paginação e consistência visual. Verifique o alinhamento geométrico efetivo das figuras e dos demais componentes sujeitos a requisitos de posicionamento, considerando a área útil ou o contêiner aplicável e suas propriedades de composição. A conformidade das propriedades declaradas de alinhamento não substitui a verificação da apresentação efetiva. Quando a inspeção visual não for suficiente para confirmar o posicionamento, utilize medição geométrica ou outro mecanismo equivalente capaz de identificar deslocamentos indevidos. Considere as particularidades do ambiente de renderização e consumo, sem presumir equivalência entre ambientes não verificados.
+5. Inspecionar todas as páginas em tamanho legível e na apresentação final, verificando truncamento, sobreposição, quebras inadequadas, tabelas, cabeçalhos, rodapés, campos automáticos, paginação e consistência visual. Verifique o alinhamento geométrico efetivo das figuras e dos demais componentes sujeitos a requisitos de posicionamento, considerando a área útil ou o contêiner aplicável e suas propriedades de composição. A conformidade das propriedades declaradas de alinhamento não substitui a verificação da apresentação efetiva. Quando a inspeção visual não for suficiente para confirmar o posicionamento, utilize medição geométrica ou outro mecanismo equivalente capaz de identificar deslocamentos indevidos. Considere as particularidades do ambiente de renderização e consumo, sem presumir equivalência entre ambientes não verificados. Verifique a composição vertical efetiva conforme a seção 8: associação, separação, consistência entre transições equivalentes, afastamentos artificiais e paginação. Quando a inspeção for inconclusiva, utilize medição ou mecanismo equivalente; não presuma a conformidade visual a partir de atributos OOXML.
 
 6. Corrigir qualquer defeito encontrado e repetir a inspeção até que o artefato esteja formal e visualmente aderente.
 
@@ -437,7 +447,7 @@ Tabela 5 — Consolidação dos critérios e referências
 | Página e orientação | A4 retrato como padrão; paisagem integral ou mista com decisão estabelecida ou aprovação prévia. | § 5 |
 | Capa e papéis | Identificar responsabilidade e autoria separadamente; registrar contribuições e auxílio de IA quando aplicável. | §§ 6, 11 |
 | Tipografia | Usar papéis semânticos e verificar formatação efetiva; respeitar parâmetros por função. | §§ 7–8 |
-| Componentes | Identificar tabelas e figuras; preservar exceções, referências, legibilidade, proporções e acessibilidade dos diagramas. | §§ 8.5–8.6 |
+| Componentes | Identificar componentes; preservar associação, separação externa, exceções, referências, legibilidade, proporções e acessibilidade dos diagramas. | § 8 |
 | Navegação e síntese | Preservar hierarquia, sumário e paginação; matriz de consolidação quando aplicável, antes de anexos. | §§ 9–10 |
 | Elementos finais | Glossário quando necessário; controle de revisão em documento versionado; referências ao final quando existentes. | §§ 10, 12 |
 | Gate formal | Verificar apresentação, estrutura, consistência e condições de consumo; não presumir verificações não realizadas. | §§ 13–14 |
@@ -465,6 +475,8 @@ Tabela 5 — Consolidação dos critérios e referências
 | 3.5 | 17/11/2026 | Saneamento exclusivamente formal da materialização OOXML: inclusão de w:val="clear" nos sombreamentos incompletos e reordenação de w:tblPr. Nenhuma regra de apresentação, valor tipográfico ou arquitetura normativa foi alterada. Identificação, referências e histórico atualizados, com preservação das entradas anteriores. |
 | 3.6 | 24/11/2026 | Proposta de adoção do formato A4, retrato como padrão e paisagem integral ou por seção mediante decisão estabelecida ou aprovação prévia. Preservados os demais parâmetros e a precedência de templates. Materialização e testes atualizados; homologação pendente. Complementação candidata rc.4: classificação semântica explícita, papéis de blocos técnicos e diagramas textuais e correção formal do destaque Gate de qualidade. Complementação candidata rc.5: estrutura e gate formal do glossário; saneamento da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): identificação numerada, posicionamento, exceções, proveniência, referências cruzadas e listas condicionais de tabelas e figuras; adequação da própria materialização. Complementação candidata rc.8 (27/11/2026): matriz de consolidação; estrutura, legenda e navegação. Complementação candidata rc.9 (27/11/2026): padrão de diagramas gráficos, identidade visual, dimensões, acessibilidade e gate formal. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
 | 3.7 | 01/12/2026 | Refinamento dos requisitos de alinhamento geométrico de figuras e demais componentes aplicáveis, distinção entre alinhamento declarado e efetivo e verificação na apresentação final (seções 8.5, 8.6 e 13). Aprovada para implementação; vigência mediante ativação coordenada. |
+| 3.8 | 03/12/2026 | Política transversal de composição vertical, associação de legendas, fontes e notas, separação de blocos e verificação efetiva (seções 7, 8 e 13). Aprovada para implementação; vigência mediante validação e ativação coordenada. |
+| 3.9 | 07/12/2026 | Saneamento exclusivamente formal: correção de 63 ocorrências de justificação e 1 de composição vertical (avaliação contextual da transição lista–bloco); atualização da identificação, navegação e rastreabilidade. Disposições normativas e histórico preservados. Perfil de auditoria institutional-v3.8, com regras inalteradas na Padronização 3.9. |
 
 ## Referências
 
@@ -487,3 +499,5 @@ MUNZLINGER, Johann. Diretriz de Qualidade e Construção de Conteúdo Documental
 NATIONAL INFORMATION STANDARDS ORGANIZATION (NISO). CRediT: Contributor Role Taxonomy. Baltimore: NISO, [s.d.]. Disponível em: https://credit.niso.org/. Acesso em: 18 set. 2026.
 
 INTERNATIONAL COMMITTEE OF MEDICAL JOURNAL EDITORS (ICMJE). Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals. Atualizado em janeiro de 2026. [S. l.]: ICMJE, 2026. Disponível em: https://www.icmje.org/recommendations/. Acesso em: 18 set. 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.8. Fonte utilizada no saneamento exclusivamente formal de 07/12/2026; regras preservadas na revisão 3.9.

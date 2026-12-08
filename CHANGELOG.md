@@ -1,5 +1,13 @@
 # Changelog
 
+## Plugin 0.4.8 / Skill 1.3.8 — integração do instalável homologado em 2026-12-08
+
+- Atualiza Padronização para 3.9, Qualidade para 1.5, Contrato para 0.10 e Modelo Formal para 0.7. Consolida composição vertical, verificação de tipografia efetiva da prosa, separadores contextuais e saneamento formal de capa, sumário, cabeçalho e identificação.
+- Explicita a arquitetura semântica na consolidação editorial, com preservação de proposições materiais, rastreabilidade das intervenções e critérios para definir e contextualizar termos.
+- Desacopla a revisão normativa da identidade técnica. O manifesto vincula o perfil `institutional-r5` do auditor 1.5.1 à Padronização 3.9 e ao hash da fonte. O executor 0.4.8 mantém cópia auxiliar opcional binariamente idêntica ao bootstrap e recuperação em 14 fragmentos.
+- Integra os 68 arquivos do instalável original. Em relação à v0.4.4, são 14 adições, oito remoções, 31 substituições e 23 arquivos idênticos. A release pública disponível segue na v0.4.4.
+- A consolidação anterior registrou O-10 aprovado na RC.3 e núcleo preservado no estável. Os quatro DOCX tiveram zero erros estruturais, 18 advertências, 126 destinos PAGEREF conferidos na auditoria primária e quatro reauditorias estritas aprovadas. A instalação estável no Projeto foi informada pelo responsável em 08/12/2026, após o registro de ativação pendente no manifesto.
+
 ## Plugin 0.4.4 / Skill 1.3.4 — release publicada em 2026-12-02
 
 - Agrupamento de consultas independentes quando o host oferece suporte, execução sequencial de dependências, tratamento de truncamentos, consulta seletiva e distinção de métricas. As referências de versão nos manifestos foram corrigidas. Núcleo, bootstrap, fragmentos e normas ficaram idênticos aos da 0.4.3.

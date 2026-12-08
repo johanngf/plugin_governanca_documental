@@ -42,7 +42,9 @@ def environment(docx):
     }
 
 
-def run(docx, output_dir, profile='institutional-v3.7', cover=True, bookmark_pages=None, exception_reason=None):
+def run(docx, output_dir, profile, cover=True, bookmark_pages=None, exception_reason=None):
+    from audit_docx import resolve_profile
+    technical_profile = resolve_profile(profile)
     if output_dir.exists():
         raise FileExistsError('A pasta de saída deve ser nova; não sobrescrever evidências: ' + str(output_dir))
     output_dir.mkdir(parents=True, exist_ok=False)
@@ -51,6 +53,7 @@ def run(docx, output_dir, profile='institutional-v3.7', cover=True, bookmark_pag
         'gate_scope': 'auditoria estrutural e tipográfica PARCIAL; não é aprovação institucional',
         'docx': str(docx),
         'profile': profile,
+        'technical_profile': technical_profile,
         'cover_required': cover,
         'cover_exception_reason': exception_reason,
         'environment': environment(docx),
@@ -190,6 +193,8 @@ def approval_problems(record, audit, verify, audit_hash, verify_hash):
         issues.append('artifact_hash_mismatch_or_missing')
     if not audit or audit.get('ok') is not True or audit.get('profile') != record.get('profile') or audit.get('artifact_sha256') != expected:
         issues.append('audit_missing_or_inconsistent')
+    if audit and audit.get('technical_profile') != record.get('technical_profile'):
+        issues.append('audit_technical_profile_mismatch')
     items = audit.get('issues') if audit else None
     if not isinstance(items, list) or any(not isinstance(i, dict) or i.get('severity') not in ('warning','error') or i.get('severity') == 'error' for i in items):
         issues.append('audit_issues_invalid_or_blocking')
@@ -203,6 +208,7 @@ def approval_problems(record, audit, verify, audit_hash, verify_hash):
         'schema': 'gd-gate-verification-2.0', 'ok': True,
         'artifact_sha256': expected, 'reported_artifact_sha256': expected,
         'report_sha256': audit_hash, 'profile': record.get('profile'),
+        'technical_profile': record.get('technical_profile'), 'expected_technical_profile': record.get('technical_profile'),
         'expected_profile': record.get('profile'), 'cover_check_required': record.get('cover_required'),
         'recheck_performed': True, 'recheck_ok': True, 'errors': [], 'recheck_errors': [],
         'issues_reported': len(items) if isinstance(items,list) else None,
@@ -222,6 +228,29 @@ def approval_problems(record, audit, verify, audit_hash, verify_hash):
         if len(matches) != 1 or matches[0].get('returncode') != 0:
             issues.append(phase+'_unsuccessful')
     return issues
+
+
+def valid_normative_context(value, technical_profile):
+    """Conferência de consistência da declaração, não autenticação nem interpretação de normas."""
+    def digest(v):
+        return isinstance(v, str) and len(v) == 64 and all(c in '0123456789abcdef' for c in v)
+    if not isinstance(value, dict) or not digest(value.get('manifest_sha256')):
+        return False
+    entries = value.get('sources')
+    if not isinstance(entries, list) or len(entries) != 4 or any(not isinstance(x, dict) for x in entries):
+        return False
+    roles = ('padronizacao','qualidade','contrato-operacional','modelo-formal')
+    if any(x.get('role') not in roles or not isinstance(x.get('version'), str) or not x['version'].strip()
+           or not isinstance(x.get('path'), str) or not x['path'].strip() or not digest(x.get('sha256')) for x in entries):
+        return False
+    if len({x['role'] for x in entries}) != len(roles) or len({x['path'] for x in entries}) != len(roles):
+        return False
+    mapping = value.get('audit_profile_mapping')
+    source = next(x for x in entries if x['role'] == 'padronizacao')
+    return (isinstance(mapping, dict) and mapping.get('role') == source['role']
+            and mapping.get('source_version') == source['version'] and mapping.get('source_sha256') == source['sha256']
+            and technical_profile != 'none' and mapping.get('profile') == technical_profile
+            and isinstance(mapping.get('reason'), str) and bool(mapping['reason'].strip()))
 
 
 def consolidate(docx, output_dir, route, transport_timing=None, context_record=None, fragment_recovery=None):
@@ -273,16 +302,28 @@ def consolidate(docx, output_dir, route, transport_timing=None, context_record=N
         return y[0]-x[0] if len(x)==len(y)==1 and isinstance(x[0],int) and isinstance(y[0],int) and y[0]>=x[0] else None
     items = a.get('issues') if a else None
     counts = {k:sum(isinstance(i,dict) and i.get('severity')==k for i in items) for k in ('error','warning')} if isinstance(items,list) else None
-    coverage = {k:a.get(k) for k in ('heading_count','bookmark_count','captions','cell_typography','graphics','gate_limits') if k in a} if a else None
+    coverage = {k:a.get(k) for k in ('heading_count','bookmark_count','captions','cell_typography','graphics','vertical_spacing','prose_typography','gate_limits') if k in a} if a else None
     if coverage and isinstance(coverage.get('graphics'),dict):
         graphics = dict(coverage['graphics'])
         if isinstance(graphics.get('alignment'),dict):
             graphics['alignment'] = {k:v for k,v in graphics['alignment'].items() if k!='occurrences'}
         coverage['graphics']=graphics
+    if coverage and isinstance(coverage.get('vertical_spacing'),dict):
+        coverage['vertical_spacing']={k:v for k,v in coverage['vertical_spacing'].items() if k!='occurrences'}
+    if coverage and isinstance(coverage.get('prose_typography'),dict):
+        coverage['prose_typography']={k:v for k,v in coverage['prose_typography'].items() if k!='occurrences'}
+    if a and (a.get('profile') != e.get('profile') or a.get('technical_profile') != e.get('technical_profile')):
+        problems.append('audit_profile_inconsistent')
+    normative = context.get('normative_context')
+    if 'normative_context' in context and not valid_normative_context(normative, e.get('technical_profile')):
+        problems.append('normative_context_invalid_or_incompatible')
+        normative = None
+    if problems and state not in ('blocked','not_verifiable'):
+        state = 'not_verifiable'
     summary = {
         'schema':'gd-gate-summary-1.0','scope':'Consolidação local derivada; não constitui novo gate, assinatura ou liberação institucional',
         'route':route,'route_source':'argumento local da execução; não atestado pelo host',
-        'document':docx.name,'profile':e.get('profile'),'auditor_version':a.get('auditor_version') if a else None,
+        'document':docx.name,'profile':e.get('profile'),'technical_profile':e.get('technical_profile'),'auditor_version':a.get('auditor_version') if a else None,
         'structural_gate':state,'execution_structural_gate':e.get('structural_gate'),
         'semantic_gate':'not_evaluated','visual_gate':'not_evaluated','institutional_release':'not_authorized',
         'artifact_sha256_before':e.get('artifact_sha256_before'),'artifact_sha256_after':current,
@@ -292,6 +333,8 @@ def consolidate(docx, output_dir, route, transport_timing=None, context_record=N
         'script_sha256':{'audit_docx.py':e.get('auditor_sha256'),'verify_gate_evidence.py':e.get('verifier_sha256'),'run_gate.py':sha(Path(__file__))},
         'counts':counts,'issues':items,'cover_roles':a.get('cover_roles') if a else None,
         'coverage':coverage,
+        'normative_context':normative,
+        'normative_context_source':'declaração local; consistência interna verificada, não autentica fonte nem prova consulta' if normative else None,
         'recheck_performed':v.get('recheck_performed') is True if v else False,'recheck_ok':v.get('recheck_ok') if v else None,
         'verification_errors':v.get('errors') if v else None,
         'consistency_errors':sorted(set(problems)),
@@ -346,8 +389,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('docx', type=Path)
     ap.add_argument('--output-dir', type=Path)
-    ap.add_argument('--profile', default='institutional-v3.7',
-                    choices=['none', 'institutional-v3.4', 'institutional-v3.5', 'institutional-v3.6','institutional-v3.7'])
+    from audit_docx import SUPPORTED_PROFILES
+    ap.add_argument('--profile', choices=SUPPORTED_PROFILES, help='Perfil técnico explícito; obrigatório fora de --diagnose')
     ap.add_argument('--no-standard-cover', action='store_true',
                     help='Uso excepcional: não valida capa e exige decisão manual separada; NÃO libera gate completo')
     ap.add_argument('--cover-exception-reason', type=str,
@@ -362,6 +405,8 @@ def main():
     if args.diagnose:
         print(json.dumps(environment(args.docx), ensure_ascii=False, indent=2))
         return 0
+    if args.profile is None:
+        ap.error('--profile é obrigatório fora de --diagnose')
     if not args.output_dir:
         ap.error('--output-dir é obrigatório fora de --diagnose')
     if args.no_standard_cover and not (args.cover_exception_reason or '').strip():

@@ -2,17 +2,21 @@
 
 A [release estável v0.4.4](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.4.4) do plugin de Governança Documental Institucional, com a **Skill v1.3.4**, foi publicada em 02/12/2026. Baixe o [ZIP oficial](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.4/Governanca_Documental_Plugin_Importavel_v0.4.4.zip) e consulte o [portal de instalação e uso](https://johanngf.github.io/gf_ferramentas_internas/governanca/). O [executor auxiliar v0.4.3](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.4/Governanca_Documental_Executor_0.4.3.py) é opcional e está disponível separadamente.
 
+O código desta integração corresponde ao **Plugin 0.4.8 / Skill 1.3.8**. O download público continua na v0.4.4 até a publicação da nova release.
+
 A [referência versionada da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/blob/v0.4.4/README.md) preserva o registro da integração na tag. A publicação do pacote, a instalação no ambiente do usuário e a homologação funcional são etapas distintas.
 
 O repositório foi renomeado de `skill_governanca_documental` para `plugin_governanca_documental`. A [v0.2.2](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.2.2) é uma release histórica do plugin. A tag histórica [v1.0.0](https://github.com/johanngf/plugin_governanca_documental/tree/v1.0.0) registra a distribuição da Skill independente, com seus procedimentos e evidências próprios.
 
 ## Estrutura e autoridade
 
-A raiz `governanca-documental-plugin/` do ZIP corresponde a `plugin.json`, `.codex-plugin/plugin.json` e `skills/governanca-documental-institucional/` no repositório. Os quatro DOCX canônicos são Contrato Operacional 0.9, Padronização 3.7, Qualidade e Construção de Conteúdo 1.4 e Modelo Formal do Workflow 0.6. As transcrições Markdown e o [portal de consulta](https://johanngf.github.io/gf_ferramentas_internas/governanca/) são referências complementares.
+A raiz `governanca-documental-plugin/` do ZIP corresponde a `plugin.json`, `.codex-plugin/plugin.json` e `skills/governanca-documental-institucional/` no repositório. Os quatro DOCX canônicos são Contrato Operacional 0.10, Padronização 3.9, Qualidade e Construção de Conteúdo 1.5 e Modelo Formal do Workflow 0.7. As transcrições Markdown e o [portal de consulta](https://johanngf.github.io/gf_ferramentas_internas/governanca/) são referências complementares. As Diretrizes gerais do Projeto 1.5 orientam o Projeto. A Skill e o executor são mecanismos de execução.
+
+O manifesto vincula explicitamente o perfil `institutional-r5` do auditor 1.5.1 à Padronização 3.9 em `audit_profile_mapping`, com SHA-256 da fonte `90c30417381034074304cffaf6c77bf2aac0f00d0b1d47a4122b3099e148310d`.
 
 ## Origem e distribuição
 
-O instalável homologado `Governanca_Documental_Plugin_Importavel_v0.4.4.zip` tem 481.425 bytes e SHA-256 `3b7d9fb31ab358b8687cb7a3d71a8eca660bb09a4dabcd836bd9128fa4ef787f`. O [inventário](tests/source_0.4.4.json) registra os 62 arquivos originais. Os inventários v0.3.0 e v0.2.2 permanecem disponíveis para consulta histórica. Os snapshots Source code do GitHub são gerados separadamente.
+O instalável homologado em 08/12/2026, `Governanca_Documental_Plugin_Importavel_v0.4.8.zip`, tem 527.008 bytes e SHA-256 `a653bd7cd058fce115dba5d73f91592a22204c3d6d4139f6493cc2d44a13fd3d`. O manifesto interno tem SHA-256 `8400a1147fc0f095c04716ff4e1fe014aa2292cc467c9b6e24679073eeb24b5d`. O inventário registra os 68 arquivos originais. Os inventários v0.4.4, v0.3.0 e v0.2.2 permanecem disponíveis para consulta histórica. Os snapshots Source code do GitHub são gerados separadamente. [Inventário do instalável v0.4.8](tests/source_0.4.8.json)
 
 O escopo de uso é institucional (`internal-single-organization`), com titularidade e direitos reservados. A distribuição é pública e segue o modelo aprovado. Para atualizar, remova a instalação anterior, instale o ZIP oficial, confira a Skill e as fontes e invoque o plugin explicitamente. A [documentação versionada da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/blob/v0.3.0/README.md) registra a integração anterior.
 
@@ -22,7 +26,7 @@ O escopo de uso é institucional (`internal-single-organization`), com titularid
 2. Se necessário, use o auxiliar do Projeto ou um executor local reutilizável com integridade conferida. Quando o host permitir anexar arquivos às fontes do Projeto, o executor pode ser anexado como arquivo Python.
 3. Se o auxiliar não estiver disponível, use a recuperação textual integral quando viável. A recuperação segmentada é a contingência.
 
-O auxiliar opcional `Governanca_Documental_Executor_0.4.3.py` tem 47.695 bytes e SHA-256 `1cd351d295940d32fbc7cc6f0ca8a2d5ce42957440377273f78998226ab09a71`, conforme `runtime_bootstrap.sha256` do manifesto. É idêntico a `scripts/portable_gate.py` e está disponível como asset separado da release. Um auxiliar 0.4.3 já instalado e íntegro pode ser reutilizado. Se houver divergência de integridade, interrompa a rota afetada sem executar a cópia divergente ou improvisar outro auditor. O plugin inclui os arquivos necessários, com execução dependente do runtime e das permissões do host.
+O auxiliar opcional `Governanca_Documental_Executor_0.4.8.py` tem 56.847 bytes e SHA-256 `403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a`, conforme `runtime_bootstrap.sha256` do manifesto. É byte a byte idêntico a `scripts/portable_gate.py` e está previsto como asset separado da v0.4.8. Ao atualizar para essa versão, substitua a cópia antiga nas fontes do Projeto se utilizar o auxiliar. Confira a integridade antes de executar e interrompa a rota afetada em caso de divergência. A descoberta e a execução dependem do suporte e das permissões do host.
 
 Consulte os guias de [execução portátil](skills/governanca-documental-institucional/docs/EXECUCAO_PORTATIL.md), [materialização](skills/governanca-documental-institucional/docs/MATERIALIZACAO_COMPONENTES.md) e [recuperação textual](skills/governanca-documental-institucional/docs/RECUPERACAO_TEXTUAL.md).
 
@@ -48,7 +52,7 @@ python3 -m unittest discover -s tests -v
 
 O verificador original confere versões, fontes, hashes, transcrições e bootstrap. Os testes do repositório complementam a conferência de tamanhos e da identidade byte a byte de todos os arquivos distribuídos. Para detalhes de execução, consulte os documentos originais em `skills/governanca-documental-institucional/docs/`, em especial `EXECUCAO_PORTATIL.md` e `GATE_FORMAL_EVIDENCIAS.md`.
 
-A regressão local desta integração, com Python 3.12.3 e as dependências fixadas no CI, aprovou os cinco verificadores. A suíte da Skill descobriu 199 testes, com 198 aprovados e um ignorado por ausência de amostra externa. Os 11 testes do repositório passaram.
+Com Python 3.12.3 e as dependências fixadas no CI, passaram os cinco verificadores. A suíte da Skill descobriu 259 testes, com 258 aprovados, um ignorado por ausência de amostra externa e zero falhas. A suíte do repositório descobriu e aprovou 11 testes, sem casos ignorados ou falhas.
 
 O workflow `.github/workflows/validate.yml` executa os sete comandos em pull requests e pushes para `main`, com Ubuntu 24.04, Python 3.12 e permissões de leitura. O [CI pós-merge da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/actions/runs/46915315746) confirmou cinco verificadores e 209 testes aprovados, com um teste ignorado. Consulte o [CI pós-merge da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/actions/runs/46441187138) para a evidência histórica.
 
@@ -58,10 +62,10 @@ A suíte original inclui um teste condicional com amostra externa em `/mnt/data/
 
 A auditoria OOXML é parcial e os gates automatizados têm escopo limitado. A execução depende de leitura íntegra, escrita, Python e acesso aos bytes do DOCX no host consumidor. Os resultados automatizados não substituem inspeção visual, avaliação semântica, validação humana ou aprovação institucional.
 
-A consolidação do responsável registra a homologação definitiva da 0.4.4 e a aprovação posterior de O-07. O manifesto original permanece com `release_status: stable`, `release_validation.status: local_validation_completed_pending_host` e `host_validation: pending_O07`. O pacote local de evidências antecede o fechamento de O-07 e os logs completos de host não foram fornecidos.
+A homologação anterior registrou 258 testes distintos aprovados, zero reprovados e um dispensado. O-10 foi aprovado na RC.3 com validação do comportamento das definições. O núcleo do executor foi preservado no pacote estável. O manifesto registra a ativação como pendente à época do empacotamento. Em 08/12/2026, o responsável informou a instalação da versão estável no Projeto. O registro dessa informação é posterior ao empacotamento e a instalação não foi revalidada nesta integração.
 
-A consolidação cobre O-01 a O-07, com O-03/O-04 aprovados localmente. Na 0.4.3, a regressão histórica registrou 198 aprovados e um dispensado. Na 0.4.4, passaram sete verificações focais da rota auxiliar e sete de eficiência de transporte. As suítes se sobrepõem. Consulte o [changelog](CHANGELOG.md) para os escopos e métricas registrados.
+A auditoria primária final dos quatro DOCX registrou zero erros estruturais, 18 advertências e 126 destinos PAGEREF conferidos. As quatro reauditorias estritas passaram sem repetir a conferência dos caches. Das 54 páginas, 48 eram idênticas à renderização anterior e as seis alteradas foram examinadas localmente na apresentação disponível.
 
-Na Amostra A, o gate registrou `passed_partial_scope` e `institutional_release: not_authorized`, artefato inalterado, reauditoria positiva, zero erros e uma advertência sobre a atualização de SEQ/REF ainda sem demonstração. O perfil `institutional-v3.7` diagnostica alinhamento geométrico declarado de figuras. A auditoria não cobre todo o XSD nem comprova a geometria renderizada, a semântica ou a aprovação institucional. As evidências não estabelecem homologação universal em ChatGPT, Claude ou Word para Web.
+Os registros de gate indicam `passed_partial_scope` e `institutional_release: not_authorized`. A integração reproduz controles de pacote e regressões. As evidências permanecem limitadas quanto à autenticação de eventos do host, à atualização efetiva de TOC/SEQ/REF, à inspeção visual integral, à interoperabilidade entre Word e Word para Web e à conformidade documental integral.
 
 O registro histórico da preparação local permanece em [docs/MIGRACAO_0.2.2.md](docs/MIGRACAO_0.2.2.md). O estado pós-merge, a reexecução dos testes e a conferência do ZIP original estão em [docs/PRE_RELEASE_0.2.2.md](docs/PRE_RELEASE_0.2.2.md).

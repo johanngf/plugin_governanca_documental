@@ -1,6 +1,6 @@
-<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Contrato_Operacional_Execucao_Documental_por_IA_v0.9.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
+<!-- CÓPIA TEXTUAL DERIVADA AUTOMATICAMENTE de Contrato_Operacional_Execucao_Documental_por_IA_v0.10.docx. Sem autoridade normativa independente. Elementos visuais/diagramação devem ser consultados no DOCX canônico. Não editar manualmente; executar scripts/sync_sources.py --write. -->
 
-# Transcrição de consulta — Contrato_Operacional_Execucao_Documental_por_IA_v0.9
+# Transcrição de consulta — Contrato_Operacional_Execucao_Documental_por_IA_v0.10
 
 GOVERNANÇA DOCUMENTAL
 
@@ -11,9 +11,9 @@ Especificação operacional do workflow institucional de governança documental 
 | Finalidade | Definir o comportamento operacional esperado de uma IA ao criar, revisar, evoluir, corrigir ou materializar documentos institucionais submetidos ao sistema de governança documental. |
 | --- | --- |
 | Escopo | Fluxos institucionais de execução documental por IA, independentemente de fornecedor, modelo, aplicação ou arquitetura de implementação, em conjunto com as fontes normativas e específicas aplicáveis. |
-| Versão | 0.9 — saneamento tipográfico e adequação formal a A4 |
-| Data de referência | 30 de novembro de 2026 |
-| Situação | Aprovada em 30/11/2026 — versão estável; vigência mediante ativação coordenada. |
+| Versão | 0.10 — saneamento exclusivamente formal |
+| Data de referência | 7 de dezembro de 2026 |
+| Situação | Revisão formal autorizada — consolidada para ativação coordenada. |
 | Responsável pelo documento | Johann Munzlinger |
 | Autoria | Johann Munzlinger |
 | Auxílio de IA generativa | Documento estruturado e materializado com auxílio de IA generativa. A validação da aplicabilidade, da evolução do workflow e da versão adotada permanece sob responsabilidade humana. |
@@ -406,6 +406,7 @@ Tabela 7 — Consolidação dos critérios e referências
 | 0.7 | 23/10/2026 | Verificação positiva de títulos, integridade OOXML e navegação no ambiente de consumo; validada nos testes A/B/C e R01 com Word para Web. Estados e transições do Modelo Formal v0.4 preservados. Promovida à vigência em 26/10/2026. |
 | 0.8 | 17/11/2026 | Saneamento OOXML de w:shd e w:tblPr; identificação e referências atualizadas. Regras e histórico preservados. |
 | 0.9 | 24/11/2026 | Saneamento formal: correção de 16 ocorrências de tamanho efetivo em células; adequação a A4 retrato e atualização da navegação e identificação. Preservados conteúdo normativo e histórico. Candidata à homologação. Complementação candidata rc.4: identificação semântica dos componentes, sem mudança das regras. Complementação candidata rc.5: saneamento exclusivo da ordem interna de propriedades de parágrafo. Complementação candidata rc.6 (26/11/2026): materialização de legendas numeradas em componentes de conteúdo, conforme Padronização 3.6 candidata; regras e conteúdo normativo preservados. Complementação candidata rc.8 (27/11/2026): matriz de consolidação como síntese não normativa autônoma, sem alteração das regras. Aprovação final em 30/11/2026 e promoção para distribuição estável. |
+| 0.10 | 07/12/2026 | Saneamento exclusivamente formal: correção de 75 ocorrências de justificação e 9 de composição vertical; atualização da identificação, navegação e rastreabilidade. Disposições normativas e histórico preservados. Perfil de auditoria institutional-v3.8, com regras inalteradas na Padronização 3.9. |
 
 Referências
 
@@ -418,3 +419,5 @@ MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão
 MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.6. Candidata utilizada nesta revisão formal, 2026.
 
 MUNZLINGER, Johann. Modelo Formal do Workflow de Execução Documental por IA. Versão 0.5. Especificação institucional, 2026.
+
+MUNZLINGER, Johann. Diretriz de Padronização Documental Institucional. Versão 3.8. Fonte utilizada no saneamento exclusivamente formal de 07/12/2026; regras preservadas na revisão 3.9.
