@@ -1,5 +1,13 @@
 # Changelog
 
+## Plugin 0.4.9 / Skill 1.3.9 — integração da distribuição estável
+
+- Consolida orientações de Sumário com estilos por nível, recuos hierárquicos, tabulação direita com líder pontilhado e preservação de campos e navegação. A reserva de 9 pt serve como referência contextual para avaliação da geometria.
+- Documenta o tratamento da caixa de linha e da associação à legenda em parágrafo exclusivamente gráfico. O tamanho técnico de 1 pt se restringe ao marcador e ao run gráfico. O gerador e o auditor permanecem idênticos.
+- Registra ensaios focais de Sumário e figura–legenda, com cobertura distinta de abertura e renderização, atualização dos campos e regravação. O cenário C/D alterou marcador e run simultaneamente. A correção no Word para Web foi informada pelo responsável.
+- Substitui oito dos 68 arquivos do instalável. As quatro normas, espelhos, scripts, testes internos, perfil vigente r5, executor 0.4.8 e 14 fragmentos permanecem idênticos. O auxiliar íntegro da v0.4.8 pode ser reutilizado. A release pública vigente durante a integração é a v0.4.8.
+- O gate focal da Amostra A usou o perfil histórico r4, com zero erros, uma advertência e reauditoria aprovada, em escopo parcial. A ativação da Skill 1.3.9 consta como pendente no manifesto.
+
 ## Plugin 0.4.8 / Skill 1.3.8 — release publicada em 2026-12-08
 
 - Atualiza Padronização para 3.9, Qualidade para 1.5, Contrato para 0.10 e Modelo Formal para 0.7. Consolida composição vertical, verificação de tipografia efetiva da prosa, separadores contextuais e saneamento formal de capa, sumário, cabeçalho e identificação.

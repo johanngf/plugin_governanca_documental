@@ -19,7 +19,7 @@ def verify(path,*args):
 
 class PackageTest(unittest.TestCase):
     def test_exact_original_plugin_inventory(self):
-        baseline=json.loads((REPO/'tests'/'source_0.4.8.json').read_text(encoding='utf-8'))
+        baseline=json.loads((REPO/'tests'/'source_0.4.9.json').read_text(encoding='utf-8'))
         actual={p.relative_to(REPO).as_posix() for folder in (REPO/'skills',REPO/'.codex-plugin')
                 for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
         actual.add('plugin.json')
@@ -38,8 +38,8 @@ class PackageTest(unittest.TestCase):
         skill=json.loads((SOURCE/'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual('https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',root['$schema'])
         self.assertEqual('governanca-documental-plugin',root['name'])
-        self.assertEqual('0.4.8',root['version'])
-        self.assertEqual('1.3.8',skill['skill_version'])
+        self.assertEqual('0.4.9',root['version'])
+        self.assertEqual('1.3.9',skill['skill_version'])
         self.assertEqual('stable', skill['release_status'])
         self.assertEqual('internal-single-organization', skill['distribution_scope'])
         for key in ('name','version','description','homepage'):
@@ -96,9 +96,9 @@ class PackageTest(unittest.TestCase):
             shutil.copytree(SOURCE,location)
             skill=location/'SKILL.md'
             original = skill.read_text(encoding='utf-8')
-            expected_version = 'version: "1.3.8"'
+            expected_version = 'version: "1.3.9"'
             self.assertEqual(1, original.count(expected_version))
-            skill.write_text(original.replace(expected_version, 'version: "1.3.9"'), encoding='utf-8')
+            skill.write_text(original.replace(expected_version, 'version: "1.3.10"'), encoding='utf-8')
             result=verify(location,'--strict-dir-name')
             self.assertNotEqual(0,result.returncode)
             self.assertIn('Versão do frontmatter diferente',result.stdout)
