@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "governanca-documental-institucional",
-  "skill_version": "1.3.8",
+  "skill_version": "1.3.9",
   "release_status": "stable",
   "distribution_scope": "internal-single-organization",
   "created_on": "2026-10-26",
@@ -114,94 +114,43 @@
   },
   "historical_records": "docs/NOTAS_TECNICAS.md",
   "release_validation": {
-    "status": "stable_package_consolidated_local_checks_and_host_O10_complete_activation_pending",
-    "baseline": "0.4.7 / Skill 1.3.7 homologada pelo solicitante em 07/12/2026 após O-09",
-    "scope": "Saneamento formal rc.1 e desacoplamento rc.2 preservados; política de definições na Qualidade 1.5 candidata e guias operacionais",
-    "host_validation": "O-10 aprovado na rc.3: r5, executor 0.4.8, zero erros, 4 advertências primárias, reauditoria aprovada; política terminológica aplicada. Núcleo preservado na consolidação estável.",
-    "normative_change": true,
-    "source_document_revision": true,
-    "results": [
-      {
-        "document": "Contrato_Operacional_Execucao_Documental_por_IA_v0.10.docx",
-        "pages": 13,
-        "sha256": "a4f33ad8d314d87689e43ea5474dc950b3a4e9a7a5ede9d76e1e3f35fbcc3339",
-        "errors": 0,
-        "warnings": 2,
-        "pageref_checked": 30,
-        "strict_verification": true
-      },
-      {
-        "document": "Diretriz_Padronizacao_Documental_Institucional_v3.9.docx",
-        "pages": 17,
-        "sha256": "90c30417381034074304cffaf6c77bf2aac0f00d0b1d47a4122b3099e148310d",
-        "errors": 0,
-        "warnings": 10,
-        "pageref_checked": 31,
-        "strict_verification": true
-      },
-      {
-        "document": "Diretriz_Qualidade_Construcao_Conteudo_Documental_Institucional_v1.5.docx",
-        "pages": 12,
-        "sha256": "f3340b9ef954770ea9e376c085a06472cc15fe89bc7d322c3a7daa8bb109b988",
-        "errors": 0,
-        "warnings": 4,
-        "pageref_checked": 33,
-        "strict_verification": true
-      },
-      {
-        "document": "Modelo_Formal_Workflow_Execucao_Documental_IA_v0.7.docx",
-        "pages": 12,
-        "sha256": "b8993a57663f7479a759c9921876b30f88e0aaeca55e210c1306fba4bb66821a",
-        "errors": 0,
-        "warnings": 2,
-        "pageref_checked": 32,
-        "strict_verification": true
-      }
-    ],
-    "inherited_regression": {
-      "version": "0.4.6",
-      "ok": 244,
-      "skipped": 1,
-      "rerun_full_suite": true
+    "status": "operational_guidance_update_local_validation_complete_activation_pending",
+    "baseline": "0.4.8 estável, instalação informada pelo solicitante",
+    "scope": "Orientações operacionais de Sumário e parágrafo de figura inline, margens internas e interoperabilidade; sem alteração normativa ou de software executor",
+    "host_validation": "Ensaios focais de figura A/B e C/D executados pelo solicitante no Word para Web antes da atualização das instruções; Sumário corrigido na v1.14 segundo relato do solicitante e renderização local relatada pelo tópico de origem. Sem novo ensaio independente da Skill 1.3.9.",
+    "normative_change": false,
+    "source_document_revision": false,
+    "current_validation": {
+      "reference_toc_entries": 50,
+      "reference_toc_styles": 3,
+      "reference_toc_tab_twips": 9118,
+      "reference_toc_usable_width_twips": 9298,
+      "reference_toc_local_tab_overrides": 0,
+      "figure_comparison": "A/B sem solução; C/D redução observada em captura Word para Web, marcador e run com 1 pt",
+      "full_regression_rerun": false,
+      "reason": "Normas, scripts, testes, executor, payload, fragmentos preservados",
+      "local_toc_render_pages": 21,
+      "local_toc_same_line_entries": 50,
+      "local_toc_links_cache_matches": 50,
+      "focal_gate": "Amostra A, institutional-r4, 0 erros, 1 advertência; reauditoria aprovada; documento preservado"
     },
     "known_limitations": [
-      "Word/Word para Web e atualização efetiva TOC/SEQ/REF não testados; não se declara interoperabilidade.",
-      "Inspeção local: seis páginas finais alteradas examinadas em escala legível; 48 idênticas à renderização anterior já examinada. Sem garantia de ampliação integral a 100%.",
-      "Área ociosa antes da matriz de Qualidade preservada. Advertências contextualizadas; reauditoria não repete conferência PAGEREF.",
-      "Ativação coordenada e portal ainda pendentes; contexto normativo não autentica consulta."
+      "Reserva de 9 pt é referência operacional contextual, não dimensão normativa. Testes de estresse anteriores mostram risco para títulos longos.",
+      "Não houve reprodução independente da correção do Sumário no Word para Web; relato do solicitante e análise OOXML da v1.14.",
+      "Ensaio C/D é focal, sem separação causal entre marcador e run, sem certificação de interoperabilidade universal ou regravação.",
+      "Atualização efetiva TOC/SEQ/REF no editor e repetição da conferência PAGEREF na reauditoria continuam não verificadas.",
+      "Ativação da nova Skill e publicação do portal pendentes."
     ],
-    "rc2_regression": {
+    "inherited_validation": {
+      "baseline": "0.4.8 estável",
       "distinct_passed": 258,
       "skipped": 1,
       "failed": 0,
-      "new_focal_tests": 14,
-      "profile_equivalence_comparisons": 30,
-      "normative_gates_rechecked": 4,
-      "historical_report_verifications": 4,
-      "formal_source_revision_simulation": true
-    },
-    "source_gate_records": "Quatro gates finais sobre DOCX consolidados, com mapas de paginação conferidos contra nova renderização; reauditoria não recebe mapa.",
-    "rc3_validation": {
-      "change": "§6.2.1 e remissões coerentes; atualização da Skill e guia; revisão 1.5 ainda candidata",
-      "new_executor_tests_run": 0,
-      "regression_basis": "258 aprovados e 1 dispensado na rc.2; scripts, testes, runtime e demais fontes preservados",
-      "quality_gate_partial": true,
-      "quality_rendered_pages": 12,
-      "pageref_verified": 33
-    },
-    "final_consolidation": {
-      "date": "2026-12-08",
-      "scope": "Correções de capa, Sumário, cabeçalho e identificação de distribuição; conteúdo normativo e histórico preservados.",
-      "errors": 0,
-      "warnings": 18,
-      "reaudits_passed": 4,
-      "pages": 54,
+      "host": "O-10 na rc.3; núcleo inalterado na estável e na 0.4.9",
+      "normative_gates": 4,
+      "normative_errors": 0,
       "pageref_checked": 126,
-      "pixel_identical_pages": 48,
-      "changed_pages_reviewed": 6,
-      "executor_unchanged": true,
-      "host_evidence": "O-10 rc.3; não repetido na versão estável devido a núcleo idêntico",
-      "activation_pending": true
+      "source": "manifesto da distribuição estável 0.4.8; registro completo preservado nas evidências"
     }
   },
   "audit_profile_mapping": {

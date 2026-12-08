@@ -4,6 +4,8 @@ A **release estável v0.4.8**, com a **Skill v1.3.8**, foi publicada em 08/12/20
 
 A publicação do pacote, a instalação e a homologação funcional são etapas distintas. O portal reúne orientações de instalação e uso. A referência versionada da v0.4.4 preserva o registro daquela integração. [Portal](https://johanngf.github.io/gf_ferramentas_internas/governanca/) · [Histórico da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/blob/v0.4.4/README.md)
 
+A baseline integrada é **Plugin 0.4.9 / Skill 1.3.9**. O download público vigente durante a integração é o da v0.4.8.
+
 O repositório foi renomeado de `skill_governanca_documental` para `plugin_governanca_documental`. A [v0.2.2](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.2.2) é uma release histórica do plugin. A tag histórica [v1.0.0](https://github.com/johanngf/plugin_governanca_documental/tree/v1.0.0) registra a distribuição da Skill independente, com seus procedimentos e evidências próprios.
 
 ## Estrutura e autoridade
@@ -14,7 +16,7 @@ O manifesto vincula explicitamente o perfil `institutional-r5` do auditor 1.5.1 
 
 ## Origem e distribuição
 
-O instalável homologado em 08/12/2026, `Governanca_Documental_Plugin_Importavel_v0.4.8.zip`, tem 527.008 bytes e SHA-256 `a653bd7cd058fce115dba5d73f91592a22204c3d6d4139f6493cc2d44a13fd3d`. O manifesto interno tem SHA-256 `8400a1147fc0f095c04716ff4e1fe014aa2292cc467c9b6e24679073eeb24b5d`. O inventário registra os 68 arquivos originais. Os inventários v0.4.4, v0.3.0 e v0.2.2 permanecem disponíveis para consulta histórica. Os dois assets da release foram verificados por download anônimo, com igualdade byte a byte com os originais. Os snapshots Source code do GitHub são gerados separadamente. [Inventário do instalável v0.4.8](tests/source_0.4.8.json)
+O ZIP estável `Governanca_Documental_Plugin_Importavel_v0.4.9.zip` tem 530.580 bytes e SHA-256 `2d70095c94e4d70530b0352fcfacee3c8e080cccdf0b14128db343b756f14b0b`. O manifesto interno tem SHA-256 `28c71af1a440374bacc6d0a67417d42a47fcec65e83b5099c7bf22266b9d5a17`. A versão preserva 60 dos 68 arquivos da v0.4.8 e substitui oito. Os inventários anteriores permanecem disponíveis em `tests/`. [Inventário da v0.4.9](tests/source_0.4.9.json)
 
 O escopo de uso é institucional (`internal-single-organization`), com titularidade e direitos reservados. A distribuição é pública e segue o modelo aprovado. Para atualizar, remova a instalação anterior, instale o ZIP oficial, confira a Skill e as fontes e invoque o plugin explicitamente. A [documentação versionada da v0.3.0](https://github.com/johanngf/plugin_governanca_documental/blob/v0.3.0/README.md) registra a integração anterior.
 
@@ -24,9 +26,15 @@ O escopo de uso é institucional (`internal-single-organization`), com titularid
 2. Se necessário, use o auxiliar do Projeto ou um executor local reutilizável com integridade conferida. Quando o host permitir anexar arquivos às fontes do Projeto, o executor pode ser anexado como arquivo Python.
 3. Se o auxiliar não estiver disponível, use a recuperação textual integral quando viável. A recuperação segmentada é a contingência.
 
-O auxiliar opcional `Governanca_Documental_Executor_0.4.8.py` tem 56.847 bytes e SHA-256 `403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a`, conforme `runtime_bootstrap.sha256` do manifesto. É byte a byte idêntico a `scripts/portable_gate.py` e está disponível como asset separado da v0.4.8. Ao atualizar para essa versão, substitua a cópia antiga nas fontes do Projeto se utilizar o auxiliar. Confira a integridade antes de executar e interrompa a rota afetada em caso de divergência. A descoberta e a execução dependem do suporte e das permissões do host.
+O auxiliar opcional `Governanca_Documental_Executor_0.4.8.py` tem 56.847 bytes e SHA-256 `403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a`, conforme `runtime_bootstrap.sha256` do manifesto. É byte a byte idêntico a `scripts/portable_gate.py` nas duas versões. Quem já usa uma cópia íntegra do executor 0.4.8 pode reutilizá-la com o plugin 0.4.9. Se utilizar uma versão anterior do auxiliar, substitua-a nas fontes do Projeto. Confira a integridade antes de executar e interrompa a rota afetada em caso de divergência. A descoberta e a execução dependem do suporte e das permissões do host.
 
 Consulte os guias de [execução portátil](skills/governanca-documental-institucional/docs/EXECUCAO_PORTATIL.md), [materialização](skills/governanca-documental-institucional/docs/MATERIALIZACAO_COMPONENTES.md) e [recuperação textual](skills/governanca-documental-institucional/docs/RECUPERACAO_TEXTUAL.md).
+
+## Orientações operacionais da v0.4.9
+
+- **Sumário.** Centralize propriedades comuns nos estilos dos níveis, com recuos hierárquicos e tabulação direita com líder pontilhado. Preserve campos, bookmarks e navegação. A reserva de 9 pt é uma referência operacional contextual. Avalie títulos longos e geometrias diferentes antes de aplicá-la.
+- **Figuras inline.** Em parágrafo exclusivamente gráfico, trate a caixa de linha e a associação à legenda. O tamanho técnico de 1 pt se aplica ao marcador e ao run exclusivamente gráfico. Preserve prosa, texto visível, legenda, conteúdo, proporções e dimensões da figura. Avalie margens internas e externas separadamente.
+- **Interoperabilidade.** Os cenários focais de Sumário e figura–legenda registram separadamente evidência de abertura e renderização, atualização de campos e regravação. As normas, o gerador, o auditor e o executor permanecem com os mesmos bytes.
 
 ## Validação local
 
@@ -60,10 +68,14 @@ A suíte original inclui um teste condicional com amostra externa em `/mnt/data/
 
 A auditoria OOXML é parcial e os gates automatizados têm escopo limitado. A execução depende de leitura íntegra, escrita, Python e acesso aos bytes do DOCX no host consumidor. Os resultados automatizados não substituem inspeção visual, avaliação semântica, validação humana ou aprovação institucional.
 
-A homologação anterior registrou 258 testes distintos aprovados, zero reprovados e um dispensado. O-10 foi aprovado na RC.3 com validação do comportamento das definições. O núcleo do executor foi preservado no pacote estável. O manifesto registra a ativação como pendente à época do empacotamento. Em 08/12/2026, o responsável informou a instalação da versão estável no Projeto. O registro dessa informação é posterior ao empacotamento e a instalação não foi revalidada nesta integração.
+A homologação da v0.4.8 registrou 258 testes distintos aprovados, zero reprovados e um dispensado. O-10 foi aprovado na RC.3 com validação do comportamento das definições. O núcleo do executor foi preservado no pacote estável. O manifesto registra a ativação como pendente à época do empacotamento. Em 08/12/2026, o responsável informou a instalação da versão estável no Projeto. O registro dessa informação é posterior ao empacotamento e a instalação não foi revalidada nesta integração.
 
 A auditoria primária final dos quatro DOCX registrou zero erros estruturais, 18 advertências e 126 destinos PAGEREF conferidos. As quatro reauditorias estritas passaram sem repetir a conferência dos caches. Das 54 páginas, 48 eram idênticas à renderização anterior e as seis alteradas foram examinadas localmente na apresentação disponível.
 
 Os registros de gate indicam `passed_partial_scope` e `institutional_release: not_authorized`. A integração reproduz controles de pacote e regressões. As evidências permanecem limitadas quanto à autenticação de eventos do host, à atualização efetiva de TOC/SEQ/REF, à inspeção visual integral, à interoperabilidade entre Word e Word para Web e à conformidade documental integral.
+
+Na validação focal da v0.4.9, a referência v1.14 teve 21 páginas, 50 entradas de Sumário com líder na mesma linha, 50 links correspondentes aos caches, três estilos e nenhuma sobrescrita local de tabulação. A correção no Word para Web foi relatada pelo responsável. O ensaio A/B manteve o afastamento entre figura e legenda. Em C/D houve redução observável no cenário focal, com alteração simultânea do marcador e do run. O ensaio não isolou a contribuição de cada mudança.
+
+O gate focal da Amostra A usou o perfil histórico `institutional-r4`. Registrou zero erros, uma advertência, reauditoria aprovada e documento preservado, com `passed_partial_scope` e `institutional_release: not_authorized`. A baseline vigente mantém `institutional-r5`. Os caches PAGEREF ficaram fora da reauditoria. A atualização efetiva de TOC/SEQ/REF e a regravação no Word para Web ficaram fora da validação. O manifesto registra `operational_guidance_update_local_validation_complete_activation_pending`. Esta integração não inclui demonstração independente de ativação ou comportamento da Skill 1.3.9.
 
 O registro histórico da preparação local permanece em [docs/MIGRACAO_0.2.2.md](docs/MIGRACAO_0.2.2.md). O estado pós-merge, a reexecução dos testes e a conferência do ZIP original estão em [docs/PRE_RELEASE_0.2.2.md](docs/PRE_RELEASE_0.2.2.md).
