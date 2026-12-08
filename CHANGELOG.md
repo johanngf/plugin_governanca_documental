@@ -1,11 +1,11 @@
 # Changelog
 
-## Plugin 0.4.9 / Skill 1.3.9 — integração da distribuição estável
+## Plugin 0.4.9 / Skill 1.3.9 — release publicada em 08/12/2026
 
 - Consolida orientações de Sumário com estilos por nível, recuos hierárquicos, tabulação direita com líder pontilhado e preservação de campos e navegação. A reserva de 9 pt serve como referência contextual para avaliação da geometria.
 - Documenta o tratamento da caixa de linha e da associação à legenda em parágrafo exclusivamente gráfico. O tamanho técnico de 1 pt se restringe ao marcador e ao run gráfico. O gerador e o auditor permanecem idênticos.
 - Registra ensaios focais de Sumário e figura–legenda, com cobertura distinta de abertura e renderização, atualização dos campos e regravação. O cenário C/D alterou marcador e run simultaneamente. A correção no Word para Web foi informada pelo responsável.
-- Substitui oito dos 68 arquivos do instalável. As quatro normas, espelhos, scripts, testes internos, perfil vigente r5, executor 0.4.8 e 14 fragmentos permanecem idênticos. O auxiliar íntegro da v0.4.8 pode ser reutilizado. A release pública vigente durante a integração é a v0.4.8.
+- Substitui oito dos 68 arquivos do instalável. As quatro normas, espelhos, scripts, testes internos, perfil vigente r5, executor 0.4.8 e 14 fragmentos permanecem idênticos. O auxiliar íntegro da v0.4.8 pode ser reutilizado. A release v0.4.9 é pública e imutável. A tag anotada aponta para `e4924ac7de7164a8d98be80c707d66fc2442f8be`. O ZIP original e o auxiliar foram baixados anonimamente e conferidos byte a byte. [Release](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.4.9) · [CI pós-merge](https://github.com/johanngf/plugin_governanca_documental/actions/runs/48140361791)
 - O gate focal da Amostra A usou o perfil histórico r4, com zero erros, uma advertência e reauditoria aprovada, em escopo parcial. A ativação da Skill 1.3.9 consta como pendente no manifesto.
 
 ## Plugin 0.4.8 / Skill 1.3.8 — release publicada em 2026-12-08
