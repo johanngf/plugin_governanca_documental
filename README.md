@@ -1,6 +1,6 @@
 # Governança Documental Institucional — Plugin
 
-A **release estável v0.4.9**, com a **Skill v1.3.9**, foi publicada em 08/12/2026 como pública e imutável. A distribuição inclui o ZIP oficial e o executor auxiliar v0.4.8 em dois downloads separados. [Release v0.4.9](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.4.9) · [ZIP oficial](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.9/Governanca_Documental_Plugin_Importavel_v0.4.9.zip) · [Executor auxiliar v0.4.8](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.9/Governanca_Documental_Executor_0.4.8.py)
+A **release estável v0.4.10**, com a **Skill v1.3.10**, foi publicada em 09/12/2026 como pública e imutável. O auxiliar opcional v0.4.8 continua disponível na release v0.4.9 e pode ser reutilizado. [Release v0.4.10](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.4.10) · [ZIP oficial](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.10/Governanca_Documental_Plugin_Importavel_v0.4.10.zip) · [Executor auxiliar v0.4.8](https://github.com/johanngf/plugin_governanca_documental/releases/download/v0.4.9/Governanca_Documental_Executor_0.4.8.py)
 
 A publicação do pacote, a instalação e a homologação funcional são etapas distintas. O portal reúne orientações de instalação e uso. A referência versionada da v0.4.4 preserva o registro daquela integração. [Portal](https://johanngf.github.io/gf_ferramentas_internas/governanca/) · [Histórico da v0.4.4](https://github.com/johanngf/plugin_governanca_documental/blob/v0.4.4/README.md)
 
@@ -8,7 +8,7 @@ A tag anotada `v0.4.9` aponta para `e4924ac7de7164a8d98be80c707d66fc2442f8be`. O
 
 O repositório foi renomeado de `skill_governanca_documental` para `plugin_governanca_documental`. A [v0.2.2](https://github.com/johanngf/plugin_governanca_documental/releases/tag/v0.2.2) é uma release histórica do plugin. A tag histórica [v1.0.0](https://github.com/johanngf/plugin_governanca_documental/tree/v1.0.0) registra a distribuição da Skill independente, com seus procedimentos e evidências próprios.
 
-A baseline em integração é **Plugin 0.4.10 / Skill 1.3.10**. A distribuição pública vigente nesta etapa continua sendo a v0.4.9.
+A tag anotada `v0.4.10` aponta para `829822443d4556f55b817bd3b78e4237963f8252`. Os downloads anônimos do ZIP v0.4.10 e do auxiliar 0.4.8 foram conferidos por tamanho, SHA-256 e igualdade binária. A tag preserva a documentação da integração. Este README acompanha a distribuição corrente. [CI pós-merge](https://github.com/johanngf/plugin_governanca_documental/actions/runs/48357921342) · [Referência versionada](https://github.com/johanngf/plugin_governanca_documental/blob/v0.4.10/README.md)
 
 ## Estrutura e autoridade
 
