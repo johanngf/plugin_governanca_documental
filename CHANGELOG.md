@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.4.10 / Skill 1.3.10 — integração da distribuição estável
+
+- Amplia a consolidação editorial na concepção e em R2 para avaliar a ordem de unidades complementares. Considera exigências específicas, identificadores estáveis, dependências, unidade temática e primeiras remissões substantivas. Preserva checkpoints, história e correspondência semântica ao atualizar referências e componentes correlatos.
+- Preserva 62 de 68 arquivos da v0.4.9 e 59 da v0.4.8. Normas, espelhos, scripts, testes internos, perfil r5, auditor 1.5.1, executor 0.4.8 e 14 fragmentos permanecem idênticos. O auxiliar íntegro pode ser reutilizado. A release pública vigente durante a integração é a v0.4.9.
+- Registra exercícios de mesa e verificações projetadas da v1.14, além do gate focal r4 com zero erros, uma advertência e reauditoria aprovada. A aplicação posterior em v1.16 foi informada pelo responsável. A identidade dos artefatos posteriores foi conferida localmente e o gate foi parcial. A v1.16 segue em validação controlada.
+
 ## Plugin 0.4.9 / Skill 1.3.9 — release publicada em 08/12/2026
 
 - Consolida orientações de Sumário com estilos por nível, recuos hierárquicos, tabulação direita com líder pontilhado e preservação de campos e navegação. A reserva de 9 pt serve como referência contextual para avaliação da geometria.

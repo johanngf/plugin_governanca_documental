@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "governanca-documental-institucional",
-  "skill_version": "1.3.9",
+  "skill_version": "1.3.10",
   "release_status": "stable",
   "distribution_scope": "internal-single-organization",
   "created_on": "2026-10-26",
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "updated_on": "2026-12-08",
+  "updated_on": "2026-12-09",
   "runtime_bootstrap": {
     "path": "scripts/portable_gate.py",
     "sha256": "403a50ba907399bcb3b35f2b183ad4268578d5ea7c1f217feec29ffdcc67593a",
@@ -115,42 +115,57 @@
   "historical_records": "docs/NOTAS_TECNICAS.md",
   "release_validation": {
     "status": "operational_guidance_update_local_validation_complete_activation_pending",
-    "baseline": "0.4.8 estável, instalação informada pelo solicitante",
-    "scope": "Orientações operacionais de Sumário e parágrafo de figura inline, margens internas e interoperabilidade; sem alteração normativa ou de software executor",
-    "host_validation": "Ensaios focais de figura A/B e C/D executados pelo solicitante no Word para Web antes da atualização das instruções; Sumário corrigido na v1.14 segundo relato do solicitante e renderização local relatada pelo tópico de origem. Sem novo ensaio independente da Skill 1.3.9.",
+    "baseline": "0.4.9, distribuição de referência; ativação não verificada nesta execução",
+    "scope": "Ordenação contextual de unidades complementares e integridade semântica de remissões; alteração exclusivamente operacional",
+    "host_validation": "Não executada para a Skill 1.3.10; aplicação prática em revisão autorizada futura",
     "normative_change": false,
     "source_document_revision": false,
     "current_validation": {
-      "reference_toc_entries": 50,
-      "reference_toc_styles": 3,
-      "reference_toc_tab_twips": 9118,
-      "reference_toc_usable_width_twips": 9298,
-      "reference_toc_local_tab_overrides": 0,
-      "figure_comparison": "A/B sem solução; C/D redução observada em captura Word para Web, marcador e run com 1 pt",
+      "desk_cases": 10,
+      "desk_cases_independent_host_tests": false,
+      "real_reference": "Diretriz de Governança de Releases v1.14; v1.15 apenas conforme proposta recebida",
+      "projection_checks": "Correspondência de identificadores e destinos em projeção dos dados extraídos da v1.14; caso negativo de destino existente incorreto; sem materialização de v1.16",
       "full_regression_rerun": false,
-      "reason": "Normas, scripts, testes, executor, payload, fragmentos preservados",
-      "local_toc_render_pages": 21,
-      "local_toc_same_line_entries": 50,
-      "local_toc_links_cache_matches": 50,
-      "focal_gate": "Amostra A, institutional-r4, 0 erros, 1 advertência; reauditoria aprovada; documento preservado"
+      "reason": "Quatro fontes, scripts, testes, payload e fragmentos binariamente preservados",
+      "projected_destinations": 11,
+      "projected_remissions": 12,
+      "projection_checks_passed": 7,
+      "focal_gate": "Amostra A, institutional-r4, 0 erros, 1 advertência; reauditoria aprovada; DOCX preservado; relatório equivalente ao da 0.4.9",
+      "focal_audit_bytes_identical": true
     },
     "known_limitations": [
       "Reserva de 9 pt é referência operacional contextual, não dimensão normativa. Testes de estresse anteriores mostram risco para títulos longos.",
       "Não houve reprodução independente da correção do Sumário no Word para Web; relato do solicitante e análise OOXML da v1.14.",
       "Ensaio C/D é focal, sem separação causal entre marcador e run, sem certificação de interoperabilidade universal ou regravação.",
       "Atualização efetiva TOC/SEQ/REF no editor e repetição da conferência PAGEREF na reauditoria continuam não verificadas.",
-      "Ativação da nova Skill e publicação do portal pendentes."
+      "V1.15 e auditoria histórica não recebidas; análise direta da v1.14, projeções e avaliação de mesa não comprovam comportamento no host ou materialização real.",
+      "Ativação da Skill 1.3.10 e sincronização do portal pendentes."
     ],
     "inherited_validation": {
       "baseline": "0.4.8 estável",
       "distinct_passed": 258,
       "skipped": 1,
       "failed": 0,
-      "host": "O-10 na rc.3; núcleo inalterado na estável e na 0.4.9",
+      "host": "O-10 na rc.3; núcleo preservado na 0.4.8, 0.4.9 e 0.4.10",
       "normative_gates": 4,
       "normative_errors": 0,
       "pageref_checked": 126,
-      "source": "manifesto da distribuição estável 0.4.8; registro completo preservado nas evidências"
+      "source": "manifesto da distribuição estável 0.4.8; registro completo preservado nas evidências",
+      "operational_0.4.9": {
+        "reference_toc_entries": 50,
+        "reference_toc_styles": 3,
+        "reference_toc_tab_twips": 9118,
+        "reference_toc_usable_width_twips": 9298,
+        "reference_toc_local_tab_overrides": 0,
+        "figure_comparison": "A/B sem solução; C/D redução observada em captura Word para Web, marcador e run com 1 pt",
+        "full_regression_rerun": false,
+        "reason": "Normas, scripts, testes, executor, payload, fragmentos preservados",
+        "local_toc_render_pages": 21,
+        "local_toc_same_line_entries": 50,
+        "local_toc_links_cache_matches": 50,
+        "focal_gate": "Amostra A, institutional-r4, 0 erros, 1 advertência; reauditoria aprovada; documento preservado"
+      },
+      "operational_0.4.9_host": "Ensaios focais de figura A/B e C/D executados pelo solicitante no Word para Web antes da atualização das instruções; Sumário corrigido na v1.14 segundo relato do solicitante e renderização local relatada pelo tópico de origem. Sem novo ensaio independente da Skill 1.3.9."
     }
   },
   "audit_profile_mapping": {
